@@ -38,22 +38,24 @@ fun ConnectionOnboardingScreen(
             )
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = stringResource(R.string.connection_onboarding_body),
+                text = stringResource(if (onRunleafServeClick == null) R.string.connection_onboarding_body else R.string.runleaf_tunnel_onboarding),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
             Spacer(modifier = Modifier.height(24.dp))
             RunleafButton(
-                variant = RunleafButtonVariant.FullWidthText(stringResource(R.string.connection_onboarding_connect)),
-                onClick = onConnectClick,
+                variant = RunleafButtonVariant.FullWidthText(
+                    stringResource(if (onRunleafServeClick == null) R.string.connection_onboarding_connect else R.string.runleaf_tunnel_title),
+                ),
+                onClick = onRunleafServeClick ?: onConnectClick,
             )
             if (onRunleafServeClick != null) {
                 Spacer(modifier = Modifier.height(8.dp))
                 RunleafButton(
-                    variant = RunleafButtonVariant.FullWidthText(stringResource(R.string.runleaf_serve_title)),
+                    variant = RunleafButtonVariant.FullWidthText(stringResource(R.string.runleaf_tunnel_connect_opencode)),
                     contrast = RunleafButtonContrast.Low,
-                    onClick = onRunleafServeClick,
+                    onClick = onConnectClick,
                 )
             }
             Spacer(modifier = Modifier.weight(1f))

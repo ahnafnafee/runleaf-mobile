@@ -4,12 +4,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.runleaf.mobile.R
+import dev.runleaf.mobile.data.local.RunleafTunnelStore
 import dev.runleaf.mobile.data.remote.HttpBodyResponseException
 import dev.runleaf.mobile.data.remote.RunleafApi
 import dev.runleaf.mobile.data.remote.RunleafDefaults
 import dev.runleaf.mobile.data.remote.RunleafReplyDto
 import dev.runleaf.mobile.data.remote.RunleafSessionDetail
 import dev.runleaf.mobile.data.remote.RunleafSessionDto
+import dev.runleaf.mobile.domain.connection.RunleafTunnelAddress
 import dev.runleaf.mobile.network.KtorClientFactory
 import dev.runleaf.mobile.network.ServerConnection
 import io.ktor.http.HttpStatusCode
@@ -21,6 +23,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withTimeoutOrNull
 import java.net.URI
 import javax.inject.Inject
 
@@ -56,12 +59,62 @@ internal data class RunleafServerState(
     val createdId: String? = null,
     val error: Int? = null,
     val createError: Int? = null,
+    val tunnelAddress: String? = null,
 )
 
 @HiltViewModel
-internal class RunleafServerViewModel @Inject constructor() : ViewModel() {
-    private val mutableState = MutableStateFlow(RunleafServerState())
+internal class RunleafServerViewModel @Inject constructor(
+    private val tunnelStore: RunleafTunnelStore,
+) : ViewModel() {
+    private val mutableState = MutableStateFlow(RunleafServerState(connecting = true))
     val state = mutableState.asStateFlow()
+    private var savedTunnel: RunleafTunnelStore.Saved? = null
+
+    init {
+        viewModelScope.launch {
+            val saved = try {
+                tunnelStore.read()
+            } catch (error: Exception) {
+                mutableState.value = RunleafServerState(error = error.serveError(R.string.runleaf_tunnel_store_failed))
+                return@launch
+            }
+            savedTunnel = saved
+            when {
+                saved == null -> mutableState.value = RunleafServerState()
+                saved.password == null -> mutableState.value = RunleafServerState(
+                    tunnelAddress = saved.address,
+                    error = R.string.runleaf_serve_auth_failed,
+                )
+                else -> {
+                    mutableState.update { it.copy(tunnelAddress = saved.address) }
+                    openServer(
+                        RunleafDefaults.defaultConnection(saved.address, password = saved.password),
+                        tunnelAddress = saved.address,
+                    )
+                }
+            }
+        }
+    }
+
+    fun connectTunnel(address: String, password: String, fromQr: Boolean = false) {
+        if (state.value.connecting || state.value.server != null) return
+        val url = if (fromQr) RunleafTunnelAddress.parseQr(address) else RunleafTunnelAddress.parse(address)
+        if (url == null) {
+            mutableState.update { it.copy(error = R.string.runleaf_tunnel_invalid_address) }
+            return
+        }
+        val credential = password.ifEmpty {
+            savedTunnel?.takeIf { it.address == url }?.password ?: RunleafDefaults.PASSWORD
+        }
+        mutableState.update { it.copy(connecting = true, tunnelAddress = url, error = null) }
+        viewModelScope.launch {
+            openServer(
+                RunleafDefaults.defaultConnection(url, password = credential),
+                tunnelAddress = url,
+                rememberTunnel = RunleafTunnelStore.Saved(url, credential),
+            )
+        }
+    }
 
     fun connect(address: String, username: String, password: String) {
         if (state.value.connecting || state.value.server != null) return
@@ -72,24 +125,62 @@ internal class RunleafServerViewModel @Inject constructor() : ViewModel() {
         }
         mutableState.update { it.copy(connecting = true, error = null) }
         viewModelScope.launch {
-            val candidate = RunleafServer(RunleafDefaults.defaultConnection(url, username.trim(), password))
-            try {
-                val health = candidate.api.health()
-                check(health.healthy)
-                val sessions = candidate.api.listSessionSummaries()
-                mutableState.value = RunleafServerState(candidate, health.version, sessions)
-            } catch (error: Exception) {
-                candidate.close()
-                mutableState.value = RunleafServerState(error = error.serveError(R.string.runleaf_serve_connection_failed))
+            openServer(RunleafDefaults.defaultConnection(url, username.trim(), password))
+        }
+    }
+
+    private suspend fun openServer(
+        connection: ServerConnection,
+        tunnelAddress: String? = null,
+        rememberTunnel: RunleafTunnelStore.Saved? = null,
+    ) {
+        val candidate = RunleafServer(connection)
+        var connected = false
+        try {
+            val health = withTimeoutOrNull(10_000) { candidate.api.health() }
+            check(health?.healthy == true)
+            val sessions = candidate.api.listSessionSummaries()
+            if (rememberTunnel != null) {
+                try {
+                    tunnelStore.save(rememberTunnel.address, checkNotNull(rememberTunnel.password))
+                    savedTunnel = rememberTunnel
+                } catch (error: Exception) {
+                    mutableState.value = RunleafServerState(
+                        tunnelAddress = tunnelAddress,
+                        error = error.serveError(R.string.runleaf_tunnel_store_failed),
+                    )
+                    return
+                }
             }
+            mutableState.value = RunleafServerState(candidate, health.version, sessions, tunnelAddress = tunnelAddress)
+            connected = true
+        } catch (error: Exception) {
+            mutableState.value = RunleafServerState(
+                tunnelAddress = tunnelAddress ?: savedTunnel?.address,
+                error = error.serveError(R.string.runleaf_serve_connection_failed),
+            )
+        } finally {
+            if (!connected) candidate.close()
         }
     }
 
     fun disconnect() {
-        if (state.value.creating) return
         val server = state.value.server ?: return
-        mutableState.value = RunleafServerState()
-        server.close()
+        if (state.value.creating || state.value.connecting) return
+        val tunnel = state.value.tunnelAddress
+        mutableState.update { it.copy(connecting = true) }
+        viewModelScope.launch {
+            try {
+                if (tunnel != null) {
+                    tunnelStore.clear()
+                    savedTunnel = null
+                }
+                mutableState.value = RunleafServerState(tunnelAddress = savedTunnel?.address)
+                server.close()
+            } catch (error: Exception) {
+                mutableState.update { it.copy(connecting = false, error = error.serveError(R.string.runleaf_tunnel_store_failed)) }
+            }
+        }
     }
 
     fun refresh() {

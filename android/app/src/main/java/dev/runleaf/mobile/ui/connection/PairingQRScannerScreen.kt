@@ -2,6 +2,7 @@ package dev.runleaf.mobile.ui.connection
 
 import android.graphics.ImageFormat
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
@@ -56,6 +57,7 @@ fun PairingQRScannerScreen(
     onDismiss: () -> Unit,
     onCameraUnavailable: () -> Unit,
     modifier: Modifier = Modifier,
+    @StringRes instruction: Int = R.string.connection_scanner_card_body,
 ) {
     ProductPresentedScreenViewEffect(
         screenId = ProductAnalytics.Screen.PAIRING_QR_SCANNER,
@@ -86,6 +88,7 @@ fun PairingQRScannerScreen(
                         .weight(1f),
             )
             PairingQRInstructionCard(
+                instruction = instruction,
                 modifier =
                     Modifier
                         .padding(horizontal = 16.dp)
@@ -96,7 +99,7 @@ fun PairingQRScannerScreen(
 }
 
 @Composable
-private fun PairingQRInstructionCard(modifier: Modifier = Modifier) {
+private fun PairingQRInstructionCard(@StringRes instruction: Int, modifier: Modifier = Modifier) {
     Column(
         modifier =
             modifier
@@ -111,7 +114,7 @@ private fun PairingQRInstructionCard(modifier: Modifier = Modifier) {
             color = MaterialTheme.colorScheme.onSurface,
         )
         Text(
-            text = stringResource(R.string.connection_scanner_card_body),
+            text = stringResource(instruction),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 6.dp),

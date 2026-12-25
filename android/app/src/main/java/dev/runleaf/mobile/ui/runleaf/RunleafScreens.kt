@@ -1,5 +1,8 @@
 package dev.runleaf.mobile.ui.runleaf
 
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -35,11 +38,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -48,9 +53,11 @@ import androidx.lifecycle.repeatOnLifecycle
 import dev.runleaf.mobile.R
 import dev.runleaf.mobile.data.remote.RunleafDefaults
 import dev.runleaf.mobile.domain.connection.CleartextPolicy
+import dev.runleaf.mobile.platform.rememberGuardedLauncher
 import dev.runleaf.mobile.ui.components.RunleafReadableColumn
 import dev.runleaf.mobile.ui.components.RunleafTopBar
 import dev.runleaf.mobile.ui.components.RunleafTopBarLeading
+import dev.runleaf.mobile.ui.connection.PairingQRScannerScreen
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
@@ -64,8 +71,20 @@ internal fun RunleafServerScreen(
     val server = state.server
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var showCreate by rememberSaveable { mutableStateOf(false) }
+    var directConnection by rememberSaveable { mutableStateOf(false) }
+    var showScanner by rememberSaveable { mutableStateOf(false) }
+    var cameraError by remember { mutableStateOf<Int?>(null) }
+    var tunnelAddress by rememberSaveable(state.tunnelAddress) { mutableStateOf(state.tunnelAddress.orEmpty()) }
+    var tunnelPassword by remember { mutableStateOf("") }
+    val context = LocalContext.current
+    val cameraPermission = rememberGuardedLauncher(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) showScanner = true else cameraError = R.string.connection_error_camera_denied
+    }
     LaunchedEffect(server, lifecycle) {
-        if (server != null) lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { viewModel.watch(server) }
+        if (server != null) {
+            tunnelPassword = ""
+            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { viewModel.watch(server) }
+        }
     }
     LaunchedEffect(state.createdId) {
         state.createdId?.let { id ->
@@ -73,6 +92,22 @@ internal fun RunleafServerScreen(
             viewModel.closeCreate()
             onOpenSession(id)
         }
+    }
+
+    if (showScanner && server == null) {
+        PairingQRScannerScreen(
+            onScanned = { raw ->
+                showScanner = false
+                viewModel.connectTunnel(raw, tunnelPassword, fromQr = true)
+            },
+            onDismiss = { showScanner = false },
+            onCameraUnavailable = {
+                showScanner = false
+                cameraError = R.string.connection_error_camera_unavailable
+            },
+            instruction = R.string.runleaf_tunnel_scan_instruction,
+        )
+        return
     }
 
     Column(Modifier.fillMaxSize().imePadding()) {
@@ -83,7 +118,31 @@ internal fun RunleafServerScreen(
             leading = RunleafTopBarLeading.Back(onClick = onBack),
         )
         if (server == null) {
-            RunleafConnectForm(state, viewModel::connect)
+            if (directConnection) {
+                RunleafConnectForm(state, viewModel::connect, onUseTunnel = { directConnection = false })
+            } else {
+                RunleafTunnelConnectForm(
+                    state = state,
+                    address = tunnelAddress,
+                    onAddressChange = { tunnelAddress = it },
+                    password = tunnelPassword,
+                    onPasswordChange = { tunnelPassword = it },
+                    cameraError = cameraError,
+                    onScan = {
+                        cameraError = null
+                        if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                            showScanner = true
+                        } else {
+                            cameraPermission.launch(Manifest.permission.CAMERA)
+                        }
+                    },
+                    onConnect = {
+                        cameraError = null
+                        viewModel.connectTunnel(tunnelAddress, tunnelPassword)
+                    },
+                    onUseDirect = { directConnection = true },
+                )
+            }
         } else {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
@@ -93,7 +152,7 @@ internal fun RunleafServerScreen(
                 TextButton(onClick = viewModel::refresh, enabled = !state.refreshing) {
                     Text(stringResource(R.string.files_refresh))
                 }
-                TextButton(onClick = viewModel::disconnect, enabled = !state.creating) {
+                TextButton(onClick = viewModel::disconnect, enabled = !state.creating && !state.connecting) {
                     Text(stringResource(R.string.runleaf_serve_disconnect))
                 }
             }
@@ -129,7 +188,7 @@ internal fun RunleafServerScreen(
             }
             Button(
                 onClick = { showCreate = true },
-                enabled = !state.creating,
+                enabled = !state.creating && !state.connecting,
                 modifier = Modifier.align(Alignment.End).padding(16.dp),
             ) {
                 Text(stringResource(R.string.session_list_dock_new_session))
@@ -151,9 +210,66 @@ internal fun RunleafServerScreen(
 }
 
 @Composable
+private fun RunleafTunnelConnectForm(
+    state: RunleafServerState,
+    address: String,
+    onAddressChange: (String) -> Unit,
+    password: String,
+    onPasswordChange: (String) -> Unit,
+    cameraError: Int?,
+    onScan: () -> Unit,
+    onConnect: () -> Unit,
+    onUseDirect: () -> Unit,
+) {
+    RunleafReadableColumn(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(stringResource(R.string.runleaf_tunnel_onboarding), style = MaterialTheme.typography.bodyMedium)
+            TextButton(onClick = onScan, enabled = !state.connecting, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.runleaf_tunnel_scan))
+            }
+            OutlinedTextField(
+                value = address,
+                onValueChange = onAddressChange,
+                label = { Text(stringResource(R.string.runleaf_tunnel_address)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                enabled = !state.connecting,
+            )
+            OutlinedTextField(
+                value = password,
+                onValueChange = onPasswordChange,
+                label = { Text(stringResource(R.string.runleaf_tunnel_password)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                visualTransformation = PasswordVisualTransformation(),
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                enabled = !state.connecting,
+            )
+            ServeError(cameraError ?: state.error)
+            if (state.connecting) LinearProgressIndicator(Modifier.fillMaxWidth())
+            Button(
+                onClick = onConnect,
+                enabled = !state.connecting && address.isNotBlank(),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.connection_onboarding_connect))
+            }
+            TextButton(onClick = onUseDirect, enabled = !state.connecting, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.runleaf_tunnel_direct))
+            }
+        }
+    }
+}
+
+@Composable
 private fun RunleafConnectForm(
     state: RunleafServerState,
     onConnect: (String, String, String) -> Unit,
+    onUseTunnel: () -> Unit,
 ) {
     var address by rememberSaveable { mutableStateOf("") }
     var username by rememberSaveable { mutableStateOf(RunleafDefaults.USERNAME) }
@@ -208,6 +324,9 @@ private fun RunleafConnectForm(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.connection_onboarding_connect))
+            }
+            TextButton(onClick = onUseTunnel, enabled = !state.connecting, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.runleaf_tunnel_title))
             }
         }
     }

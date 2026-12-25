@@ -2712,6 +2712,16 @@
     <!-- Closable pill above the message field that suggests setting up dictation for the first time. -->
     <string name="dictation_try">Try dictation</string>
     <string name="runleaf_serve_title">Runleaf server</string>
+    <string name="runleaf_tunnel_title">Connect to Runleaf</string>
+    <string name="runleaf_tunnel_onboarding">Scan a Runleaf tunnel QR or paste a tunnel URL</string>
+    <string name="runleaf_tunnel_scan">Scan QR code</string>
+    <string name="runleaf_tunnel_scan_instruction">Scan the tunnel QR shown on your computer.</string>
+    <string name="runleaf_tunnel_address">Tunnel URL</string>
+    <string name="runleaf_tunnel_password">Server password (optional)</string>
+    <string name="runleaf_tunnel_direct">Enter a direct server address</string>
+    <string name="runleaf_tunnel_connect_opencode">Connect to an opencode server</string>
+    <string name="runleaf_tunnel_invalid_address">Enter an HTTPS OpenTunnel address with a 16-digit hex route and tunnel ID.</string>
+    <string name="runleaf_tunnel_store_failed">Could not update the saved tunnel connection.</string>
     <string name="runleaf_serve_version">Server %1$s</string>
     <string name="runleaf_serve_connect_hint">Connect to a host running runleaf serve.</string>
     <string name="runleaf_serve_address">Server address</string>
