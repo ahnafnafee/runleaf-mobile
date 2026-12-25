@@ -1,0 +1,218 @@
+ninja: Entering directory `F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\voice-engine\adapter\android\.cxx\Debug\5f2f2m43\arm64-v8a'
+[1/36] Building C object CMakeFiles/voiceengine_cpu.dir/cpu_features_jni.c.o
+[2/36] Creating directories for 'transcribe_src'
+[3/36] Linking C shared library F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\voice-engine\adapter\android\build\intermediates\cxx\Debug\5f2f2m43\obj\arm64-v8a\libvoiceengine_cpu.so
+[4/36] Performing download step (download, verify and extract) for 'transcribe_src'
+-- verifying file...
+       file='F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/Debug/5f2f2m43/arm64-v8a/transcribe-d07946973de4/src/src/archive.tar'
+-- File already exists and hash match (skip download):
+  file='F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/Debug/5f2f2m43/arm64-v8a/transcribe-d07946973de4/src/src/archive.tar'
+  SHA256='45dbe23f9d061ba9182ff93770c61fa608cd53c8f3b6503c4efca1c9fd1045f6'
+-- extracting...
+     src='F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/Debug/5f2f2m43/arm64-v8a/transcribe-d07946973de4/src/src/archive.tar'
+     dst='F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/Debug/5f2f2m43/arm64-v8a/transcribe-d07946973de4/src/src/transcribe_src'
+-- extracting... [tar xf]
+-- extracting... [analysis]
+-- extracting... [rename]
+-- extracting... [clean up]
+-- extracting... done
+[5/36] No update step for 'transcribe_src'
+[6/36] Performing patch step for 'transcribe_src'
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file ggml/src/ggml.c
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file src/transcribe-arch.cpp
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file ggml/src/ggml-cpu/ggml-cpu.c
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file src/arch/parakeet/model.cpp
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file src/arch/parakeet/decoder.cpp
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file ggml/src/ggml-cpu/llamafile/sgemm.cpp
+[7/36] No configure step for 'transcribe_src'
+[8/36] No build step for 'transcribe_src'
+[9/36] No install step for 'transcribe_src'
+[10/36] Completed 'transcribe_src'
+[11/36] Creating directories for 'transcribe_armv8'
+[12/36] Creating directories for 'transcribe_dotprod'
+[13/36] No download step for 'transcribe_dotprod'
+[14/36] No download step for 'transcribe_armv8'
+[15/36] No update step for 'transcribe_armv8'
+[16/36] No update step for 'transcribe_dotprod'
+[17/36] No patch step for 'transcribe_armv8'
+[18/36] No patch step for 'transcribe_dotprod'
+[19/36] Performing configure step for 'transcribe_dotprod'
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/Debug/5f2f2m43/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  CMakeLists.txt:27 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/Debug/5f2f2m43/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  CMakeLists.txt:27 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCInformation.cmake:48 (include)
+  CMakeLists.txt:27 (project)
+
+
+-- transcribe version: 0.4.1 (commit unknown)
+-- Setting GGML_NATIVE_DEFAULT to OFF
+-- CMAKE_SYSTEM_PROCESSOR: aarch64
+-- GGML_SYSTEM_ARCH: ARM
+-- Including CPU backend
+-- ARM detected
+-- Checking for ARM features using flags:
+--   -march=armv8.2-a+dotprod+fp16
+-- Adding CPU backend variant ggml-cpu: -march=armv8.2-a+dotprod+fp16 
+-- ggml version: 0.26.0
+-- ggml commit:  7a66a00
+-- transcribe: TRANSCRIBE_USE_SYSTEM_BLAS=OFF — decoder uses scalar fallback (official-wheel posture; no system BLAS vendored)
+-- Configuring done (0.5s)
+CMake Warning in src/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/Debug/5f2f2m43/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/src/CMakeFiles/transcribe.dir/./
+
+  has 213 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    arch/voxtral_realtime/capabilities.cpp.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Generating done (0.2s)
+-- Build files have been written to: F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/Debug/5f2f2m43/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build
+[20/36] Performing configure step for 'transcribe_armv8'
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/Debug/5f2f2m43/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  CMakeLists.txt:27 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/Debug/5f2f2m43/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  CMakeLists.txt:27 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCInformation.cmake:48 (include)
+  CMakeLists.txt:27 (project)
+
+
+-- transcribe version: 0.4.1 (commit unknown)
+-- Setting GGML_NATIVE_DEFAULT to OFF
+-- CMAKE_SYSTEM_PROCESSOR: aarch64
+-- GGML_SYSTEM_ARCH: ARM
+-- Including CPU backend
+-- ARM detected
+-- Checking for ARM features using flags:
+--   -march=armv8-a
+-- Adding CPU backend variant ggml-cpu: -march=armv8-a 
+-- ggml version: 0.26.0
+-- ggml commit:  7a66a00
+-- transcribe: TRANSCRIBE_USE_SYSTEM_BLAS=OFF — decoder uses scalar fallback (official-wheel posture; no system BLAS vendored)
+-- Configuring done (0.5s)
+CMake Warning in src/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/Debug/5f2f2m43/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/src/CMakeFiles/transcribe.dir/./
+
+  has 209 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    arch/moonshine_streaming/capabilities.cpp.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Generating done (0.2s)
+-- Build files have been written to: F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/Debug/5f2f2m43/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build
+[21/36] Performing build step for 'transcribe_armv8'
+[1/10] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.c.o
+[2/10] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-arch.cpp.o
+[3/10] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o
+[4/10] Linking CXX static library ggml\src\libggml-base.a
+[5/10] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/llamafile/sgemm.cpp.o
+[6/10] Linking CXX static library ggml\src\libggml-cpu.a
+[7/10] Linking CXX static library ggml\src\libggml.a
+[8/10] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/model.cpp.o
+[9/10] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/decoder.cpp.o
+[10/10] Linking CXX static library src\libtranscribe.a
+[22/36] Performing build step for 'transcribe_dotprod'
+[1/10] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.c.o
+[2/10] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-arch.cpp.o
+[3/10] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o
+[4/10] Linking CXX static library ggml\src\libggml-base.a
+[5/10] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/llamafile/sgemm.cpp.o
+[6/10] Linking CXX static library ggml\src\libggml-cpu.a
+[7/10] Linking CXX static library ggml\src\libggml.a
+[8/10] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/model.cpp.o
+[9/10] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/decoder.cpp.o
+[10/10] Linking CXX static library src\libtranscribe.a
+[23/36] No install step for 'transcribe_armv8'
+[24/36] No install step for 'transcribe_dotprod'
+[25/36] Completed 'transcribe_armv8'
+[26/36] Completed 'transcribe_dotprod'
+[27/36] Building C object CMakeFiles/voiceengine.dir/openmp_runtime.c.o
+[28/36] Building C object CMakeFiles/voiceengine.dir/cpu_affinity_jni.c.o
+[29/36] Building C object CMakeFiles/voiceengine_dotprod.dir/cpu_affinity_jni.c.o
+[30/36] Building C object CMakeFiles/voiceengine_dotprod.dir/openmp_runtime.c.o
+[31/36] Building CXX object CMakeFiles/voiceengine.dir/voiceengine_jni.cpp.o
+[32/36] Building CXX object CMakeFiles/voiceengine.dir/hexenglish.cpp.o
+[33/36] Building CXX object CMakeFiles/voiceengine_dotprod.dir/hexenglish.cpp.o
+[34/36] Building CXX object CMakeFiles/voiceengine_dotprod.dir/voiceengine_jni.cpp.o
+[35/36] Linking CXX shared library F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\voice-engine\adapter\android\build\intermediates\cxx\Debug\5f2f2m43\obj\arm64-v8a\libvoiceengine_dotprod.so
+[36/36] Linking CXX shared library F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\voice-engine\adapter\android\build\intermediates\cxx\Debug\5f2f2m43\obj\arm64-v8a\libvoiceengine.so

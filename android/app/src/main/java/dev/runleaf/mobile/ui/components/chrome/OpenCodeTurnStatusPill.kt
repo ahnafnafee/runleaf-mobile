@@ -1,0 +1,428 @@
+package dev.runleaf.mobile.ui.components
+
+import android.content.res.Configuration
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameMillis
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import dev.runleaf.mobile.R
+import dev.runleaf.mobile.theme.RunleafTheme
+import dev.runleaf.mobile.theme.openCodeColor
+import dev.runleaf.mobile.ui.icons.RunleafIcons
+import dev.runleaf.mobile.ui.text.ResourcesUiTextLookup
+import kotlin.math.max
+import kotlin.math.roundToInt
+
+private const val TURN_PILL_WIDTH_MS = 420
+private const val TURN_PILL_ROLL_OUT_MS = 220
+private const val TURN_PILL_ROLL_IN_MS = 300
+private const val TURN_PILL_ROLL_IN_DELAY_MS = 110
+private const val TURN_PILL_CROSSFADE_MS = 160
+private const val TURN_PILL_LEAVE_MS = 240
+private const val TURN_PILL_LEAVING_SCALE = 0.96f
+private val TurnPillRollDistance = 9.dp
+private val TurnPillIconSize = 16.dp
+private val TurnPillIconSpacing = 6.dp
+private val TurnPillPaddingHorizontal = 14.dp
+private val TurnPillCompactPaddingHorizontal = 10.dp
+private val TurnPillWidthEasing = CubicBezierEasing(0.3f, 1.18f, 0.5f, 1f)
+private val TurnPillRollOutEasing = CubicBezierEasing(0.3f, 0f, 0.2f, 1f)
+private val TurnPillRollInEasing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)
+
+/** The mark of a turn pill that waits on the user. */
+internal enum class RunleafTurnStatusAttentionMark {
+    /** Waiting: a pulsing dot. */
+    PulsingDot,
+
+    /** A collapsed panel: an up arrow, since a tap brings it back. */
+    Reopen,
+}
+
+/** What the turn status pill says. */
+internal sealed interface RunleafTurnStatusPillPhase {
+    /** The turn is running; [label] is "Working", "Compacting…" and so on. */
+    data class Working(
+        val label: String,
+    ) : RunleafTurnStatusPillPhase
+
+    /** The turn waits on the user: amber text and ring. */
+    data class Attention(
+        val label: String,
+        val mark: RunleafTurnStatusAttentionMark,
+    ) : RunleafTurnStatusPillPhase
+
+    /** The turn failed: error text, no mark. */
+    data class Failed(
+        val label: String,
+    ) : RunleafTurnStatusPillPhase
+
+    /** The turn just ended. */
+    data object Done : RunleafTurnStatusPillPhase
+}
+
+/** The label a phase shows; [doneLabel] for Done. */
+internal fun RunleafTurnStatusPillPhase.label(doneLabel: String): String =
+    when (this) {
+        is RunleafTurnStatusPillPhase.Working -> label
+        is RunleafTurnStatusPillPhase.Attention -> label
+        is RunleafTurnStatusPillPhase.Failed -> label
+        RunleafTurnStatusPillPhase.Done -> doneLabel
+    }
+
+/** Everything in a full turn pill except its label text. */
+internal fun openCodeTurnStatusPillChromeWidth(
+    phase: RunleafTurnStatusPillPhase,
+    hasClose: Boolean,
+): Dp = floatingPillChromeWidth(hasMark = phase !is RunleafTurnStatusPillPhase.Failed, hasClose = hasClose)
+
+/**
+ * The turn's status on floating pill chrome: one pill that changes state in place. Working to
+ * Done fades the indicator's dots into the check while the width follows and the label rolls. [compact]
+ * folds it to a round mark and [leaving] fades it out. With animations off it is a short
+ * crossfade. [onClick] makes it a button, and [onClose] adds the trailing ✕ for a failure.
+ */
+@Composable
+internal fun RunleafTurnStatusPill(
+    phase: RunleafTurnStatusPillPhase,
+    modifier: Modifier = Modifier,
+    compact: Boolean = false,
+    leaving: Boolean = false,
+    /** Caps the whole pill when the row cannot fit it: the label truncates. */
+    maxWidthPx: Int? = null,
+    accessibilityLabel: String? = null,
+    onClick: (() -> Unit)? = null,
+    onClose: (() -> Unit)? = null,
+) {
+    val animationsOn = rememberFloatingPillAnimationsOn()
+    val chromeWidthPx = with(LocalDensity.current) { openCodeTurnStatusPillChromeWidth(phase, onClose != null).roundToPx() }
+    val maxLabelPx = maxWidthPx?.let { (it - chromeWidthPx).coerceAtLeast(0) }
+    val isDone = phase == RunleafTurnStatusPillPhase.Done
+    val isFailed = phase is RunleafTurnStatusPillPhase.Failed
+    val attentionMark = (phase as? RunleafTurnStatusPillPhase.Attention)?.mark
+    val doneLabel = stringResource(R.string.common_done)
+    // The last label that was not Done, so it can roll out while Done rolls in.
+    var activeLabel by remember { mutableStateOf(if (isDone) "" else phase.label(doneLabel)) }
+    if (!isDone) activeLabel = phase.label(doneLabel)
+    val shownLabel = if (isDone) doneLabel else activeLabel
+    val spoken = accessibilityLabel ?: shownLabel
+    val warning = openCodeColor("warning")
+    val activeColor by animateColorAsState(
+        targetValue =
+            when (phase) {
+                is RunleafTurnStatusPillPhase.Attention -> warning
+                is RunleafTurnStatusPillPhase.Failed -> MaterialTheme.colorScheme.error
+                else -> openCodeColor("text-base")
+            },
+        animationSpec = tween(if (animationsOn) TURN_PILL_ROLL_OUT_MS else 0),
+        label = "turnPillTone",
+    )
+    val markGap by animateDpAsState(
+        targetValue = if (isFailed) 0.dp else TurnPillIconSpacing,
+        animationSpec = if (animationsOn) tween(260, easing = FastOutSlowInEasing) else tween(0),
+        label = "turnPillMarkGap",
+    )
+
+    val paddingHorizontal by animateDpAsState(
+        targetValue = if (compact) TurnPillCompactPaddingHorizontal else TurnPillPaddingHorizontal,
+        animationSpec = if (animationsOn) tween(260, easing = FastOutSlowInEasing) else tween(0),
+        label = "turnPillPadding",
+    )
+    val reveal by animateFloatAsState(
+        targetValue = if (compact) 0f else 1f,
+        animationSpec = if (animationsOn) tween(260, easing = FastOutSlowInEasing) else tween(0),
+        label = "turnPillReveal",
+    )
+    val leave by animateFloatAsState(
+        targetValue = if (leaving) 1f else 0f,
+        animationSpec = tween(TURN_PILL_LEAVE_MS),
+        label = "turnPillLeave",
+    )
+    val swap = remember { Animatable(if (isDone) 1f else 0f) }
+    LaunchedEffect(isDone, animationsOn) {
+        val target = if (isDone) 1f else 0f
+        if (animationsOn && isDone) {
+            swap.animateTo(target, tween(TURN_PILL_WIDTH_MS, easing = TurnPillWidthEasing))
+        } else {
+            swap.snapTo(target)
+        }
+    }
+    val rollOut by animateFloatAsState(
+        targetValue = if (isDone) 1f else 0f,
+        animationSpec =
+            if (animationsOn) tween(TURN_PILL_ROLL_OUT_MS, easing = TurnPillRollOutEasing) else tween(TURN_PILL_CROSSFADE_MS),
+        label = "turnPillRollOut",
+    )
+    val rollIn by animateFloatAsState(
+        targetValue = if (isDone) 1f else 0f,
+        animationSpec =
+            if (animationsOn) {
+                tween(TURN_PILL_ROLL_IN_MS, delayMillis = TURN_PILL_ROLL_IN_DELAY_MS, easing = TurnPillRollInEasing)
+            } else {
+                tween(TURN_PILL_CROSSFADE_MS)
+            },
+        label = "turnPillRollIn",
+    )
+    val latestOnClose by rememberUpdatedState(onClose)
+    val closeSpec = tween<IntSize>(260, easing = FastOutSlowInEasing)
+
+    // The surface sits behind the content, so its clip does not cut the ✕'s 48 dp touch target.
+    Box(
+        modifier =
+            modifier
+                .graphicsLayer {
+                    alpha = 1f - leave
+                    if (animationsOn) {
+                        val scale = 1f + (TURN_PILL_LEAVING_SCALE - 1f) * leave
+                        scaleX = scale
+                        scaleY = scale
+                    }
+                }.defaultMinSize(minHeight = FloatingPillMinHeight),
+        contentAlignment = Alignment.Center,
+    ) {
+        Surface(
+            modifier = Modifier.matchParentSize(),
+            shape = FloatingPillShape,
+            color = RunleafFloatingPillStyle.fill(),
+            border = if (attentionMark != null) BorderStroke(1.dp, warning) else RunleafFloatingPillStyle.border(),
+            tonalElevation = 2.dp,
+            shadowElevation = 4.dp,
+        ) {}
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                modifier =
+                    Modifier
+                        .clip(FloatingPillShape)
+                        .then(
+                            if (onClick != null) {
+                                Modifier
+                                    .openCodeFocusRing(FloatingPillShape)
+                                    .clickable(role = Role.Button, onClick = onClick)
+                            } else {
+                                Modifier
+                            },
+                        ).clearAndSetSemantics {
+                            contentDescription = spoken
+                            if (!isDone) liveRegion = LiveRegionMode.Polite
+                        }.defaultMinSize(minHeight = FloatingPillMinHeight)
+                        .padding(horizontal = paddingHorizontal),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                // A failure has no mark, unless it is ever folded and the mark is all there is.
+                AnimatedVisibility(
+                    visible = !isFailed || compact,
+                    enter = expandHorizontally(closeSpec, expandFrom = Alignment.Start) + fadeIn(),
+                    exit = shrinkHorizontally(closeSpec, shrinkTowards = Alignment.Start) + fadeOut(),
+                ) {
+                    TurnStatusMark(isDone = isDone, attentionMark = attentionMark, tint = activeColor, animationsOn = animationsOn)
+                }
+                TurnStatusLabels(
+                    workingLabel = activeLabel,
+                    doneLabel = doneLabel,
+                    workingColor = activeColor,
+                    maxLabelPx = maxLabelPx,
+                    gap = markGap,
+                    reveal = reveal,
+                    swap = { swap.value },
+                    rollOut = rollOut,
+                    rollIn = rollIn,
+                    slides = animationsOn,
+                )
+            }
+            AnimatedVisibility(
+                visible = onClose != null && !compact,
+                enter = expandHorizontally(closeSpec, expandFrom = Alignment.Start, clip = false) + fadeIn(),
+                exit = shrinkHorizontally(closeSpec, shrinkTowards = Alignment.Start, clip = false) + fadeOut(),
+            ) {
+                FloatingPillClose(
+                    description =
+                        floatingPillCloseDescription(
+                            RunleafFloatingPillLayout.Closable(activeLabel),
+                            ResourcesUiTextLookup(LocalResources.current),
+                        ),
+                    onClose = { latestOnClose?.invoke() },
+                )
+            }
+        }
+    }
+}
+
+/** The working indicator, which turns into the check when the turn is done. */
+@Composable
+private fun TurnStatusMark(
+    isDone: Boolean,
+    attentionMark: RunleafTurnStatusAttentionMark?,
+    tint: Color,
+    animationsOn: Boolean,
+) {
+    val doneMs = if (animationsOn) RunleafBinaryGeometry.DONE_MS else RunleafBinaryGeometry.REDUCED_DONE_MS
+    // Already done when first shown: the plain check, with no fade.
+    val elapsedMs = remember { mutableLongStateOf(if (isDone) doneMs else 0L) }
+    var wasDone by remember { mutableStateOf(isDone) }
+    if (isDone != wasDone) {
+        // Set during composition so the first Done frame still shows the dots.
+        elapsedMs.longValue = 0L
+        wasDone = isDone
+    }
+    LaunchedEffect(isDone) {
+        if (!isDone || elapsedMs.longValue >= doneMs) return@LaunchedEffect
+        val start = withFrameMillis { it }
+        while (elapsedMs.longValue < doneMs) {
+            withFrameMillis { elapsedMs.longValue = it - start }
+        }
+    }
+    Box(modifier = Modifier.size(TurnPillIconSize), contentAlignment = Alignment.Center) {
+        when (attentionMark) {
+            RunleafTurnStatusAttentionMark.PulsingDot -> FloatingPillPulsingDot()
+            RunleafTurnStatusAttentionMark.Reopen ->
+                Icon(RunleafIcons.ArrowUpward, contentDescription = null, tint = tint, modifier = Modifier.size(TurnPillIconSize))
+            null ->
+                RunleafBinaryIndicator(
+                    color = openCodeColor("text-base"),
+                    checkColor = openCodeColor("text-strong"),
+                    doneProgress = { if (isDone) RunleafBinaryGeometry.doneProgress(elapsedMs.longValue, doneMs) else 0f },
+                )
+        }
+    }
+}
+
+/** Both labels stay measured, so the width can travel between them while they roll. */
+@Composable
+private fun TurnStatusLabels(
+    workingLabel: String,
+    doneLabel: String,
+    workingColor: Color,
+    maxLabelPx: Int?,
+    gap: Dp,
+    reveal: Float,
+    swap: () -> Float,
+    rollOut: Float,
+    rollIn: Float,
+    slides: Boolean,
+) {
+    val style = MaterialTheme.typography.labelLarge
+    val distance = TurnPillRollDistance
+    Layout(
+        modifier =
+            Modifier
+                .graphicsLayer { alpha = reveal }
+                // Clip sideways only, so the rolling label can travel past its own line.
+                .drawWithContent {
+                    clipRect(top = -distance.toPx(), bottom = size.height + distance.toPx()) {
+                        this@drawWithContent.drawContent()
+                    }
+                },
+        content = {
+            Text(
+                text = workingLabel,
+                style = style,
+                color = workingColor,
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis,
+                modifier =
+                    Modifier
+                        .graphicsLayer {
+                            alpha = 1f - rollOut
+                            if (slides) translationY = -distance.toPx() * rollOut
+                        }
+                        // A new label eases the pill's width instead of snapping it.
+                        .animateContentSize(if (slides) tween(260, easing = FastOutSlowInEasing) else snap()),
+            )
+            Text(
+                text = doneLabel,
+                style = style,
+                color = openCodeColor("text-strong"),
+                maxLines = 1,
+                softWrap = false,
+                modifier =
+                    Modifier.graphicsLayer {
+                        alpha = rollIn
+                        if (slides) translationY = distance.toPx() * (1f - rollIn)
+                    },
+            )
+        },
+    ) { measurables, _ ->
+        val loose = Constraints(maxWidth = maxLabelPx ?: Constraints.Infinity)
+        val placeables = measurables.map { it.measure(loose) }
+        val gapPx = gap.toPx()
+        val first = placeables[0].width
+        val last = placeables[1].width
+        val labelWidth = first + (last - first) * swap()
+        val width = ((labelWidth + gapPx) * reveal).roundToInt().coerceAtLeast(0)
+        val height = max(placeables[0].height, placeables[1].height)
+        layout(width, height) {
+            placeables.forEach { it.placeRelative(gapPx.roundToInt(), (height - it.height) / 2) }
+        }
+    }
+}
+
+@Preview(showBackground = true, name = "Turn Status Pill")
+@Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES, name = "Turn Status Pill Dark")
+@Composable
+private fun RunleafTurnStatusPillPreview() {
+    RunleafTheme {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            RunleafTurnStatusPill(RunleafTurnStatusPillPhase.Working("Working"))
+            RunleafTurnStatusPill(RunleafTurnStatusPillPhase.Done)
+            RunleafTurnStatusPill(RunleafTurnStatusPillPhase.Attention("Waiting for you", RunleafTurnStatusAttentionMark.PulsingDot))
+            RunleafTurnStatusPill(RunleafTurnStatusPillPhase.Attention("Review permission", RunleafTurnStatusAttentionMark.Reopen), onClick = {})
+            RunleafTurnStatusPill(RunleafTurnStatusPillPhase.Failed("Request failed"), onClick = {}, onClose = {})
+            RunleafTurnStatusPill(RunleafTurnStatusPillPhase.Working("Working"), compact = true)
+            RunleafTurnStatusPill(RunleafTurnStatusPillPhase.Done, compact = true)
+        }
+    }
+}

@@ -1,0 +1,245 @@
+package dev.runleaf.mobile.ui.sessionchat.view
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import dev.runleaf.mobile.ProductAnalytics
+import dev.runleaf.mobile.ProductPresentedScreenViewEffect
+import dev.runleaf.mobile.R
+import dev.runleaf.mobile.domain.shell.AgentShell
+import dev.runleaf.mobile.ui.components.RunleafBottomSheet
+import dev.runleaf.mobile.ui.components.RunleafFloatingPill
+import dev.runleaf.mobile.ui.components.RunleafFloatingPillLayout
+import dev.runleaf.mobile.ui.components.RunleafFloatingPillState
+import dev.runleaf.mobile.ui.components.RunleafSectionHeader
+import dev.runleaf.mobile.ui.components.RunleafSectionHeaderInset
+import dev.runleaf.mobile.ui.components.RunleafSegmentedControl
+import dev.runleaf.mobile.ui.components.RunleafSegmentedControlOption
+import dev.runleaf.mobile.ui.components.RunleafShellRow
+import dev.runleaf.mobile.ui.components.RunleafTaskRow
+import dev.runleaf.mobile.ui.components.RunleafTaskRowState
+import dev.runleaf.mobile.ui.components.openCodeBottomSheetContentInset
+import dev.runleaf.mobile.theme.openCodeColor
+import dev.runleaf.mobile.ui.sessionchat.SessionChatBackgroundWork
+import dev.runleaf.mobile.ui.sessionchat.SessionChatBackgroundWorkPill
+import dev.runleaf.mobile.ui.sessionchat.SessionChatBackgroundWorkTab
+import dev.runleaf.mobile.ui.sessionchat.SessionChatChildSessionElapsed
+import dev.runleaf.mobile.ui.sessionchat.SessionChatSubagent
+import dev.runleaf.mobile.ui.sessionchat.SessionChatSubagentStatus
+import kotlinx.coroutines.delay
+import dev.runleaf.mobile.ui.text.resolve
+
+/**
+ * Background work pill for Session Chat: "3 subagents" with a spinner, or the amber
+ * "general needs input · 2 running" with a pulsing dot. Opens the background work panel.
+ */
+@Composable
+fun SessionChatBackgroundWorkPill(
+    pill: SessionChatBackgroundWorkPill,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    compact: Boolean = false,
+) {
+    RunleafFloatingPill(
+        layout = RunleafFloatingPillLayout.Counter(pill.label, waiting = pill.needsInput),
+        state = if (pill.needsInput) RunleafFloatingPillState.NeedsAttention else RunleafFloatingPillState.Live,
+        modifier = modifier,
+        compact = compact,
+        accessibilityLabel = pill.accessibilityLabel,
+        onClick = onClick,
+    )
+}
+
+/**
+ * The background work panel list: a Running / Done segmented control over the rows (#966).
+ * Running holds waiting and running subagents, then running shells; Done holds finished,
+ * failed and stopped subagents, newest first. Rows carry live timers. Tapping a subagent
+ * with a known session opens it; tapping a shell opens its output.
+ */
+@Composable
+fun SessionChatBackgroundWorkList(
+    subagents: List<SessionChatSubagent>,
+    shells: List<AgentShell>,
+    onOpenSubagent: (SessionChatSubagent) -> Unit,
+    onOpenShell: (AgentShell) -> Unit,
+    modifier: Modifier = Modifier,
+    tab: SessionChatBackgroundWorkTab = SessionChatBackgroundWorkTab.Running,
+    onTabSelected: (SessionChatBackgroundWorkTab) -> Unit = {},
+    doneUnseen: Boolean = false,
+) {
+    val tabs = SessionChatBackgroundWork.tabs(subagents)
+    val ticking = tabs.running.isNotEmpty() || shells.isNotEmpty()
+    val nowMs by produceState(initialValue = System.currentTimeMillis(), ticking) {
+        value = System.currentTimeMillis()
+        while (ticking) {
+            delay(1_000)
+            value = System.currentTimeMillis()
+        }
+    }
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        RunleafSegmentedControl(
+            options =
+                listOf(
+                    RunleafSegmentedControlOption(
+                        id = SessionChatBackgroundWorkTab.Running,
+                        title = stringResource(R.string.session_chat_sheet_background_work_tab_running),
+                        count = tabs.running.size + shells.size,
+                    ),
+                    RunleafSegmentedControlOption(
+                        id = SessionChatBackgroundWorkTab.Done,
+                        title = stringResource(R.string.session_chat_sheet_background_work_tab_done),
+                        count = tabs.done.size,
+                        unseen = doneUnseen,
+                    ),
+                ),
+            selection = tab,
+            onSelect = onTabSelected,
+            modifier = Modifier.padding(bottom = 4.dp),
+        )
+        when (tab) {
+            SessionChatBackgroundWorkTab.Running -> {
+                if (tabs.running.isEmpty() && shells.isEmpty()) {
+                    EmptyTabText(stringResource(R.string.session_chat_sheet_background_work_running_empty))
+                }
+                val sectioned = tabs.running.isNotEmpty() && shells.isNotEmpty()
+                if (sectioned) {
+                    RunleafSectionHeader(
+                        title = stringResource(R.string.session_chat_sheet_background_work_subagents),
+                        inset = RunleafSectionHeaderInset.Flush,
+                    )
+                }
+                tabs.running.forEach { subagent -> SubagentRow(subagent, nowMs, onOpenSubagent) }
+                if (shells.isNotEmpty()) {
+                    if (sectioned) {
+                        RunleafSectionHeader(
+                            title = stringResource(R.string.session_chat_sheet_background_work_shells),
+                            inset = RunleafSectionHeaderInset.Flush,
+                        )
+                    }
+                    shells.forEach { shell ->
+                        RunleafShellRow(
+                            command = shell.command,
+                            description = shell.description,
+                            elapsed = SessionChatChildSessionElapsed.format(shell.startedAtMs, nowMs),
+                            onClick = { onOpenShell(shell) },
+                        )
+                    }
+                }
+            }
+            SessionChatBackgroundWorkTab.Done -> {
+                if (tabs.done.isEmpty()) EmptyTabText(stringResource(R.string.session_chat_sheet_background_work_done_empty))
+                tabs.done.forEach { subagent -> SubagentRow(subagent, nowMs, onOpenSubagent) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SubagentRow(
+    subagent: SessionChatSubagent,
+    nowMs: Long,
+    onOpenSubagent: (SessionChatSubagent) -> Unit,
+) {
+    val text = SessionChatBackgroundWork.rowText(subagent, nowMs)
+    RunleafTaskRow(
+        title = text.title,
+        state = subagent.status.taskRowState,
+        tag = text.tag,
+        detail = text.detail?.resolve(),
+        detailCaption = text.detailCaption?.resolve(),
+        time = text.time,
+        onClick = if (subagent.childSessionId == null) null else ({ onOpenSubagent(subagent) }),
+    )
+}
+
+@Composable
+private fun EmptyTabText(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodyMedium,
+        color = openCodeColor("text-weak"),
+        modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
+        textAlign = TextAlign.Center,
+    )
+}
+
+/**
+ * The background work panel: what the open session runs beside the conversation. Opens on
+ * Running; reports while Done is on screen so the view model can clear its dot.
+ */
+@Composable
+internal fun SessionChatBackgroundWorkSheet(
+    visible: Boolean,
+    subagents: List<SessionChatSubagent>,
+    shells: List<AgentShell>,
+    onOpenSubagent: (SessionChatSubagent) -> Unit,
+    onOpenShell: (AgentShell) -> Unit,
+    onDismiss: () -> Unit,
+    doneUnseen: Boolean = false,
+    onDoneVisibleChange: (Boolean) -> Unit = {},
+) {
+    ProductPresentedScreenViewEffect(
+        screenId = ProductAnalytics.Screen.SESSION_SUBAGENTS,
+        presentation = ProductAnalytics.Presentation.SHEET,
+        visible = visible,
+    )
+    var tab by remember(visible) { mutableStateOf(SessionChatBackgroundWorkTab.Running) }
+    val doneVisible = visible && tab == SessionChatBackgroundWorkTab.Done
+    LaunchedEffect(doneVisible) { onDoneVisibleChange(doneVisible) }
+
+    RunleafBottomSheet(
+        visible = visible,
+        title = stringResource(R.string.session_chat_sheet_background_work_title),
+        onDismissRequest = {
+            ProductAnalytics.logUserAction(
+                screenId = ProductAnalytics.Screen.SESSION_SUBAGENTS,
+                actionId = ProductAnalytics.Action.SUBAGENTS_DISMISS,
+            )
+            onDismiss()
+        },
+    ) {
+        SessionChatBackgroundWorkList(
+            subagents = subagents,
+            shells = shells,
+            onOpenSubagent = { subagent ->
+                onDismiss()
+                onOpenSubagent(subagent)
+            },
+            onOpenShell = { shell ->
+                onDismiss()
+                onOpenShell(shell)
+            },
+            modifier = Modifier.openCodeBottomSheetContentInset(),
+            tab = tab,
+            onTabSelected = { tab = it },
+            doneUnseen = doneUnseen,
+        )
+    }
+}
+
+internal val SessionChatSubagentStatus.taskRowState: RunleafTaskRowState
+    get() =
+        when (this) {
+            SessionChatSubagentStatus.Running -> RunleafTaskRowState.Running
+            SessionChatSubagentStatus.WaitingForInput -> RunleafTaskRowState.WaitingForInput
+            SessionChatSubagentStatus.Done -> RunleafTaskRowState.Done
+            SessionChatSubagentStatus.Failed -> RunleafTaskRowState.Failed
+            SessionChatSubagentStatus.Stopped -> RunleafTaskRowState.Stopped
+        }

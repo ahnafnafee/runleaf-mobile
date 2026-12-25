@@ -1,0 +1,716 @@
+--------- beginning of main
+12-25 02:05:26.149  1149  1149 I ImeTracker: com.google.android.apps.nexuslauncher:6759f9e0: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-25 02:05:26.149  1448  1448 I SubtypeOperator: SubtypeOperator$1.onBindInput():53 
+12-25 02:05:26.150  1448  1448 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2477 
+12-25 02:05:26.151  1448  1448 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1614 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[], initialToolType=0}}, false)
+12-25 02:05:26.151  1448  1448 W LatinInputMethodServiceBase: LatinInputMethodServiceBase.updateInputViewCoverNavigation():369 Null input view, cannot update padding!
+12-25 02:05:26.152  1448  5938 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatusInternal():119 repeatCheckTimes = 0, locked = false
+12-25 02:05:26.152   757  2282 I ImeTracker: system_server:fa27e063: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+12-25 02:05:26.154  1448  5938 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatusInternal():119 repeatCheckTimes = 1, locked = false
+12-25 02:05:26.154  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.154  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... .......D 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.156  3748  5934 I Finsky:background: [144] Wrote row to frosting DB: 6165
+12-25 02:05:26.159   757   780 I ImeTracker: system_server:fa27e063: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 02:05:26.174  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.174  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+--------- beginning of system
+12-25 02:05:26.178   757   757 D AS.AudioService: received android.intent.action.PACKAGE_ADDED replacing: true archival: false for package dev.runleaf.mobile with uid 10238
+12-25 02:05:26.179  3748  5934 I Finsky:background: [144] Wrote row to frosting DB: 6166
+12-25 02:05:26.183  2298  5942 I Finsky  : [201] SCH: Received scheduling request: Id: 12-1, Constraints: [{ L: 15000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+12-25 02:05:26.187  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.187  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.188   757   853 I RoleService: Granting default roles...
+12-25 02:05:26.188   757  2282 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-25 02:05:26.189  3748  3748 I Finsky:background: [2] aqgk - Received: android.intent.action.PACKAGE_ADDED, [MqrwKLiXaRN4v9CyreX4bXyQ9EXqZMvzEbgoVTNoeLs]
+12-25 02:05:26.190  1149  1157 W System  : A resource failed to call release. 
+12-25 02:05:26.195   757  2270 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-25 02:05:26.196   757  2270 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-25 02:05:26.199   757  2270 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-25 02:05:26.232   757  2270 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-25 02:05:26.233  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.233  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.238  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.238  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.238  1149  1951 W HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-25 02:05:26.238  1149  1951 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-25 02:05:26.238  2298  2298 I Finsky  : [2] aqgr - Received: android.intent.action.PACKAGE_ADDED, [MqrwKLiXaRN4v9CyreX4bXyQ9EXqZMvzEbgoVTNoeLs]
+12-25 02:05:26.241  1138  1357 D ImsResolver: maybeAddedImsService, packageName: dev.runleaf.mobile
+12-25 02:05:26.241  1138  1357 V ImsResolver: searchForImsServices: package=dev.runleaf.mobile, users=[UserHandle{0}]
+12-25 02:05:26.242  2298  2298 I Finsky  : [2] DTU: Received onPackageAdded, replacing: true
+12-25 02:05:26.244  1138  1357 V ImsResolver: searchForImsServices: package=dev.runleaf.mobile, users=[UserHandle{0}]
+12-25 02:05:26.246  2062  2062 W TimedProcessReaper: Current importance is: 100
+12-25 02:05:26.247  1138  1138 W VvmPkgInstalledRcvr: carrierVvmPkgAdded: carrier vvm packages doesn't contain dev.runleaf.mobile
+12-25 02:05:26.248  1138  1138 D ActivityThread: Package [dev.runleaf.mobile] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-25 02:05:26.248  1138  1138 D ActivityThread: Package [dev.runleaf.mobile] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-25 02:05:26.250  2298  5943 I Finsky  : [202] Asset module broadcast after update successful for package dev.runleaf.mobile.
+12-25 02:05:26.251  3748  5934 I Finsky:background: [144] Wrote row to frosting DB: 6167
+12-25 02:05:26.254  2298  5942 I Finsky  : [201] SCH: Received scheduling request: Id: 12-1, Constraints: [{ L: 15000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+12-25 02:05:26.255  2298  2298 I Finsky  : [2] aqgr - Received: android.intent.action.PACKAGE_ADDED, [MqrwKLiXaRN4v9CyreX4bXyQ9EXqZMvzEbgoVTNoeLs]
+12-25 02:05:26.258  2298  2298 I Finsky  : [2] aqgr - Deduping intent android.intent.action.PACKAGE_ADDED
+12-25 02:05:26.259  2298  2298 I Finsky  : [2] aqgr - Received: android.intent.action.PACKAGE_ADDED, [MqrwKLiXaRN4v9CyreX4bXyQ9EXqZMvzEbgoVTNoeLs]
+12-25 02:05:26.263  3748  3821 I Finsky:background: [58] IQ:PSL: skipping onPackageRemoved(replacing=true) for untracked package=dev.runleaf.mobile
+12-25 02:05:26.266  2298  2298 I Finsky  : [2] aqgr - Deduping intent android.intent.action.PACKAGE_ADDED
+12-25 02:05:26.266  2298  2298 I Finsky  : [2] Memory trim requested to level 40
+12-25 02:05:26.266  2298  2298 I Finsky  : [2] Flushing in-memory image cache
+12-25 02:05:26.266  2298  2298 I Finsky  : [2] Flushing in-memory Lottie composition cache
+12-25 02:05:26.266  2298  2298 I Finsky  : [2] Memory trim requested to level 40
+12-25 02:05:26.266  2298  2298 I Finsky  : [2] Flushing in-memory image cache
+12-25 02:05:26.266  2298  2298 I Finsky  : [2] Flushing in-memory Lottie composition cache
+12-25 02:05:26.266  2298  2298 D ActivityThread: Package [dev.runleaf.mobile] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-25 02:05:26.266  2298  2298 D ActivityThread: Package [dev.runleaf.mobile] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-25 02:05:26.267  2298  2496 I Finsky  : [43] RECEIVER_PACKAGE_MONITOR#logWorkEndAndFinishGoAsync: SUCCESS
+12-25 02:05:26.309  3748  3748 I Finsky:background: [2] aqgk - Received: android.intent.action.PACKAGE_ADDED, [MqrwKLiXaRN4v9CyreX4bXyQ9EXqZMvzEbgoVTNoeLs]
+12-25 02:05:26.328   757  1377 V SafetySourceDataValidat: Package: com.android.vending has expected signature
+12-25 02:05:26.329  3748  3748 I Finsky:background: [2] aqgk - Deduping intent android.intent.action.PACKAGE_ADDED
+12-25 02:05:26.330   757  1377 V SafetySourceDataValidat: Package: com.android.vending has expected signature
+12-25 02:05:26.330  3748  3748 I Finsky:background: [2] aqgk - Received: android.intent.action.PACKAGE_ADDED, [MqrwKLiXaRN4v9CyreX4bXyQ9EXqZMvzEbgoVTNoeLs]
+12-25 02:05:26.335  3748  5934 I Finsky:background: [144] Wrote row to frosting DB: 6168
+12-25 02:05:26.352   757  4407 W SignedPackage: Package doesn't have required signing certificate: com.google.android.retaildemo
+12-25 02:05:26.353  3748  3748 I Finsky:background: [2] aqgk - Deduping intent android.intent.action.PACKAGE_ADDED
+12-25 02:05:26.353  3748  3748 D ActivityThread: Package [dev.runleaf.mobile] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-25 02:05:26.354  3748  3748 D ActivityThread: Package [dev.runleaf.mobile] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-25 02:05:26.354  3748  3826 I Finsky:background: [60] RECEIVER_PACKAGE_MONITOR_BACKGROUND#logWorkEndAndFinishGoAsync: SUCCESS
+12-25 02:05:26.354   757  4407 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION, user: 0
+12-25 02:05:26.356  1138  1138 D SatelliteController: packageStateChanged: package:dev.runleaf.mobile defaultSmsPackageName: com.google.android.apps.messaging satelliteGatewayServicePackageName: 
+12-25 02:05:26.358  3748  5934 I Finsky:background: [144] Wrote row to frosting DB: 6169
+12-25 02:05:26.359  2298  2298 I Finsky  : [2] Memory trim requested to level 40
+12-25 02:05:26.359  2298  2298 I Finsky  : [2] Flushing in-memory image cache
+12-25 02:05:26.359  2298  2298 I Finsky  : [2] Flushing in-memory Lottie composition cache
+12-25 02:05:26.359  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.359  1149  1149 D BaseDepthController: setEarlyWakeup: true
+12-25 02:05:26.360  1149  1198 D AlphabeticIndexCompat: computeSectionName: cs: Runleaf Mobile sectionName: R
+12-25 02:05:26.360  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.362  1149  1149 D AllAppsStore: setApps: apps.length=32
+12-25 02:05:26.362  1149  1149 D AllAppsStore: notifyUpdate: notifying listeners
+12-25 02:05:26.362  1149  1149 D ActivityAllAppsContainerView: onAppsUpdated; number of apps: 32
+12-25 02:05:26.362  1149  1149 D ActivityAllAppsContainerView: rebindAdapters: force: false
+12-25 02:05:26.362  1149  1149 D ActivityAllAppsContainerView: rebindAdapters: Not needed.
+12-25 02:05:26.362  1149  1149 D StatsLog: LAUNCHER_ALLAPPS_COUNT
+12-25 02:05:26.362  1149  1149 D AlphabeticalAppsList: Clearing FastScrollerSections.
+12-25 02:05:26.362  1149  1149 D AlphabeticalAppsList: Adding apps with sections. HasPrivateApps: false
+12-25 02:05:26.362  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: C with appInfoTitle: Calendar
+12-25 02:05:26.362  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Drive
+12-25 02:05:26.362  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: F with appInfoTitle: Files
+12-25 02:05:26.362  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: G with appInfoTitle: Gmail
+12-25 02:05:26.362  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: H with appInfoTitle: Hublu
+12-25 02:05:26.362  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: M with appInfoTitle: Maps
+12-25 02:05:26.362  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: P with appInfoTitle: Phone
+12-25 02:05:26.362  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: R with appInfoTitle: Reader QA
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: S with appInfoTitle: Safety
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: T with appInfoTitle: TMoble
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: V with appInfoTitle: Voice Access
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: Y with appInfoTitle: YouTube
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: Adding FastScrollSection duplicate to scroll to the bottom.
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: Clearing FastScrollerSections.
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: Adding apps with sections. HasPrivateApps: false
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: C with appInfoTitle: Calendar
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Drive
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: F with appInfoTitle: Files
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: G with appInfoTitle: Gmail
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: H with appInfoTitle: Hublu
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: M with appInfoTitle: Maps
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: P with appInfoTitle: Phone
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: R with appInfoTitle: Reader QA
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: S with appInfoTitle: Safety
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: T with appInfoTitle: TMoble
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: V with appInfoTitle: Voice Access
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: Y with appInfoTitle: YouTube
+12-25 02:05:26.363  1149  1149 D AlphabeticalAppsList: Adding FastScrollSection duplicate to scroll to the bottom.
+12-25 02:05:26.364  1149  1149 D b/387844520: getOutlineOffsetX: measured width = 198, mNormalizedIconSize = 182, last updated width = 198
+12-25 02:05:26.367   610   869 D libbinder.PermissionCache: checking android.permission.WAKEUP_SURFACE_FLINGER for uid=10191 => granted (290 us)
+12-25 02:05:26.367  3748  3748 I Finsky:background: [2] Memory trim requested to level 40
+12-25 02:05:26.370   757   757 W Looper  : Slow dispatch took 182ms main app=system_server main=true group=FOREGROUND h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@d193697 m=0
+12-25 02:05:26.370   757   757 W Looper  : Slow delivery took 291ms main app=system_server main=true group=FOREGROUND h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@2287084 m=0
+12-25 02:05:26.371   757   757 D AppSearchAppsIndexerManagerS: userid in package receiver: 10238
+12-25 02:05:26.371  3748  5934 I Finsky:background: [144] Wrote row to frosting DB: 6170
+12-25 02:05:26.374  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.374  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ......ID 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ......ID 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.379   757   757 D BackupManagerConstants: getFullBackupIntervalMilliseconds(...) returns 86400000
+12-25 02:05:26.379   757   757 D BackupManagerConstants: getFullBackupRequiredNetworkType(...) returns 2
+12-25 02:05:26.379   757   757 D BackupManagerConstants: getFullBackupRequireCharging(...) returns true
+12-25 02:05:26.381   757  4407 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-25 02:05:26.381   757  4407 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING, user: 0
+12-25 02:05:26.381   757  4407 W SignedPackage: Package doesn't have required signing certificate: com.google.android.apps.work.clouddpc
+12-25 02:05:26.387   757  1740 W ActivityTaskManager: callingPackage for (uid=2000, pid=5959) has no WPC
+12-25 02:05:26.388   757  1740 V WindowManager: DesktopModeLaunchParamsModifier: phase= 0 task=null activity=null display-area-from-current-params=null display-area-from-default-fallback=DefaultTaskDisplayArea@113901848 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@113901848 task null, skipping
+12-25 02:05:26.388   757  1740 V WindowManager: TaskLaunchParamsModifier:phase=0 task=null activity=null display-area-from-current-params=null display-area-from-default-fallback=DefaultTaskDisplayArea@113901848 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@113901848
+12-25 02:05:26.389  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.390  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.391   757   963 D BackgroundInstallControlService: Package event received: 0
+12-25 02:05:26.392   757   963 D BackgroundInstallControlService: Package event received: 0
+12-25 02:05:26.393  1264  1281 I PermissionControllerServiceImpl: Updating user sensitive for uid 10238
+12-25 02:05:26.400   757  1740 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@d036614 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-25 02:05:26.405  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.405  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.408   757   767 W system_server: Suspending all threads took: 7.328ms
+12-25 02:05:26.414   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-25 02:05:26.414   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-25 02:05:26.414   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-25 02:05:26.414   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-25 02:05:26.414   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-25 02:05:26.414   757   875 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-25 02:05:26.415   757  1563 W system_server: Unknown chunk type '200'.
+12-25 02:05:26.416   757  1740 V WindowManager: DesktopModeLaunchParamsModifier: phase= 0 task=null activity=ActivityRecord{141856510 u0 dev.runleaf.mobile/.MainActivity display-area-from-current-params=null display-area-from-default-fallback=DefaultTaskDisplayArea@113901848 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@113901848 task null, skipping
+12-25 02:05:26.416   757  1740 V WindowManager: TaskLaunchParamsModifier:phase=0 task=null activity=ActivityRecord{141856510 u0 dev.runleaf.mobile/.MainActivity t-1} display-area-from-current-params=null display-area-from-default-fallback=DefaultTaskDisplayArea@113901848 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@113901848
+12-25 02:05:26.416   757  1740 V WindowManager: DesktopModeLaunchParamsModifier: phase= 3 task=null activity=ActivityRecord{141856510 u0 dev.runleaf.mobile/.MainActivity t-1} display-area-from-current-params=null display-area-from-default-fallback=DefaultTaskDisplayArea@113901848 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@113901848 task null, skipping
+12-25 02:05:26.416   757  1740 V WindowManager: TaskLaunchParamsModifier:phase=3 task=null activity=ActivityRecord{141856510 u0 dev.runleaf.mobile/.MainActivity t-1} display-area-from-current-params=null display-area-from-default-fallback=DefaultTaskDisplayArea@113901848 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@113901848 non-freeform-task-display-area display-area=DefaultTaskDisplayArea@113901848 skip-bounds-fullscreen
+12-25 02:05:26.416   757  1563 W system_server: Unknown chunk type '200'.
+12-25 02:05:26.425   757  1740 I system_server: IncrementDisableThreadFlip blocked for 7.030ms
+12-25 02:05:26.428   757  1740 V WindowManager: DesktopModeLaunchParamsModifier: phase= 3 task=Task{c75c975 #748 type=standard A=10238:dev.runleaf.mobile} activity=ActivityRecord{141856510 u0 dev.runleaf.mobile/.MainActivity t-1} display-from-task=0 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@113901848 not entering desktop mode, skipping
+12-25 02:05:26.428   757  1740 V WindowManager: TaskLaunchParamsModifier:phase=3 task=Task{c75c975 #748 type=standard A=10238:dev.runleaf.mobile} activity=ActivityRecord{141856510 u0 dev.runleaf.mobile/.MainActivity t-1} display-from-task=0 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@113901848 inherit-from-task=fullscreen non-freeform-task-display-area display-area=DefaultTaskDisplayArea@113901848 skip-bounds-fullscreen
+12-25 02:05:26.429   610   869 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for descriptor: '(not cached)'
+12-25 02:05:26.433   757  2270 D CompatChangeReporter: Compat change id reported: 377864165; UID 10238; state: ENABLED
+12-25 02:05:26.433   757  1740 I ActivityTaskManager: Add Task{a86acdf #747 type=standard A=10238:dev.runleaf.mobile} to hidden list because adding Task{c75c975 #748 type=standard A=10238:dev.runleaf.mobile}
+12-25 02:05:26.433   757  1563 W system_server: Unknown chunk type '200'.
+12-25 02:05:26.433   757  1563 W system_server: Unknown chunk type '200'.
+12-25 02:05:26.434   757  1563 W system_server: Unknown chunk type '200'.
+12-25 02:05:26.434   757  1740 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=dev.runleaf.mobile/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+12-25 02:05:26.436  1009  1090 V WindowManagerShell: Transition requested (#15): android.os.BinderProxy@58176a2 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=748 effectiveUid=10238 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.runleaf.mobile/.MainActivity } baseActivity=ComponentInfo{dev.runleaf.mobile/dev.runleaf.mobile.MainActivity} topActivity=ComponentInfo{dev.runleaf.mobile/dev.runleaf.mobile.MainActivity} origActivity=null realActivity=ComponentInfo{dev.runleaf.mobile/dev.runleaf.mobile.MainActivity} numActivities=1 lastActiveTime=1419757 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@d910f33} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 156 - 0, 0) topActivityInfo=ActivityInfo{dd732f0 dev.runleaf.mobile.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1280, 2856) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatMode=undefinedundefined} topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransition = null, displayChange = null, requestedLocation = null, userChange = null, windowingLayerChange = null, flags = 0, debugId = 15 }
+12-25 02:05:26.436  1149  1149 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused] -[state_user_active]
+12-25 02:05:26.436  1149  1149 D BaseActivity: Launcher flags updated: [state_started|state_window_focused] -[state_resumed|state_deferred_resumed]
+12-25 02:05:26.436  1149  1149 W SplitSelectStateCtor: Missing session instanceIds
+12-25 02:05:26.436  1149  1149 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-25 02:05:26.436   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-25 02:05:26.436   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-25 02:05:26.436   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-25 02:05:26.436   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-25 02:05:26.436   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-25 02:05:26.438  1009  1090 D ShellSplitScreen: logExit: no-op, mLoggerSessionId is null
+12-25 02:05:26.439  1009  1090 V ShellDesktopMode: DesktopTasksController: handleRequest request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=748 effectiveUid=10238 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.runleaf.mobile/.MainActivity } baseActivity=ComponentInfo{dev.runleaf.mobile/dev.runleaf.mobile.MainActivity} topActivity=ComponentInfo{dev.runleaf.mobile/dev.runleaf.mobile.MainActivity} origActivity=null realActivity=ComponentInfo{dev.runleaf.mobile/dev.runleaf.mobile.MainActivity} numActivities=1 lastActiveTime=1419757 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@d910f33} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 156 - 0, 0) topActivityInfo=ActivityInfo{dd732f0 dev.runleaf.mobile.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1280, 2856) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatMode=undefinedundefined} topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransition = null, displayChange = null, requestedLocation = null, userChange = null, windowingLayerChange = null, flags = 0, debugId = 15 }
+12-25 02:05:26.439  1009  1090 V ShellDesktopMode: DesktopTasksController: skipping handleRequest reason=triggerTask's display doesn't support desktop mode
+12-25 02:05:26.440   757   757 D AS.AudioService: received android.intent.action.PACKAGE_REPLACED replacing: true archival: false for package dev.runleaf.mobile with uid 10238
+12-25 02:05:26.440   757   757 D AppSearchAppsIndexerManagerS: userid in package receiver: 10238
+12-25 02:05:26.444   757  2282 V WindowManager: Defer transition id=15 for TaskFragmentTransaction=android.os.Binder@f65c362
+12-25 02:05:26.444   757  2282 V WindowManager: deferTransitionReady deferReadyDepth=1 stack=com.android.server.wm.TransitionController.deferTransitionReady:1061 com.android.server.wm.TaskFragmentOrganizerController$TaskFragmentOrganizerState.dispatchTransaction:517 com.android.server.wm.TaskFragmentOrganizerController.dispatchPendingEvents:1259 com.android.server.wm.TaskFragmentOrganizerController.dispatchPendingEvents:1228 com.android.server.wm.RootWindowContainer.performSurfacePlacement:777 
+12-25 02:05:26.445  1149  1149 D RecentsView: onTaskDisplayChanged: 748, new displayId = 0
+12-25 02:05:26.445  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.445  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.445   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.445   757  1046 D IntervalStats: Unable to parse usage stats packages: [320]
+12-25 02:05:26.446   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.446   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.446   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.446   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.446   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.446   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.446   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.446   757  1046 D IntervalStats: Unable to parse usage stats packages: [320, 324]
+12-25 02:05:26.446   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.446   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.446   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.447   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.447   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.447   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.447   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.447   757  1046 D IntervalStats: Unable to parse usage stats packages: [351, 352]
+12-25 02:05:26.447   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.447   757  1046 D IntervalStats: Unable to parse usage stats packages: [352, 354, 357]
+12-25 02:05:26.447   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.447   757  1046 D IntervalStats: Unable to parse usage stats packages: [357]
+12-25 02:05:26.447   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.447   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.447   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.447   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.447   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.447   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.447   757  1046 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-25 02:05:26.448   757   875 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-25 02:05:26.448   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-25 02:05:26.448   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-25 02:05:26.450   757   981 V WindowManager: Continue transition id=15 for TaskFragmentTransaction=android.os.Binder@f65c362
+12-25 02:05:26.450   757   981 V WindowManager: continueTransitionReady deferReadyDepth=0 stack=com.android.server.wm.TransitionController.continueTransitionReady:1071 com.android.server.wm.TaskFragmentOrganizerController$TaskFragmentOrganizerState.onTransactionFinished:546 com.android.server.wm.TaskFragmentOrganizerController.onTransactionHandled:740 android.window.ITaskFragmentOrganizerController$Stub.onTransact:225 android.os.Binder.execTransactInternal:1473 
+12-25 02:05:26.450   757   780 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@d036614 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-25 02:05:26.452  1009  1090 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=false, height=567
+12-25 02:05:26.453   757   757 W AlarmManager: Package dev.runleaf.mobile, uid 10238 lost permission to set exact alarms!
+12-25 02:05:26.453   757   963 D BackgroundInstallControlService: Package event received: 0
+12-25 02:05:26.453  1149  1149 D b/417220811: invalidateLoadedTasks - previous requestLoadId: -1
+12-25 02:05:26.454  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.454  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.455  1009  1090 D ShellDesktopMode: DesktopRepository: Removes freeform task: taskId=747
+12-25 02:05:26.455  1009  1090 W ShellDesktopMode: DesktopRepository: No display id found for task: taskId=747
+12-25 02:05:26.462   757  4407 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_DEPENDENCY_INSTALLER due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.content.pm.action.INSTALL_DEPENDENCY', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_DEPENDENCY_INSTALLER', mQueryFlags=0, mMetaData=[]}
+12-25 02:05:26.462   757  4407 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_DEPENDENCY_INSTALLER, user: 0
+12-25 02:05:26.465   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-25 02:05:26.465   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-25 02:05:26.465   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-25 02:05:26.465   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-25 02:05:26.465   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-25 02:05:26.465   757   875 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-25 02:05:26.466   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-25 02:05:26.466   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-25 02:05:26.466   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-25 02:05:26.466   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-25 02:05:26.466   757   875 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-25 02:05:26.466   757   875 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-25 02:05:26.470   542   542 D Zygote  : Forked child process 5962
+12-25 02:05:26.471  1149  1149 D b/417220811: invalidateLoadedTasks - previous requestLoadId: -1
+12-25 02:05:26.472  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.472  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.490   757   757 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-25 02:05:26.490   757   757 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-25 02:05:26.490   757   757 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-25 02:05:26.490   757   757 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-25 02:05:26.491   757   757 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-25 02:05:26.491   757   757 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-25 02:05:26.491   757   757 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-25 02:05:26.491   757   757 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-25 02:05:26.491   757   757 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-25 02:05:26.491   757   757 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-25 02:05:26.491   757   757 W Looper  : Drained
+12-25 02:05:26.495   757   788 I ActivityManager: Start proc 5962:dev.runleaf.mobile/u0a238 for next-top-activity {dev.runleaf.mobile/dev.runleaf.mobile.MainActivity}
+12-25 02:05:26.499  5962  5962 I Zygote  : Process 5962 created for dev.runleaf.mobile
+12-25 02:05:26.499  5962  5962 I .runleaf.mobile: Late-enabling -Xcheck:jni
+12-25 02:05:26.499  1493  1493 W MediaProvider: WorkProfileOwnerApps cache is empty
+12-25 02:05:26.499  1493  1493 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@dfc2fd1[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-25 02:05:26.499  1493  1493 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@dfc2fd1[Locked by thread main]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-25 02:05:26.499  1493  1493 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@dfc2fd1[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-25 02:05:26.505  1162  1167 W id.ext.services: Reducing the number of considered missed Gc histogram windows from 129 to 100
+12-25 02:05:26.506  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.507  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.525  5962  5962 I .runleaf.mobile: Using CollectorTypeCMC GC.
+12-25 02:05:26.526  5962  5962 W .runleaf.mobile: Unexpected CPU variant for x86: x86_64.
+12-25 02:05:26.526  5962  5962 W .runleaf.mobile: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-25 02:05:26.528   618   644 I adbd    : jdwp connection from 5962
+12-25 02:05:26.531  5962  5962 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-25 02:05:26.533   757  4407 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET, user: 0
+12-25 02:05:26.535   757  4407 W SignedPackage: Cannot get ApplicationInfo for package: com.google.android.devicelockcontroller
+12-25 02:05:26.547  1149  1149 D BaseActivity: Launcher flags updated: [state_started] -[state_window_focused]
+12-25 02:05:26.547  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.547  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... .......D 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.550   757   777 V WindowManager: Sent Transition (#15) createdAt=12-25 02:05:26.416 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=748 effectiveUid=10238 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.runleaf.mobile/.MainActivity } baseActivity=ComponentInfo{dev.runleaf.mobile/dev.runleaf.mobile.MainActivity} topActivity=ComponentInfo{dev.runleaf.mobile/dev.runleaf.mobile.MainActivity} origActivity=null realActivity=ComponentInfo{dev.runleaf.mobile/dev.runleaf.mobile.MainActivity} numActivities=1 lastActiveTime=1419757 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{4cd1241 Task{c75c975 #748 type=standard A=10238:dev.runleaf.mobile}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 156 - 0, 0) topActivityInfo=ActivityInfo{626c3e6 dev.runleaf.mobile.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1280, 2856) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatMode=undefinedundefined} topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransition = null, displayChange = null, requestedLocation = null, userChange = null, windowingLayerChange = null, flags = 0, debugId = 15 }
+12-25 02:05:26.550   757   777 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-25 02:05:26.550   757   777 V WindowManager:     info={id=15 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-25 02:05:26.550   757   777 V WindowManager:         {WCT{RemoteToken{4cd1241 Task{c75c975 #748 type=standard A=10238:dev.runleaf.mobile}}} m=OPEN f=NONE leash=Surface(name=Task=748#145)/@0x911e74b sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},
+12-25 02:05:26.550   757   777 V WindowManager:         {WCT{RemoteToken{dee9bfd Task{dbc2470 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1#44)/@0xd84e5cb sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},
+12-25 02:05:26.550   757   777 V WindowManager:         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{b9cfbc8}#60)/@0xa8aa89a sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0}
+12-25 02:05:26.550   757   777 V WindowManager:     ]}
+12-25 02:05:26.551  1009  1529 V WindowManagerShell: onTransitionReady(transaction=3251290244323)
+12-25 02:05:26.551  1009  1090 V WindowManagerShell: onTransitionReady (#15) android.os.BinderProxy@58176a2: {id=15 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-25 02:05:26.551  1009  1090 V WindowManagerShell:         {m=OPEN f=NONE leash=Surface(name=Task=748#145)/@0x5553820 sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},
+12-25 02:05:26.551  1009  1090 V WindowManagerShell:         {m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1#44)/@0x522d5d9 sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},
+12-25 02:05:26.551  1009  1090 V WindowManagerShell:         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{b9cfbc8}#60)/@0xbd35b9e sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0}
+12-25 02:05:26.551  1009  1090 V WindowManagerShell:     ]}
+12-25 02:05:26.552  1009  1014 I ndroid.systemui: Background concurrent mark compact GC freed 3767KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 23MB/46MB, paused 582us,1.167ms total 566.705ms
+12-25 02:05:26.552  1009  1090 V WindowManagerShell: Transition (#15) android.os.BinderProxy@58176a2@0 ready while (#14) android.os.BinderProxy@cb90989@0 is still animating. Notify the animating transition in case they can be merged
+12-25 02:05:26.552  1009  1090 V WindowManagerShell:    Requesting merge (#15) into remote: RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@f141c9f, appThread = android.app.IApplicationThread$Stub$Proxy@e42d1ec, debugName = QuickstepLaunchHome }
+12-25 02:05:26.555  1009  1529 V WindowManagerShell: Received remote transition finished callback for (#14)
+12-25 02:05:26.556  1009  1090 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#14) android.os.BinderProxy@cb90989@0
+12-25 02:05:26.557  1149  1149 D b/417220811: invalidateLoadedTasks - previous requestLoadId: -1
+12-25 02:05:26.557  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.557  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... .......D 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.562   757   777 V WindowManager: Finish Transition (#14): created at 12-25 02:05:25.950 collect-started=0.065ms request-sent=0.189ms started=21.286ms ready=125.965ms sent=129.178ms commit=7.271ms finished=611.398ms
+12-25 02:05:26.566   757  2259 E libbinder.IPCThreadState: Binder transaction failure. id: 324313, cmd: BR_DEAD_REPLY (29189), error: -22 (Invalid argument)
+12-25 02:05:26.566   757  2259 W ActivityManager: pid 757 system sent binder code 7 with flags 1 and got error -32
+12-25 02:05:26.569   757  2259 W WindowManager: Exception thrown during dispatchAppVisibility Window{c70bf57 u0 dev.runleaf.mobile/dev.runleaf.mobile.MainActivity EXITING}
+12-25 02:05:26.569   757  2259 W WindowManager: android.os.DeadObjectException
+12-25 02:05:26.569   757  2259 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-25 02:05:26.569   757  2259 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:599)
+12-25 02:05:26.569   757  2259 W WindowManager: 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:535)
+12-25 02:05:26.569   757  2259 W WindowManager: 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3266)
+12-25 02:05:26.569   757  2259 W WindowManager: 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1218)
+12-25 02:05:26.569   757  2259 W WindowManager: 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:394)
+12-25 02:05:26.569   757  2259 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5626)
+12-25 02:05:26.569   757  2259 W WindowManager: 	at com.android.server.wm.Transition.finishTransition(Transition.java:1500)
+12-25 02:05:26.569   757  2259 W WindowManager: 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:1096)
+12-25 02:05:26.569   757  2259 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:518)
+12-25 02:05:26.569   757  2259 W WindowManager: 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:270)
+12-25 02:05:26.569   757  2259 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:233)
+12-25 02:05:26.569   757  2259 W WindowManager: 	at android.os.Binder.execTransactInternal(Binder.java:1473)
+12-25 02:05:26.569   757  2259 W WindowManager: 	at android.os.Binder.execTransact(Binder.java:1418)
+12-25 02:05:26.569   757  2259 W Process : Unable to open /proc/5515/status
+12-25 02:05:26.574  1009  1090 V WindowManagerShell: Playing animation for (#15) android.os.BinderProxy@58176a2@0
+12-25 02:05:26.574  1009  1090 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-25 02:05:26.574  1009  1090 V ShellDesktopMode: DesktopMixedTransitionHandler: No pending desktop transition
+12-25 02:05:26.574  1009  1090 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=15 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=NONE leash=Surface(name=Task=748#145)/@0x5553820 sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1#44)/@0x522d5d9 sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{b9cfbc8}#60)/@0xbd35b9e sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0}]}
+12-25 02:05:26.574  1009  1090 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@77ecf2 windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@26dcf43, appThread = android.app.IApplicationThread$Stub$Proxy@eb9d9c0, debugName = overlayBackTransition }}
+12-25 02:05:26.574  1009  1090 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@ffa66f9, appThread = android.app.IApplicationThread$Stub$Proxy@693e63e, debugName = LauncherToDream }}
+12-25 02:05:26.574  1009  1090 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@f141c9f, appThread = android.app.IApplicationThread$Stub$Proxy@e42d1ec, debugName = QuickstepLaunchHome }}
+12-25 02:05:26.574  1009  1090 V WindowManagerShell:  Checking filter Pair{{types=[OPEN,TO_FRONT] flags=0x0] notFlags=0x0 checks=[{atype=standard independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=freeform isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@f9bb877, appThread = null, debugName = DesktopWindowLimitUnminimize }}
+12-25 02:05:26.574  1009  1090 V WindowManagerShell:  Delegate animation for (#15) to null
+12-25 02:05:26.574  1009  1090 V WindowManagerShell: start default transition animation, info = {id=15 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=NONE leash=Surface(name=Task=748#145)/@0x5553820 sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1#44)/@0x522d5d9 sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{b9cfbc8}#60)/@0xbd35b9e sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0}]}
+12-25 02:05:26.574  1009  1090 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@39593aa animAttr=0x13 type=OPEN isEntrance=false
+12-25 02:05:26.574  1009  1090 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@929db9b animAttr=0x12 type=OPEN isEntrance=true
+12-25 02:05:26.578  1009  1090 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@bfbf617
+12-25 02:05:26.578  1009  1090 V ShellTaskOrganizer: Task appeared taskId=748 listener=FullscreenTaskListener
+12-25 02:05:26.578  1009  1090 V ShellTaskOrganizer: Fullscreen Task Appeared: #748
+12-25 02:05:26.583  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.583  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.584   757   767 I system_server: Background concurrent mark compact GC freed 19MB AllocSpace bytes, 16(320KB) LOS objects, 34% free, 46MB/70MB, paused 9.763ms,4.655ms total 599.794ms
+12-25 02:05:26.586  1149  1149 D b/417220811: invalidateLoadedTasks - previous requestLoadId: -1
+12-25 02:05:26.586  1149  1149 D RecentsView: onTaskRemoved: 747, not handling task stack changes
+12-25 02:05:26.586  1149  1149 D RecentsView: onTaskRemoved: 747, not handling task stack changes
+12-25 02:05:26.587  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.587  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.588   757   769 W System  : A resource failed to call close. 
+12-25 02:05:26.591  1009  1090 V ShellTaskOrganizer: Task vanished taskId=747
+12-25 02:05:26.591  1009  1090 V ShellTaskOrganizer: Fullscreen Task Vanished: #747
+12-25 02:05:26.591  1009  1090 V ShellDesktopMode: Task Vanished: #747 closed=true
+12-25 02:05:26.591  1009  1090 D ShellDesktopMode: AppToWebRepository: Task 747 is vanishing. Removing task data from repository
+12-25 02:05:26.591   757   963 D BackgroundInstallControlService: Package event received: 0
+12-25 02:05:26.592  1009  1090 V AppCompat: SingleSurfaceLetterboxController: []
+12-25 02:05:26.592  1009  1090 V AppCompat: MultiSurfaceLetterboxController: []
+12-25 02:05:26.592  1009  1090 V AppCompat: LetterboxInputController: []
+12-25 02:05:26.592  1009  1090 V AppCompat: RoundedCornersLetterboxController: {}
+12-25 02:05:26.596  1149  1149 D b/417220811: invalidateLoadedTasks - previous requestLoadId: -1
+12-25 02:05:26.603   610   610 E BpTransactionCompletedListener: Failed to transact (-32)
+12-25 02:05:26.604  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.605  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.607  5962  5962 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-25 02:05:26.607  5962  5962 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-25 02:05:26.620  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.621  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.629   757  5983 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv1_CM_emulation.so
+12-25 02:05:26.630   757  5983 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv2_emulation.so
+12-25 02:05:26.635  2062  2420 W .apps.wellbeing: Unknown chunk type '200'.
+12-25 02:05:26.635  2062  2420 W .apps.wellbeing: Unknown chunk type '200'.
+12-25 02:05:26.637  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.637  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.641   757  5983 W HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-25 02:05:26.641   757  5983 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-25 02:05:26.641  2062  2420 W .apps.wellbeing: Unknown chunk type '200'.
+12-25 02:05:26.643  2062  2420 W .apps.wellbeing: Unknown chunk type '200'.
+12-25 02:05:26.643  2062  2420 W .apps.wellbeing: Unknown chunk type '200'.
+12-25 02:05:26.653  1332  5986 I FraudProtectUtils: Not in testing population, skipping local test bank apps. [CONTEXT service_id=469 ]
+12-25 02:05:26.653  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.653  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.654  1332  5984 I AppBackupStateCleanupIO: Backup state cleanup on uninstall is disabled. [CONTEXT service_id=229 ]
+12-25 02:05:26.659  1149  2030 D WellbeingModel: ....actionId: pause, packages: dev.runleaf.mobile
+12-25 02:05:26.659  1149  2030 I WellbeingModel: retrieveActions(): finished
+12-25 02:05:26.659  1332  5986 I FraudProtectUtils: (REDACTED) Latest bank app list size: %d, %s isBankApp: false
+12-25 02:05:26.659  1332  5986 I PackageInstallIntentOp: (REDACTED) Package %s is not a bank app. Skipping updates.
+12-25 02:05:26.676  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.682  1332  5984 W SQLiteLog: (28) double-quoted string literal: "dev.runleaf.mobile"
+12-25 02:05:26.683  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.688  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.688  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.704  1332  5981 I Fitness : (REDACTED) FitCleanupIntentOperation received Intent %s
+12-25 02:05:26.709  2062  2420 W .apps.wellbeing: Unknown chunk type '200'.
+12-25 02:05:26.714  2062  2420 W .apps.wellbeing: Unknown chunk type '200'.
+12-25 02:05:26.714  2062  2420 W .apps.wellbeing: Unknown chunk type '200'.
+12-25 02:05:26.719  1332  5981 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) dev.runleaf.mobile
+12-25 02:05:26.721  1332  5984 I Auth    : (REDACTED) [SupervisedAccountIntentOperation] onHandleIntent: %s
+12-25 02:05:26.725  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.725  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.737  1332  5986 W AppInstallOperation: FDL Migration::InstallIntentOperation by FDL Module [CONTEXT service_id=77 ]
+12-25 02:05:26.737  1332  5978 I FraudProtectUtils: Not in testing population, skipping local test bank apps. [CONTEXT service_id=469 ]
+12-25 02:05:26.737  1332  5978 I FraudProtectUtils: (REDACTED) Latest bank app list size: %d, %s isBankApp: false
+12-25 02:05:26.737  1332  5978 I PackageInstallIntentOp: (REDACTED) Package %s is not a bank app. Skipping updates.
+12-25 02:05:26.756  1332  5997 I NearbyDiscovery: (REDACTED) processGrantSlicePermission: %s
+12-25 02:05:26.759  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.759  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.769  1332  1332 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS xflg=0x4 pkg=com.google.android.gms }
+12-25 02:05:26.769  1332  1332 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS xflg=0x4 pkg=com.google.android.gms }
+12-25 02:05:26.771  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.771  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.778  1332  5982 I FontLog : (REDACTED) Package %s has no metadata
+12-25 02:05:26.804  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.804  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.857  1149  1149 V BaseDepthController: Applying blur: 0 to Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#137)/@0xfa1980 applyImmediately: false
+12-25 02:05:26.857  1149  1149 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{83e6be5 V.ED..... ........ 0,0-1280,2856 #7f0a049d app:id/workspace}, com.android.launcher3.Hotseat{f91e6ba V.ED..... ........ 0,2289-1280,2856 #7f0a01ee app:id/hotseat}]
+12-25 02:05:26.889  1009  1090 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#15) android.os.BinderProxy@58176a2@0
+12-25 02:05:26.891   757   777 V WindowManager: Finish Transition (#15): created at 12-25 02:05:26.416 collect-started=0.056ms request-sent=18.004ms started=34.785ms ready=130.863ms sent=133.927ms commit=38.063ms finished=474.649ms
+12-25 02:05:26.891  1009  1090 V WindowManagerShell: Track 0 became idle
+12-25 02:05:26.891  1009  1090 V WindowManagerShell: All active transition animations finished
+12-25 02:05:26.891  1009  1354 D WallpaperService: onVisibilityChanged(false): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@5f1829b
+12-25 02:05:26.901  1149  1157 W System  : A resource failed to call release. 
+12-25 02:05:26.901  1149  1157 W System  : A resource failed to call HardwareBuffer.close. 
+12-25 02:05:26.906  1149  1149 D VRI[NexusLauncherActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-25 02:05:26.907  1149  1149 D NexusLauncherModelDelegate: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+12-25 02:05:26.928  1149  1149 D BaseDepthController: mSurface is not valid
+12-25 02:05:27.032   757   982 E AppOps  : attributionTag VCN not declared in manifest of android
+12-25 02:05:27.071  1149  1149 D ScalingWorkspaceRevealAnim: onAnimationEnd, workspace and hotseat are visible
+12-25 02:05:27.071  1149  1149 D BaseDepthController: mSurface is not valid
+12-25 02:05:27.174  5962  5962 D nativeloader: Configuring clns-9 for other apk /data/app/~~idGCGMYnf1_WoZr0us04jw==/dev.runleaf.mobile-JQHoeKSBBa_VFm6CwSbrGQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~idGCGMYnf1_WoZr0us04jw==/dev.runleaf.mobile-JQHoeKSBBa_VFm6CwSbrGQ==/lib/x86_64:/data/app/~~idGCGMYnf1_WoZr0us04jw==/dev.runleaf.mobile-JQHoeKSBBa_VFm6CwSbrGQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/dev.runleaf.mobile
+12-25 02:05:27.183  5962  5962 V GraphicsEnvironment: Currently set values for:
+12-25 02:05:27.183  5962  5962 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-25 02:05:27.183  5962  5962 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-25 02:05:27.183  5962  5962 V GraphicsEnvironment: dev.runleaf.mobile is not listed in per-application setting
+12-25 02:05:27.183  5962  5962 V GraphicsEnvironment: ANGLE allowlist from config: com.dreamgames.royalmatch com.dts.freefiremax com.dxx.firenow com.gramgames.mergedragons com.ludo.king com.mojang.minecraftpe com.my.defense com.nintendo.zaka com.os.airforce com.playrix.fishdomdd.gplay io.teslatech.callbreak jp.konami.prospia net.peakgames.toonblast
+12-25 02:05:27.184  5962  5962 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+12-25 02:05:27.184  5962  5962 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-25 02:05:27.354  2298  2514 I Finsky  : [47] WM::SCH: Logging work initialize for 12-1
+12-25 02:05:27.357  2298  2513 I Finsky  : [46] WM::SCH: Logging work initialize for 12-1
+12-25 02:05:27.366  2298  2526 I Finsky  : [54] SCH: Scheduling phonesky job Id: 12-1, CT: 1798182326254, Constraints: [{ L: 15000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+12-25 02:05:27.369  2298  2525 I Finsky  : [53] SCH: Scheduling 1 system job(s)
+12-25 02:05:27.369  2298  2525 I Finsky  : [53] SCH: Scheduling system job Id: 9480, L: 13885, D: 84146087, C: false, I: false, N: 1
+12-25 02:05:27.376  2298  2520 I Finsky  : [51] [ContentSync] finished, scheduled=true
+12-25 02:05:27.376  2298  2526 I Finsky  : [54] SCH: Scheduling phonesky job Id: 12-1, CT: 1798182326183, Constraints: [{ L: 15000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+12-25 02:05:27.378  2298  2528 I Finsky  : [56] SCH: Scheduling 1 system job(s)
+12-25 02:05:27.378  2298  2528 I Finsky  : [56] SCH: Scheduling system job Id: 9480, L: 13805, D: 84146078, C: false, I: false, N: 1
+12-25 02:05:27.387  2298  2513 I Finsky  : [46] [ContentSync] finished, scheduled=true
+12-25 02:05:27.466  5962  6006 W System.err: SLF4J(W): No SLF4J providers were found.
+12-25 02:05:27.466  5962  6006 W System.err: SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+12-25 02:05:27.466  5962  6006 W System.err: SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+12-25 02:05:27.604   757   982 D ConnectivityService: requestNetwork for uid/pid:10238/5962 activeRequest: null callbackRequest: 233 [NetworkRequest [ REQUEST id=234, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10238 RequestorUid: 10238 RequestorPkg: dev.runleaf.mobile UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|UNAVAIL
+12-25 02:05:27.605   757   908 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=234, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10238 RequestorUid: 10238 RequestorPkg: dev.runleaf.mobile UnderlyingNetworks: Null] ]
+12-25 02:05:27.606   757   908 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=234, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10238 RequestorUid: 10238 RequestorPkg: dev.runleaf.mobile UnderlyingNetworks: Null] ]
+12-25 02:05:27.608   757   914 D ConnectivityService: NetReassign [234 : null → 100] [c 0] [a 0] [i 1]
+12-25 02:05:27.608   757   908 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=234, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10238 RequestorUid: 10238 RequestorPkg: dev.runleaf.mobile UnderlyingNetworks: Null] ]
+12-25 02:05:27.608   757   908 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=234, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10238 RequestorUid: 10238 RequestorPkg: dev.runleaf.mobile UnderlyingNetworks: Null] ]
+12-25 02:05:27.657  5962  6012 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+12-25 02:05:27.673  5962  6009 I Runleaf.session: thumbCache bytes=0 files=0 evicted=0
+12-25 02:05:27.674  5962  6009 I Runleaf.session: thumbCache bytes=0 files=0 evicted=0
+12-25 02:05:27.729   757   963 D BackgroundInstallControlService: Package event received: 0
+12-25 02:05:27.729   757   963 D BackgroundInstallControlService: Package event received: 0
+12-25 02:05:27.730  5962  6015 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+12-25 02:05:27.761  5962  6015 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv1_CM_emulation.so
+12-25 02:05:27.761  5962  6015 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv2_emulation.so
+12-25 02:05:27.766  5962  6015 W HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-25 02:05:27.766  5962  6015 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-25 02:05:27.768  5962  5962 D DesktopExperienceFlags: Toggle override initialized to: false
+12-25 02:05:27.828  5962  5962 D CompatChangeReporter: Compat change id reported: 377864165; UID 10238; state: ENABLED
+12-25 02:05:27.829  5962  5962 D DesktopModeFlags: Toggle override initialized to: OVERRIDE_UNSET
+12-25 02:05:27.852  5962  5962 I Runleaf.sse: world signal=Foreground
+12-25 02:05:27.853  5962  5962 I Runleaf.sse: foreground SSE start skipped; no active connection
+12-25 02:05:27.864  5962  5962 W HWUI    : Unknown dataspace 0
+12-25 02:05:27.876  5962  5962 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@a23ef8e
+12-25 02:05:27.877   757   982 D CoreBackPreview: Window{93ea71 u0 dev.runleaf.mobile/dev.runleaf.mobile.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8f0e5c4, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-25 02:05:28.058  5962  5970 I .runleaf.mobile: Compiler allocated 5082KB to compile void android.view.ViewRootImpl.performTraversals()
+12-25 02:05:28.246  5962  6007 D nativeloader: Load libvoiceengine_cpu.so using class loader ns clns-9 (caller=/data/app/~~idGCGMYnf1_WoZr0us04jw==/dev.runleaf.mobile-JQHoeKSBBa_VFm6CwSbrGQ==/base.apk!classes6.dex): dlopen failed: library "libvoiceengine_cpu.so" not found
+12-25 02:05:28.248  5962  6007 D nativeloader: Load libvoiceengine.so using class loader ns clns-9 (caller=/data/app/~~idGCGMYnf1_WoZr0us04jw==/dev.runleaf.mobile-JQHoeKSBBa_VFm6CwSbrGQ==/base.apk!classes6.dex): dlopen failed: library "libvoiceengine.so" not found
+12-25 02:05:28.249  5962  6007 W VoiceEngine: voiceengine didn't load
+12-25 02:05:28.249  5962  6007 W VoiceEngine: java.lang.UnsatisfiedLinkError: dlopen failed: library "libvoiceengine.so" not found
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at java.lang.Runtime.loadLibrary0(Runtime.java:1097)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at java.lang.Runtime.loadLibrary0(Runtime.java:1019)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at java.lang.System.loadLibrary(System.java:1765)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at dev.runleaf.voiceengine.NativeLibrary.result_delegate$lambda$0(NativeLibrary.kt:74)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at dev.runleaf.voiceengine.NativeLibrary$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:86)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at dev.runleaf.voiceengine.NativeLibrary.getResult-d1pmJ48(NativeLibrary.kt:61)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at dev.runleaf.voiceengine.NativeLibrary.load(NativeLibrary.kt:87)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at dev.runleaf.voiceengine.NativeSpeech.isSupported_delegate$lambda$0(Transcribe.kt:64)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at dev.runleaf.voiceengine.NativeSpeech$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:86)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at dev.runleaf.voiceengine.NativeSpeech.isSupported(Transcribe.kt:64)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at dev.runleaf.mobile.domain.speech.OnDeviceSpeechGate$NativeCheck.loads(OnDeviceSpeechGate.kt:23)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at dev.runleaf.mobile.domain.speech.OnDeviceSpeechGate.isAvailable_delegate$lambda$0(OnDeviceSpeechGate.kt:18)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at dev.runleaf.mobile.domain.speech.OnDeviceSpeechGate$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:86)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at dev.runleaf.mobile.domain.speech.OnDeviceSpeechGate.isAvailable(OnDeviceSpeechGate.kt:17)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at dev.runleaf.mobile.domain.speech.AndroidSpeechEngineProvider.engine_delegate$lambda$0(AndroidSpeechPlatform.kt:23)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at dev.runleaf.mobile.domain.speech.AndroidSpeechEngineProvider$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:86)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at dev.runleaf.mobile.domain.speech.AndroidSpeechEngineProvider.getEngine(AndroidSpeechPlatform.kt:23)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at dev.runleaf.mobile.domain.speech.AndroidSpeechEngineProvider.engine(AndroidSpeechPlatform.kt:25)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at dev.runleaf.mobile.domain.speech.SpeechModelsStore$load$1$engine$1.invokeSuspend(SpeechModelsStore.kt:126)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:798)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+12-25 02:05:28.249  5962  6007 W VoiceEngine: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+12-25 02:05:28.353  5962  5962 D VRI[MainActivity]: WindowInsets changed: 1280x2856 statusBars:[0,156,0,0] navigationBars:[0,0,0,72] mandatorySystemGestures:[0,192,0,96] 
+12-25 02:05:28.426  5962  5962 I .runleaf.mobile: hiddenapi: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/compose/ui/platform/AndroidComposeView$Companion; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-25 02:05:28.427   757   777 I ActivityTaskManager: Displayed dev.runleaf.mobile/.MainActivity for user 0: +2s39ms
+12-25 02:05:28.439   757   982 I SpeechRecognitionManagerServiceImpl: Client 10238 has opened 1 sessions
+12-25 02:05:28.440  5962  5962 I Runleaf.sse: foreground SSE stream stopping
+12-25 02:05:28.440  1149  1149 D BaseActivity: Launcher flags updated: [] -[state_started]
+12-25 02:05:28.440  1149  1149 D BaseDepthController: setSurface:
+12-25 02:05:28.440  1149  1149 D BaseDepthController: 	mWaitingOnSurfaceValidity: true
+12-25 02:05:28.440  1149  1149 D BaseDepthController: 	mBaseSurface: null
+12-25 02:05:28.440  1149  1149 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+12-25 02:05:28.440  1149  1149 D BaseDepthController: setEarlyWakeup: false
+12-25 02:05:28.442  1149  1149 D LauncherStateManager: StateManager.goToState: fromState: Normal, toState: Normal, partial trace:
+12-25 02:05:28.442  1149  1149 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme f3a19d912c87c27267cfbc05ba0bc7b202ab72a6648bd76225f5f7e128d94583:6)
+12-25 02:05:28.442  1149  1149 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme f3a19d912c87c27267cfbc05ba0bc7b202ab72a6648bd76225f5f7e128d94583:2)
+12-25 02:05:28.442  1149  1149 D LauncherStateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme f3a19d912c87c27267cfbc05ba0bc7b202ab72a6648bd76225f5f7e128d94583:32)
+12-25 02:05:28.442  1149  1149 D LauncherStateManager: StateManager.onRepeatStateSetAborted: state: Normal
+12-25 02:05:28.442  1149  1149 D ActivityContext: hideKeyboard
+12-25 02:05:28.442  1149  1149 D ActivityContext: isImeShown: false
+12-25 02:05:28.442  1149  1149 D StatsLog: LAUNCHER_ONSTOP
+12-25 02:05:28.445  1149  1149 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+12-25 02:05:28.447   757   963 D BackgroundInstallControlService: Package event received: 0
+12-25 02:05:28.461   757   963 D BackgroundInstallControlService: Package event received: 0
+12-25 02:05:28.623  5962  5962 I HWUI    : Using FreeType backend (prop=Auto)
+12-25 02:05:28.689  1533  1533 I AiAi    : AiAiSpeechRecognitionService#onCheckRecognitionSupport#AndroidU
+12-25 02:05:28.690  1533  1533 I AiAiSpeechRecognition: #onCheckRecognitionSupport
+12-25 02:05:28.690  1533  1533 I RecognitionServiceInten: Trigger application overridden to dev.runleaf.mobile
+12-25 02:05:28.690  1533  1533 I IntentParsingUtil: #getRequestedLanguageOrSystemDefault
+12-25 02:05:28.690  1533  1533 I IntentParsingUtil: Using language specified in RecognizerIntent: en-US
+12-25 02:05:28.691  1533  1533 I AiAiSpeechRecognition: onStartCheckRecognitionSupport(): callingPackageName: UNKNOWN
+12-25 02:05:28.691  1533  1533 I ModelManagerImpl: #onCheckRecognitionSupport
+12-25 02:05:28.691  1533  1533 I DefaultLPManager: #getAvailablePackages
+12-25 02:05:28.692  1533  1533 I tvz     : #getDownloadableLanguagePacks
+12-25 02:05:28.692  1533  1533 I LanguagePackConfigImpl: Loaded languagepack (LP) flag value from latest config autogen_BatchV3071V3072: [en-US3008, de-DE3003, es-ES3000, fr-FR3003, it-IT3000, en-AU3003, en-GB3002, en-IE3002, en-SG3001, ja-JP3004, de-AT3054, de-BE3054, de-CH3054, de-DE3054, en-AU3054, en-CA3054, en-GB3054, en-IE3054, en-IN3054, en-SG3054, en-US3054, es-ES3054, es-US3054, fr-BE3054, fr-CA3054, fr-CH3054, fr-FR3054, hi-IN3054, id-ID3054, it-CH3054, it-IT3054, ja-JP3054, ko-KR3054, pt-BR3054, th-TH3054, cmn-Hans-CN3056, cmn-Hant-TW3056, de-AT3056, de-BE3056, de-CH3056, de-DE3056, en-CA3056, en-IN3056, en-US3056, es-ES3056, es-US3056, fr-BE3056, fr-CA3056, fr-CH3056, fr-FR3056, hi-IN3056, id-ID3056, it-CH3056, it-IT3056, ja-JP3056, ko-KR3056, pl-PL3056, pt-BR3056, ru-RU3056, th-TH3056, tr-TR3056, vi-VN3056, ja-JP3059, id-ID3059, ko-KR3061, pl-PL3059, ru-RU3059, th-TH3059, tr-TR3059, vi-VN3059, en-AU3071, en-CA3071, en-GB3071, en-IE3071, en-SG3071, en-US3072, hi-IN3072]
+12-25 02:05:28.692  1533  1533 W SystemLPSourceImpl: #getAvailablePackages: Note there is not reason to call this method, as getInstalledPackages() returns the same LanguagePacks for this impl.
+12-25 02:05:28.692  1533  1533 I DefaultLPManager: #getRequestedPackages
+12-25 02:05:28.692  1533  1533 I ZipLPPopulator: #addNewFileGroups
+12-25 02:05:28.692  1533  1533 I tvz     : #getDownloadableLanguagePacks
+12-25 02:05:28.692  1533  1533 I LanguagePackConfigImpl: Loaded languagepack (LP) flag value from latest config autogen_BatchV3071V3072: [en-US3008, de-DE3003, es-ES3000, fr-FR3003, it-IT3000, en-AU3003, en-GB3002, en-IE3002, en-SG3001, ja-JP3004, de-AT3054, de-BE3054, de-CH3054, de-DE3054, en-AU3054, en-CA3054, en-GB3054, en-IE3054, en-IN3054, en-SG3054, en-US3054, es-ES3054, es-US3054, fr-BE3054, fr-CA3054, fr-CH3054, fr-FR3054, hi-IN3054, id-ID3054, it-CH3054, it-IT3054, ja-JP3054, ko-KR3054, pt-BR3054, th-TH3054, cmn-Hans-CN3056, cmn-Hant-TW3056, de-AT3056, de-BE3056, de-CH3056, de-DE3056, en-CA3056, en-IN3056, en-US3056, es-ES3056, es-US3056, fr-BE3056, fr-CA3056, fr-CH3056, fr-FR3056, hi-IN3056, id-ID3056, it-CH3056, it-IT3056, ja-JP3056, ko-KR3056, pl-PL3056, pt-BR3056, ru-RU3056, th-TH3056, tr-TR3056, vi-VN3056, ja-JP3059, id-ID3059, ko-KR3061, pl-PL3059, ru-RU3059, th-TH3059, tr-TR3059, vi-VN3059, en-AU3071, en-CA3071, en-GB3071, en-IE3071, en-SG3071, en-US3072, hi-IN3072]
+12-25 02:05:28.693  1533  1533 W SystemLPSourceImpl: #getRequestedPackages: There is not reason to call this method, as the result is always empty.
+12-25 02:05:28.693  1533  1533 I DefaultLPManager: #getAvailablePackages
+12-25 02:05:28.693  1533  1533 I tvz     : #getDownloadableLanguagePacks
+12-25 02:05:28.693  1533  1533 I LanguagePackConfigImpl: Loaded languagepack (LP) flag value from latest config autogen_BatchV3071V3072: [en-US3008, de-DE3003, es-ES3000, fr-FR3003, it-IT3000, en-AU3003, en-GB3002, en-IE3002, en-SG3001, ja-JP3004, de-AT3054, de-BE3054, de-CH3054, de-DE3054, en-AU3054, en-CA3054, en-GB3054, en-IE3054, en-IN3054, en-SG3054, en-US3054, es-ES3054, es-US3054, fr-BE3054, fr-CA3054, fr-CH3054, fr-FR3054, hi-IN3054, id-ID3054, it-CH3054, it-IT3054, ja-JP3054, ko-KR3054, pt-BR3054, th-TH3054, cmn-Hans-CN3056, cmn-Hant-TW3056, de-AT3056, de-BE3056, de-CH3056, de-DE3056, en-CA3056, en-IN3056, en-US3056, es-ES3056, es-US3056, fr-BE3056, fr-CA3056, fr-CH3056, fr-FR3056, hi-IN3056, id-ID3056, it-CH3056, it-IT3056, ja-JP3056, ko-KR3056, pl-PL3056, pt-BR3056, ru-RU3056, th-TH3056, tr-TR3056, vi-VN3056, ja-JP3059, id-ID3059, ko-KR3061, pl-PL3059, ru-RU3059, th-TH3059, tr-TR3059, vi-VN3059, en-AU3071, en-CA3071, en-GB3071, en-IE3071, en-SG3071, en-US3072, hi-IN3072]
+12-25 02:05:28.693  1533  1533 W SystemLPSourceImpl: #getAvailablePackages: Note there is not reason to call this method, as getInstalledPackages() returns the same LanguagePacks for this impl.
+12-25 02:05:28.693  1533  1533 I DefaultLPManager: #getInstalledPackages
+12-25 02:05:28.693  1533  1533 I tvz     : #getInstalledPackages from MDD
+12-25 02:05:28.693  1533  1533 I tvz     : #GetLanguagePackList
+12-25 02:05:28.693  1533  1533 I tvz     : MDD.getFileGroupsByFilter(langpack-domain_xx-XX_ver_zipfile)
+12-25 02:05:28.694  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 23. Ignoring it and its associated features.
+12-25 02:05:28.694  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 22. Ignoring it and its associated features.
+12-25 02:05:28.694  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 23. Ignoring it and its associated features.
+12-25 02:05:28.694  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 22. Ignoring it and its associated features.
+12-25 02:05:28.698  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 23. Ignoring it and its associated features.
+12-25 02:05:28.698  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 22. Ignoring it and its associated features.
+12-25 02:05:28.698  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 22. Ignoring it and its associated features.
+12-25 02:05:28.698  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 22. Ignoring it and its associated features.
+12-25 02:05:28.699  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 23. Ignoring it and its associated features.
+12-25 02:05:28.699  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 22. Ignoring it and its associated features.
+12-25 02:05:28.699  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 23. Ignoring it and its associated features.
+12-25 02:05:28.699  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 22. Ignoring it and its associated features.
+12-25 02:05:28.699  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 23. Ignoring it and its associated features.
+12-25 02:05:28.699  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 22. Ignoring it and its associated features.
+12-25 02:05:28.699  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 22. Ignoring it and its associated features.
+12-25 02:05:28.699  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 22. Ignoring it and its associated features.
+12-25 02:05:28.702  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 23. Ignoring it and its associated features.
+12-25 02:05:28.702  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 22. Ignoring it and its associated features.
+12-25 02:05:28.703  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 23. Ignoring it and its associated features.
+12-25 02:05:28.703  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 22. Ignoring it and its associated features.
+12-25 02:05:28.703  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 23. Ignoring it and its associated features.
+12-25 02:05:28.703  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 22. Ignoring it and its associated features.
+12-25 02:05:28.703  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 22. Ignoring it and its associated features.
+12-25 02:05:28.703  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 22. Ignoring it and its associated features.
+12-25 02:05:28.704  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 23. Ignoring it and its associated features.
+12-25 02:05:28.704  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 22. Ignoring it and its associated features.
+12-25 02:05:28.704  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 23. Ignoring it and its associated features.
+12-25 02:05:28.704  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 22. Ignoring it and its associated features.
+12-25 02:05:28.704  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 23. Ignoring it and its associated features.
+12-25 02:05:28.704  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 22. Ignoring it and its associated features.
+12-25 02:05:28.704  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 22. Ignoring it and its associated features.
+12-25 02:05:28.704  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 22. Ignoring it and its associated features.
+12-25 02:05:28.705  1533  1780 I LPRequestState: [ZipfileRequests] #resolveDesiredLanguagePacks
+12-25 02:05:28.706  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 23. Ignoring it and its associated features.
+12-25 02:05:28.706  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 22. Ignoring it and its associated features.
+12-25 02:05:28.706  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 23. Ignoring it and its associated features.
+12-25 02:05:28.706  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 22. Ignoring it and its associated features.
+12-25 02:05:28.707  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 23. Ignoring it and its associated features.
+12-25 02:05:28.707  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 22. Ignoring it and its associated features.
+12-25 02:05:28.707  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 22. Ignoring it and its associated features.
+12-25 02:05:28.707  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3054]: 22. Ignoring it and its associated features.
+12-25 02:05:28.707  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 23. Ignoring it and its associated features.
+12-25 02:05:28.707  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 22. Ignoring it and its associated features.
+12-25 02:05:28.708  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 23. Ignoring it and its associated features.
+12-25 02:05:28.708  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 22. Ignoring it and its associated features.
+12-25 02:05:28.708  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 23. Ignoring it and its associated features.
+12-25 02:05:28.708  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 22. Ignoring it and its associated features.
+12-25 02:05:28.708  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 22. Ignoring it and its associated features.
+12-25 02:05:28.708  1533  1780 E VoiceSearchConfigProtoU: Unrecognized recognizer for [ja-JP, 3056]: 22. Ignoring it and its associated features.
+12-25 02:05:28.709  1533  1780 I LPRequestState: Assigning language pack Optional.of(LanguagePackDescriptor{locale=en_US, version=3072, installType=ZIPFILE_DOWNLOAD, applicationDomains=[1, 2, 3, 4, 5, 6, 7, 11], featuresForDomains={1=[2, 3, 4, 5, 6, 9, 10, 12, 13, 14, 15], 2=[2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15], 3=[2, 3, 4, 5, 6, 9, 10, 12, 13, 14, 15], 4=[2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15], 5=[2, 3, 4, 5, 6, 9, 10, 12, 13, 14, 15], 6=[2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15], 7=[2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15], 11=[2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15]}, sizeBytes=62065000, zipfileParams=Optional.of(ZipfileParams{downloadUrl=https://dl.google.com/android/voice/soda/en-US/v3072/soda-en-US-v3072.zip, hashValueSha1=F8745C8DBBDAE1E77A9A9E7BAF378CBC78B7BB2A}), readOnlyParams=Optional.absent()}) for request # tuy@ce118b46
+12-25 02:05:28.710  1533  1780 I LPDownloadSettingsState: Defaulting LP download condition to 2 as user has not edited settings.
+12-25 02:05:28.710  1533  1780 I ZipLPPopulator: MDD.addFileGroup: LanguagePackDescriptor{locale=en_US, version=3072, installType=ZIPFILE_DOWNLOAD, applicationDomains=[1, 2, 3, 4, 5, 6, 7, 11], featuresForDomains={1=[2, 3, 4, 5, 6, 9, 10, 12, 13, 14, 15], 2=[2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15], 3=[2, 3, 4, 5, 6, 9, 10, 12, 13, 14, 15], 4=[2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15], 5=[2, 3, 4, 5, 6, 9, 10, 12, 13, 14, 15], 6=[2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15], 7=[2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15], 11=[2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15]}, sizeBytes=62065000, zipfileParams=Optional.of(ZipfileParams{downloadUrl=https://dl.google.com/android/voice/soda/en-US/v3072/soda-en-US-v3072.zip, hashValueSha1=F8745C8DBBDAE1E77A9A9E7BAF378CBC78B7BB2A}), readOnlyParams=Optional.absent()}
+12-25 02:05:28.711   757   871 I ImeTracker: dev.runleaf.mobile:317c8772: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-25 02:05:28.711  1533  1780 I ZipLPPopulator: Updated file group for group 'langpack-domain_en-US_3072_zipfile' from location: https://dl.google.com/android/voice/soda/en-US/v3072/soda-en-US-v3072.zip
+12-25 02:05:28.711  1533  1780 I ZipLPPopulator: #addNewFileGroups complete
+12-25 02:05:28.712  1448  1448 I SubtypeOperator: SubtypeOperator$1.onUnbindInput():64 
+12-25 02:05:28.712  1448  1448 I SubtypeOperator: SubtypeOperator$1.onBindInput():53 
+12-25 02:05:28.712  1448  1448 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2477 
+12-25 02:05:28.712  1533  1780 I tvz     : #getPendingPackages from MDD
+12-25 02:05:28.713  1533  1780 I tvz     : #GetLanguagePackList
+12-25 02:05:28.713  1533  1780 I tvz     : MDD.getFileGroupsByFilter(langpack-domain_xx-XX_ver_zipfile)
+12-25 02:05:28.713  1448  1448 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1614 onStartInput(EditorInfo{EditorInfo{packageName=dev.runleaf.mobile, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[], initialToolType=0}}, false)
+12-25 02:05:28.713   757   982 I ImeTracker: system_server:195a4de7: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+12-25 02:05:28.713  1448  1448 W LatinInputMethodServiceBase: LatinInputMethodServiceBase.updateInputViewCoverNavigation():369 Null input view, cannot update padding!
+12-25 02:05:28.714  1448  6031 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatusInternal():119 repeatCheckTimes = 0, locked = false
+12-25 02:05:28.714  1533  1780 I ModelManagerImpl: ModelManager has support for: [de-DE_v3056, es-ES_v3056, fr-FR_v3056, it-IT_v3056, en-AU_v3071, en-GB_v3071, en-IE_v3071, en-SG_v3071, ja-JP_v3059, de-AT_v3056, de-BE_v3056, de-CH_v3056, en-CA_v3071, en-IN_v3056, es-US_v3056, fr-BE_v3056, fr-CA_v3056, fr-CH_v3056, hi-IN_v3072, id-ID_v3059, it-CH_v3056, ko-KR_v3061, pt-BR_v3056, th-TH_v3059, cmn-Hans-CN_v3056, cmn-Hant-TW_v3056, pl-PL_v3059, ru-RU_v3059, tr-TR_v3059, vi-VN_v3059]
+12-25 02:05:28.714  1533  1780 I ModelManagerImpl: ModelManager pending download for: []
+12-25 02:05:28.714  1533  1780 I ModelManagerImpl: ModelManager has installed: [en-US_v3072]
+12-25 02:05:28.714  1448  6031 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatusInternal():119 repeatCheckTimes = 1, locked = false
+12-25 02:05:28.714  1533  1780 I AiAiSpeechRecognition: onEndCheckRecognitionSupport success: # orq@b891ba1b
+12-25 02:05:28.715   757   780 I ImeTracker: system_server:195a4de7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 02:05:28.715  5962  5962 D InsetsController: hide(ime())
+12-25 02:05:28.715  5962  5962 I ImeTracker: dev.runleaf.mobile:317c8772: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-25 02:05:28.718   757   757 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-25 02:05:28.718  1533  1533 I AiAi    : AiAiSpeechRecognitionService#onDestroy
+12-25 02:05:28.718   757   757 W RemoteSpeechRecognitionService: mayInterruptIfRunning not supported - ignoring
+12-25 02:05:28.719  1533  1533 I RecognitionServiceImpl: RecognitionService#onDestroy
+12-25 02:05:28.723  5962  5962 I Runleaf.chat: speech models loaded downloadable=false builtIn=true onPhone=0
+12-25 02:05:28.746   757   908 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-25 02:05:29.461  6036  6036 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: package
+12-25 02:05:29.539  3476  4712 I artd    : GetBestInfo: /data/app/~~-Ad2kdAG839lM1iRUfUaQQ==/com.google.android.gms-XcR8lVLwnyVUiKKJ1B0hzg==/base.apk has no usable artifacts
+12-25 02:05:29.540  3476  4712 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~-Ad2kdAG839lM1iRUfUaQQ==/com.google.android.gms-XcR8lVLwnyVUiKKJ1B0hzg==/oat/x86_64/split_AdsDynamite_installtime.odex) is kOatUpToDate with filter 'speed' executable 'false'
+12-25 02:05:29.541  3476  4712 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~-Ad2kdAG839lM1iRUfUaQQ==/com.google.android.gms-XcR8lVLwnyVUiKKJ1B0hzg==/oat/x86_64/split_CronetDynamite_installtime.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+12-25 02:05:29.542  3476  4712 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~-Ad2kdAG839lM1iRUfUaQQ==/com.google.android.gms-XcR8lVLwnyVUiKKJ1B0hzg==/oat/x86_64/split_DynamiteLoader_installtime.odex) is kOatUpToDate with filter 'speed' executable 'false'
+12-25 02:05:29.543  3476  4712 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~-Ad2kdAG839lM1iRUfUaQQ==/com.google.android.gms-XcR8lVLwnyVUiKKJ1B0hzg==/oat/x86_64/split_DynamiteModulesA_installtime.odex) is kOatUpToDate with filter 'speed' executable 'false'
+12-25 02:05:29.544  3476  4712 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~-Ad2kdAG839lM1iRUfUaQQ==/com.google.android.gms-XcR8lVLwnyVUiKKJ1B0hzg==/oat/x86_64/split_DynamiteModulesC_installtime.odex) is kOatUpToDate with filter 'speed' executable 'false'
+12-25 02:05:29.545  3476  4712 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~-Ad2kdAG839lM1iRUfUaQQ==/com.google.android.gms-XcR8lVLwnyVUiKKJ1B0hzg==/oat/x86_64/split_GoogleCertificates_installtime.odex) is kOatUpToDate with filter 'speed' executable 'false'
+12-25 02:05:29.546  3476  4712 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~-Ad2kdAG839lM1iRUfUaQQ==/com.google.android.gms-XcR8lVLwnyVUiKKJ1B0hzg==/oat/x86_64/split_MapsDynamite_installtime.odex) is kOatUpToDate with filter 'speed' executable 'false'
+12-25 02:05:29.547  3476  4712 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~-Ad2kdAG839lM1iRUfUaQQ==/com.google.android.gms-XcR8lVLwnyVUiKKJ1B0hzg==/oat/x86_64/split_MeasurementDynamite_installtime.odex) is kOatUpToDate with filter 'speed' executable 'false'
+12-25 02:05:29.548  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~yNGtAVp_SdxfWczzTKE9vA==/com.google.android.gms-T5w9TuPI2CqYchkWsWh7Bg==/base.apk, fd=-1
+12-25 02:05:29.548  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~IACFvTU9VAucv77PEz15mA==/com.google.android.gms-q64XpRGi36YGSsaIjbfecg==/base.apk, fd=-1
+12-25 02:05:29.549  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~U9vcNhd64Av9d-AuuLOAxw==/com.google.android.gms-_dk_mvyMG_e7XobHDJ0X3A==/base.apk, fd=-1
+12-25 02:05:29.549  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~yNGtAVp_SdxfWczzTKE9vA==/com.google.android.gms-T5w9TuPI2CqYchkWsWh7Bg==/base.apk, fd=-1
+12-25 02:05:29.549  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~yNGtAVp_SdxfWczzTKE9vA==/com.google.android.gms-T5w9TuPI2CqYchkWsWh7Bg==/base.apk, fd=-1
+12-25 02:05:29.551  3476  4712 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/25A7B48A767BF947CB082116EB45FEA454DDDD48/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+12-25 02:05:29.551  3476  4712 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000073/dl-PlayCloudSearch.optional_264832100000.apk has no usable artifacts
+12-25 02:05:29.552  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~U9vcNhd64Av9d-AuuLOAxw==/com.google.android.gms-_dk_mvyMG_e7XobHDJ0X3A==/base.apk, fd=-1
+12-25 02:05:29.552  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~yNGtAVp_SdxfWczzTKE9vA==/com.google.android.gms-T5w9TuPI2CqYchkWsWh7Bg==/base.apk, fd=-1
+12-25 02:05:29.552  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~IACFvTU9VAucv77PEz15mA==/com.google.android.gms-q64XpRGi36YGSsaIjbfecg==/base.apk, fd=-1
+12-25 02:05:29.554  3476  4712 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000071/dl-MlkitBarcodeUi.optional_264832100800.apk has no usable artifacts
+12-25 02:05:29.555  3476  4712 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/7D265222389F40542CEBB97FCBF4DF9F52A2F8C3/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+12-25 02:05:29.555  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~IACFvTU9VAucv77PEz15mA==/com.google.android.gms-q64XpRGi36YGSsaIjbfecg==/base.apk, fd=-1
+12-25 02:05:29.556  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~IACFvTU9VAucv77PEz15mA==/com.google.android.gms-q64XpRGi36YGSsaIjbfecg==/base.apk, fd=-1
+12-25 02:05:29.556  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~IACFvTU9VAucv77PEz15mA==/com.google.android.gms-q64XpRGi36YGSsaIjbfecg==/base.apk, fd=-1
+12-25 02:05:29.558  3476  4712 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/A1C92EE6BA00A92D888D8C74502780D358A1BAC0/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+12-25 02:05:29.558  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~U9vcNhd64Av9d-AuuLOAxw==/com.google.android.gms-_dk_mvyMG_e7XobHDJ0X3A==/base.apk, fd=-1
+12-25 02:05:29.559  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~O9fsejUFweEAO3LZQGBQyQ==/com.dynasty11.player2app-VAh6oDs6BFDlMUt5bEm5Gw==/base.apk, fd=-1
+12-25 02:05:29.560  3476  4712 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000075/dl-VisionOcr.optional_264832100000.apk has no usable artifacts
+12-25 02:05:29.560  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~U9vcNhd64Av9d-AuuLOAxw==/com.google.android.gms-_dk_mvyMG_e7XobHDJ0X3A==/base.apk, fd=-1
+12-25 02:05:29.561  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~yNGtAVp_SdxfWczzTKE9vA==/com.google.android.gms-T5w9TuPI2CqYchkWsWh7Bg==/base.apk, fd=-1
+12-25 02:05:29.561  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~IACFvTU9VAucv77PEz15mA==/com.google.android.gms-q64XpRGi36YGSsaIjbfecg==/base.apk, fd=-1
+12-25 02:05:29.562  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~U9vcNhd64Av9d-AuuLOAxw==/com.google.android.gms-_dk_mvyMG_e7XobHDJ0X3A==/base.apk, fd=-1
+12-25 02:05:29.563  3476  4712 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000057/dl-TfliteDynamiteDynamite.integ_264010405100800.apk has no usable artifacts
+12-25 02:05:29.563  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~yNGtAVp_SdxfWczzTKE9vA==/com.google.android.gms-T5w9TuPI2CqYchkWsWh7Bg==/base.apk, fd=-1
+12-25 02:05:29.564  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~U9vcNhd64Av9d-AuuLOAxw==/com.google.android.gms-_dk_mvyMG_e7XobHDJ0X3A==/base.apk, fd=-1
+12-25 02:05:29.564  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~yNGtAVp_SdxfWczzTKE9vA==/com.google.android.gms-T5w9TuPI2CqYchkWsWh7Bg==/base.apk, fd=-1
+12-25 02:05:29.566  3476  4712 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000070/dl-Appsearch.optional_264832100800.apk has no usable artifacts
+12-25 02:05:29.566  3476  4712 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000074/dl-IdentityCredentialsPlatform.optional_264832100800.apk has no usable artifacts
+12-25 02:05:29.567  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~U9vcNhd64Av9d-AuuLOAxw==/com.google.android.gms-_dk_mvyMG_e7XobHDJ0X3A==/base.apk, fd=-1
+12-25 02:05:29.568  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~IACFvTU9VAucv77PEz15mA==/com.google.android.gms-q64XpRGi36YGSsaIjbfecg==/base.apk, fd=-1
+12-25 02:05:29.568  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~IACFvTU9VAucv77PEz15mA==/com.google.android.gms-q64XpRGi36YGSsaIjbfecg==/base.apk, fd=-1
+12-25 02:05:29.569  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~yNGtAVp_SdxfWczzTKE9vA==/com.google.android.gms-T5w9TuPI2CqYchkWsWh7Bg==/base.apk, fd=-1
+12-25 02:05:29.569  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~U9vcNhd64Av9d-AuuLOAxw==/com.google.android.gms-_dk_mvyMG_e7XobHDJ0X3A==/base.apk, fd=-1
+12-25 02:05:29.569  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~yNGtAVp_SdxfWczzTKE9vA==/com.google.android.gms-T5w9TuPI2CqYchkWsWh7Bg==/base.apk, fd=-1
+12-25 02:05:29.571  3476  4712 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/BCD37DA6707F74E3F78AB9C0F65BC34E65B1F2E1/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+12-25 02:05:29.571  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~U9vcNhd64Av9d-AuuLOAxw==/com.google.android.gms-_dk_mvyMG_e7XobHDJ0X3A==/base.apk, fd=-1
+12-25 02:05:29.572  3476  4712 W artd    : Could not get dex checksums for location /data/app/~~IACFvTU9VAucv77PEz15mA==/com.google.android.gms-q64XpRGi36YGSsaIjbfecg==/base.apk, fd=-1
+12-25 02:05:30.441   757  1596 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-25 02:05:30.714  1138  1290 D SatelliteController: iisInCarrierRoamingNbIotNtn: satellite is disabled
+12-25 02:05:30.715   757   982 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-25 02:05:30.715  1138  1290 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-25 02:05:31.538   995   995 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-25 02:05:31.753   757   908 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-25 02:05:33.329  5962  6039 D ProfileInstaller: Installing profile for dev.runleaf.mobile
+12-25 02:05:34.758   757   908 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl: Trace WorkManager:TikTokListenableWorker startWork timed out after 1403292 ms. Complete trace: # rnk@d492db7a
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl: rnp: 
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl: 	at tk_trace.Query: 
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl:             SELECT
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl:               MIN(first_timestamp_millis),
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl:               MAX(last_timestamp_millis),
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl:               SUM(event_count)
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl:             FROM
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl:               EventAggregates
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl:             WHERE
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl:               event_type IN (
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl:           ?)(Started After:3)
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl: 	at tk_trace.Transaction(Started After:3)
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl: 	at tk_trace.Perform task for WorkerId BOOT_COMPLETED_COALESCED_BROADCAST_WORKER_ID(Started After:0)
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl: 	at tk_trace.Processing task for broadcast receiver.(Started After:0)
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl: 	at tk_trace.NoAccountWorkerFactory startWork()(Started After:0)
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl: 	at tk_trace.com.google.android.apps.wellbeing.task.Task startWork()(Started After:0)
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl: 	at tk_trace.com.google.android.apps.wellbeing.task.Task startWork()(Started After:0)
+12-25 02:05:36.277  2062  2424 E TraceManagerImpl: 	at tk_trace.WorkManager:TikTokListenableWorker startWork(Started After:0)
+12-25 02:05:36.388   757   851 D ActivityManager: freezing 3748 com.android.vending:background
+12-25 02:05:36.389   757   851 D ActivityManager: freezing 2298 com.android.vending
+12-25 02:05:36.405   757   914 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-25 02:05:36.406   757   914 D InetDiagMessage: Destroyed 2 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-25 02:05:36.406   757   914 D InetDiagMessage: Destroyed live tcp sockets for uids={10153} in 1ms
+12-25 02:05:37.690   757   914 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-25 02:05:37.690   757   914 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-25 02:05:37.690   757   914 D InetDiagMessage: Destroyed live tcp sockets for uids={10159} in 1ms
+12-25 02:05:37.691   757   914 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-25 02:05:37.691   757   914 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-25 02:05:37.691   757   914 D InetDiagMessage: Destroyed live tcp sockets for uids={20159} in 0ms
+12-25 02:05:37.763   757   908 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]

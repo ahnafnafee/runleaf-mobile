@@ -1,0 +1,8 @@
+package dev.runleaf.mobile
+
+/** Links on Settings → About that let people support the project. */
+internal object SupportLinks {
+    const val GITHUB = SourceCode.URL
+    const val X_PROFILE = "https://x.com/ivanfenenko"
+    const val X_HANDLE = "@ivanfenenko"
+}

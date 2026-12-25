@@ -1,0 +1,11 @@
+dev.runleaf.mobile.markdown.markdown-core-pngs-0 F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\markdown-core\build\generated\res\pngs\debug
+dev.runleaf.mobile.markdown.markdown-core-updated_navigation_xml-1 F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\markdown-core\build\generated\updated_navigation_xml\debug
+dev.runleaf.mobile.markdown.markdown-core-mergeDebugResources-2 F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\markdown-core\build\intermediates\incremental\debug\mergeDebugResources\merged.dir
+dev.runleaf.mobile.markdown.markdown-core-mergeDebugResources-3 F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\markdown-core\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir
+dev.runleaf.mobile.markdown.markdown-core-debug-4 F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\markdown-core\build\intermediates\merged_res\debug\mergeDebugResources
+dev.runleaf.mobile.markdown.markdown-core-debug-5 F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\markdown-core\build\intermediates\packaged_res\debug\packageDebugResources
+dev.runleaf.mobile.markdown.markdown-core-androidDebug-6 F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\markdown-core\src\androidDebug\res
+dev.runleaf.mobile.markdown.markdown-core-androidMain-7 F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\markdown-core\src\androidMain\res
+dev.runleaf.mobile.markdown.markdown-core-debug-8 F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\markdown-core\src\debug\res
+dev.runleaf.mobile.markdown.markdown-core-main-9 F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\markdown-core\src\main\res
+gradleHome-0 C:\Users\ahnaf\.gradle
