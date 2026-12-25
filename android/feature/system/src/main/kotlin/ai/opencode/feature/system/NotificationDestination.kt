@@ -8,8 +8,8 @@ data class NotificationDestination(
 ) {
     val isValid: Boolean
         get() = serverKey.isNotEmpty() && serverKey.toByteArray().size <= 512 &&
-            sessionID.startsWith("ses") && sessionID.toByteArray().size <= 200 &&
-            sessionID.all { it in '0'..'9' || it in 'A'..'Z' || it in 'a'..'z' || it == '_' }
+            (sessionID.startsWith("ses") || sessionID.startsWith("rl-")) && sessionID.toByteArray().size <= 200 &&
+            sessionID.all { it in '0'..'9' || it in 'A'..'Z' || it in 'a'..'z' || it == '_' || it == '-' }
 
     companion object {
         /** The action of a session notification's explicit intent to the app's launcher activity. */

@@ -57,7 +57,6 @@
     <string name="settings_notifications_level_attention">صرف جدوں میری لوڑ ہووے</string>
     <string name="settings_notifications_off_footer">جدوں کوئی سیشن مک جاوے، سوال پچھے یا اجازت چاہیدی ہووے تاں نوٹیفکیشن حاصل کرو۔</string>
     <string name="settings_notifications_blocked_footer">Android ترتیبات وچ Runleaf لئی نوٹیفکیشنز بند نیں۔</string>
-    <string name="settings_notifications_unsupported_footer">ایہ سرور نوٹیفکیشنز سپورٹ نئیں کردا۔ اپنے کمپیوٹر تے Runleaf اپ ڈیٹ کرو۔</string>
     <string name="settings_notifications_open_android_settings">Android ترتیبات کھولو</string>
 
     <!-- Sessions -->

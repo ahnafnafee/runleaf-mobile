@@ -57,7 +57,6 @@
     <string name="settings_notifications_level_attention">Само когато се нуждае от мен</string>
     <string name="settings_notifications_off_footer">Получавайте известие, когато сесия завърши, зададе въпрос или изисква разрешение.</string>
     <string name="settings_notifications_blocked_footer">Известията за Runleaf са изключени в настройките на Android.</string>
-    <string name="settings_notifications_unsupported_footer">Този сървър не поддържа известия. Актуализирайте Runleaf на компютъра си.</string>
     <string name="settings_notifications_open_android_settings">Отворете настройките на Android</string>
 
     <!-- Sessions -->

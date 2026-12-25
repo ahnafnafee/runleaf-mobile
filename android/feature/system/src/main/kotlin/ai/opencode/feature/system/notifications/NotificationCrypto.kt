@@ -47,8 +47,8 @@ object NotificationCrypto {
 
     fun isValid(sessionID: String): Boolean {
         val bytes = sessionID.toByteArray(Charsets.UTF_8)
-        return sessionID.startsWith("ses") && bytes.size in 4..200 &&
-            bytes.all { it in 48..57 || it in 65..90 || it in 97..122 || it.toInt() == 95 }
+        return (sessionID.startsWith("ses") || sessionID.startsWith("rl-")) && bytes.size in 4..200 &&
+            bytes.all { it in 48..57 || it in 65..90 || it in 97..122 || it.toInt() == 95 || it.toInt() == 45 }
     }
 
     /** A ref is a lowercase canonical UUID. */

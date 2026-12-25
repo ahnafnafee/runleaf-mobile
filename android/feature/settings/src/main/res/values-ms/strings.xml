@@ -56,7 +56,6 @@
     <string name="settings_notifications_level_attention">Hanya apabila perlukan saya</string>
     <string name="settings_notifications_off_footer">Terima notifikasi apabila sesi selesai, bertanya soalan atau memerlukan kebenaran.</string>
     <string name="settings_notifications_blocked_footer">Notifikasi dimatikan untuk Runleaf dalam tetapan Android.</string>
-    <string name="settings_notifications_unsupported_footer">Pelayan ini tidak menyokong notifikasi. Kemas kini Runleaf pada komputer anda.</string>
     <string name="settings_notifications_open_android_settings">Buka tetapan Android</string>
 
     <!-- Sessions -->

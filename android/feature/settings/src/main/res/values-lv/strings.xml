@@ -58,7 +58,6 @@
     <string name="settings_notifications_level_attention">Tikai tad, kad nepieciešama uzmanība</string>
     <string name="settings_notifications_off_footer">Saņem paziņojumu, kad sesija pabeidz darbu, uzdod jautājumu vai prasa atļauju.</string>
     <string name="settings_notifications_blocked_footer">Runleaf paziņojumi Android iestatījumos ir izslēgti.</string>
-    <string name="settings_notifications_unsupported_footer">Šis serveris neatbalsta paziņojumus. Atjaunini Runleaf savā datorā.</string>
     <string name="settings_notifications_open_android_settings">Atvērt Android iestatījumus</string>
 
     <!-- Sessions -->

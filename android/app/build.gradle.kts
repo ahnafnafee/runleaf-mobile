@@ -18,10 +18,21 @@ android {
         // CI stamps builds so testers can tell them apart: the version code (each build installs
         // over the last), the release's version (OC_VERSION_NAME) for releases, else the short
         // commit SHA in the name.
-        versionCode = providers.environmentVariable("OC_VERSION_CODE").orNull?.toIntOrNull() ?: 3
+        versionCode = providers.environmentVariable("OC_VERSION_CODE").orNull?.toIntOrNull() ?: 4
         versionName = providers.environmentVariable("OC_VERSION_NAME").orNull
-            ?: ("2.0.0" + (providers.environmentVariable("OC_VERSION_SUFFIX").orNull?.let { "-$it" } ?: ""))
+            ?: ("2.1.0" + (providers.environmentVariable("OC_VERSION_SUFFIX").orNull?.let { "-$it" } ?: ""))
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Google's settings for notifications (mobile/signing). Without them the app offers none.
+        providers.environmentVariable("RUNLEAF_GOOGLE_SERVICES").orNull?.let { path ->
+            val google = groovy.json.JsonSlurper().parse(file(path)) as Map<*, *>
+            val project = google["project_info"] as Map<*, *>
+            val client = (google["client"] as List<*>).first() as Map<*, *>
+            val key = (client["api_key"] as List<*>).first() as Map<*, *>
+            resValue("string", "google_app_id", (client["client_info"] as Map<*, *>)["mobilesdk_app_id"] as String)
+            resValue("string", "gcm_defaultSenderId", project["project_number"] as String)
+            resValue("string", "google_api_key", key["current_key"] as String)
+            resValue("string", "project_id", project["project_id"] as String)
+        }
     }
     // The key lives outside the repo (mobile/signing). Without it a release build is unsigned.
     val uploadKey = providers.environmentVariable("ANDROID_UPLOAD_KEYSTORE_PATH").orNull
@@ -57,6 +68,7 @@ android {
     }
     buildFeatures {
         buildConfig = true
+        resValues = true
     }
     androidResources {
         // Library (Material, AndroidX) translations are kept only for the app's own languages, so

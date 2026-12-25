@@ -58,7 +58,6 @@
     <string name="settings_notifications_level_attention">Doar când are nevoie de mine</string>
     <string name="settings_notifications_off_footer">Primești o notificare când o sesiune se încheie, pune o întrebare sau necesită permisiune.</string>
     <string name="settings_notifications_blocked_footer">Notificările pentru Runleaf sunt dezactivate în setările Android.</string>
-    <string name="settings_notifications_unsupported_footer">Acest server nu acceptă notificări. Actualizează Runleaf pe computerul tău.</string>
     <string name="settings_notifications_open_android_settings">Deschide setările Android</string>
 
     <!-- Sessions -->

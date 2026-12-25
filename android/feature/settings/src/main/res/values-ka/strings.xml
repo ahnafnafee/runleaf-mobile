@@ -57,7 +57,6 @@
     <string name="settings_notifications_level_attention">მხოლოდ როცა ვჭირდები</string>
     <string name="settings_notifications_off_footer">მიიღეთ შეტყობინება, როცა სესია დასრულდება, კითხვას დასვამს ან ნებართვა დასჭირდება.</string>
     <string name="settings_notifications_blocked_footer">Runleaf-ის შეტყობინებები გამორთულია Android-ის პარამეტრებში.</string>
-    <string name="settings_notifications_unsupported_footer">ამ სერვერს შეტყობინებების მხარდაჭერა არ აქვს. განაახლეთ Runleaf თქვენს კომპიუტერზე.</string>
     <string name="settings_notifications_open_android_settings">Android პარამეტრების გახსნა</string>
 
     <!-- Sessions -->

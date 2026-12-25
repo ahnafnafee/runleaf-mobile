@@ -58,7 +58,6 @@
     <string name="settings_notifications_level_attention">Solo quando ha bisogno di me</string>
     <string name="settings_notifications_off_footer">Ricevi una notifica quando una sessione termina, fa una domanda o richiede un\'autorizzazione.</string>
     <string name="settings_notifications_blocked_footer">Le notifiche per Runleaf sono disattivate nelle impostazioni di Android.</string>
-    <string name="settings_notifications_unsupported_footer">Questo server non supporta le notifiche. Aggiorna Runleaf sul tuo computer.</string>
     <string name="settings_notifications_open_android_settings">Apri le impostazioni Android</string>
 
     <!-- Sessions -->

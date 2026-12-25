@@ -59,7 +59,6 @@
     <string name="settings_notifications_level_attention">Samo, ko me potrebuje</string>
     <string name="settings_notifications_off_footer">Prejmite obvestilo, ko se seja konča, postavi vprašanje ali potrebuje dovoljenje.</string>
     <string name="settings_notifications_blocked_footer">Obvestila za Runleaf so v nastavitvah sistema Android izklopljena.</string>
-    <string name="settings_notifications_unsupported_footer">Ta strežnik ne podpira obvestil. Posodobite Runleaf na svojem računalniku.</string>
     <string name="settings_notifications_open_android_settings">Odpri nastavitve Androida</string>
 
     <!-- Sessions -->

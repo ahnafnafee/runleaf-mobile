@@ -59,7 +59,6 @@
     <string name="settings_notifications_level_attention">Jen když mě potřebuje</string>
     <string name="settings_notifications_off_footer">Dostanete oznámení, když relace skončí, položí otázku nebo vyžaduje oprávnění.</string>
     <string name="settings_notifications_blocked_footer">Oznámení pro Runleaf jsou v nastavení Androidu vypnutá.</string>
-    <string name="settings_notifications_unsupported_footer">Tento server nepodporuje oznámení. Aktualizujte Runleaf na svém počítači.</string>
     <string name="settings_notifications_open_android_settings">Otevřít nastavení Androidu</string>
 
     <!-- Sessions -->

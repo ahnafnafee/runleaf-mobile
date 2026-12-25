@@ -307,13 +307,14 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
 
     private suspend fun register(server: OpenCodeServer, key: String, level: PushLevel, force: Boolean): Boolean {
         val environment = environment ?: return false
+        val relay = relay(server) ?: return false
         if (permissionStatus() != NotificationPermission.Enabled) return false
         val token = token() ?: return false
         val ref = ref(key)
         val publicKey = keys.prepare(ref)
         var callback = saved.value.callbacks[key]
-        if (callback == null || !callback.isReusable(token, environment, publicKey, RELAY_URL.toHttpUrlOrNull(), Instant.now())) {
-            val minted = mint(token, environment, ref) ?: return false
+        if (callback == null || !callback.isReusable(token, environment, publicKey, relay, Instant.now())) {
+            val minted = mint(server, relay, token, environment, ref) ?: return false
             val made = Callback(minted.url, minted.expiresAt, token, environment, publicKey)
             saved.update { it.copy(callbacks = it.callbacks + (key to made)) }
             callback = made
@@ -399,8 +400,9 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
     }
 
     companion object {
-        /** The relay's origin (`NotifyRelayURL`). */
-        const val RELAY_URL = "https://notify.runleaf.invalid"
+        /** The relay on [server]'s computer: the server's own HTTPS address. */
+        fun relay(server: OpenCodeServer): HttpUrl? =
+            server.candidateURLs.firstNotNullOfOrNull { address -> address.toHttpUrlOrNull()?.takeIf { it.isHttps } }
 
         /** The push environment an Android registration asks the relay to seal. */
         const val FCM_ENVIRONMENT = "fcm"
@@ -414,7 +416,7 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
         }
 
         /** Whether this build can offer notifications at all. */
-        val isAvailable: Boolean get() = environment != null && RELAY_URL.toHttpUrlOrNull()?.isHttps == true
+        val isAvailable: Boolean get() = environment != null
 
         private const val PREFERENCES = "session-notifications"
         private const val ASKED = "permission-asked"
@@ -429,7 +431,7 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
          * Only a `/v2/notify/<token>` URL on the relay's own HTTPS origin, with no user, password,
          * query or fragment, is ever given to a server as this phone's callback.
          */
-        fun isEncryptedCallback(url: String, relay: HttpUrl? = RELAY_URL.toHttpUrlOrNull()): Boolean {
+        fun isEncryptedCallback(url: String, relay: HttpUrl?): Boolean {
             relay ?: return false
             val parts = runCatching { java.net.URI(url) }.getOrNull() ?: return false
             if (parts.scheme != "https" || parts.host?.lowercase() != relay.host.lowercase()) return false
@@ -445,18 +447,17 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
         }
 
         /**
-         * `POST /v2/register` on the relay. Fails open within three seconds, never follows a
-         * redirect, and sends nothing but the token, environment, and ref.
+         * `POST /v2/register` on the relay. Fails open within ten seconds, never follows a
+         * redirect, and sends nothing but the server's sign-in, the token, environment, and ref.
          */
-        internal fun mint(token: String, environment: String, ref: String): Minted? {
-            val relay = RELAY_URL.toHttpUrlOrNull() ?: return null
+        internal fun mint(server: OpenCodeServer, relay: HttpUrl, token: String, environment: String, ref: String): Minted? {
             val body = buildJsonObject {
                 put("token", token)
                 put("environment", environment)
                 put("ref", ref)
             }.toString()
             val client = OkHttpClient.Builder()
-                .callTimeout(3, TimeUnit.SECONDS)
+                .callTimeout(10, TimeUnit.SECONDS)
                 .followRedirects(false)
                 .followSslRedirects(false)
                 .cache(null)
@@ -466,6 +467,7 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
                 .header("Content-Type", "application/json")
                 .cacheControl(okhttp3.CacheControl.FORCE_NETWORK)
                 .post(body.toRequestBody("application/json".toMediaType()))
+                .also { server.authorize(it) }
                 .build()
             return try {
                 client.newCall(request).execute().use { response ->

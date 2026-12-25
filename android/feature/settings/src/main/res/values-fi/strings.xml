@@ -57,7 +57,6 @@
     <string name="settings_notifications_level_attention">Vain kun minua tarvitaan</string>
     <string name="settings_notifications_off_footer">Saat ilmoituksen, kun istunto valmistuu, esittää kysymyksen tai tarvitsee luvan.</string>
     <string name="settings_notifications_blocked_footer">Runleafn ilmoitukset on poistettu käytöstä Androidin asetuksissa.</string>
-    <string name="settings_notifications_unsupported_footer">Tämä palvelin ei tue ilmoituksia. Päivitä Runleaf tietokoneellasi.</string>
     <string name="settings_notifications_open_android_settings">Avaa Android-asetukset</string>
 
     <!-- Sessions -->

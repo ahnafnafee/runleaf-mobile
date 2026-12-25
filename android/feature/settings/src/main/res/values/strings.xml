@@ -59,7 +59,7 @@
     <string name="settings_notifications_level_attention">Only When It Needs Me</string>
     <string name="settings_notifications_off_footer">Get a notification when a session finishes, asks a question or needs permission.</string>
     <string name="settings_notifications_blocked_footer">Notifications are turned off for Runleaf in Android settings.</string>
-    <string name="settings_notifications_unsupported_footer">This server doesn’t support notifications. Update Runleaf on your computer.</string>
+    <string name="settings_notifications_unsupported_footer">Notifications aren’t set up on this computer. Run runleaf pair there to see why.</string>
     <string name="settings_notifications_open_android_settings">Open Android Settings</string>
 
     <!-- Sessions -->
