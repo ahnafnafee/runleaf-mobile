@@ -131,9 +131,9 @@ object SharedKeys {
     val openSessionKeys = SharedKey.fileStorage<List<String>>(FileDirectory.Documents, "open-sessions.json", emptyList())
 
     /** The drawer keeps opened sessions in an Open section. */
-    val sessionListShowsOpen = SharedKey.appStorage("session-list-shows-open", true)
+    val sessionListShowsOpen = SharedKey.appStorage("session-list-shows-open", false)
 
-    val sessionListGrouping = SharedKey.appStorage("session-list-grouping", SessionListGrouping.None)
+    val sessionListGrouping = SharedKey.appStorage("session-list-grouping", SessionListGrouping.Project)
 
     /** The saved servers (by `persistenceID`) whose sessions the drawer leaves out while another is in use. */
     val sessionListHiddenServerIDs = SharedKey.appStorage<Set<String>>("session-list-hidden-servers", emptySet())

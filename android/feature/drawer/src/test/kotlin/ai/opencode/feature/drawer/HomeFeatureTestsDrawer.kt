@@ -89,6 +89,7 @@ class HomeFeatureTestsDrawer {
 
     @Test
     fun openedSessionsJoinOpenUntilClosed() = homeTest { h ->
+        h.setShared(SharedKeys.sessionListShowsOpen, true)
         val first = session("first", "First", date(20))
         val second = session("second", "Second", date(10))
         val store = h.store(h.state { HomeFeature.State(server, snapshot(listOf(first, second))) }) {

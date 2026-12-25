@@ -909,6 +909,10 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data object ReportProblem : Delegate
         /** The composer's `/connect`: Home opens Settings › Connections. */
         data object OpenConnections : Delegate
+        /** The composer's `/resume`: Home shows the session list. */
+        data object OpenSessions : Delegate
+        /** The composer's `/settings`. */
+        data object OpenSettings : Delegate
     }
 
     /** One authoritative read's result. */

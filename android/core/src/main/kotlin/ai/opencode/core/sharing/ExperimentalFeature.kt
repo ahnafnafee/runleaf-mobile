@@ -149,9 +149,9 @@ enum class ExperimentalFeature(
     }
 }
 
-/** One experimental feature's switch: `experimental-<rawValue>`, off by default. */
+/** One experimental feature's switch: `experimental-<rawValue>`. Only Session List Options starts on. */
 fun experimental(feature: ExperimentalFeature): SharedKey<Boolean> =
-    SharedKey.appStorage("experimental-${feature.rawValue}", false)
+    SharedKey.appStorage("experimental-${feature.rawValue}", feature == ExperimentalFeature.sessionList)
 
 /** The experimental switches as reducers read them, overridable in tests. */
 class ExperimentalFeatures(val isEnabled: (ExperimentalFeature) -> Boolean) {

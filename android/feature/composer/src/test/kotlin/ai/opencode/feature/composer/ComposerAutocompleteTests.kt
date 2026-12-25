@@ -232,13 +232,13 @@ class ComposerAutocompleteTests {
             it.copy(draft = "/").autocomplete { copy(activeTrigger = trigger).recomputeRows() }
         }
 
-        assertEquals("command:btw", store.state.autocomplete.selectedRowID)
-        // In bottom order, ↑ (-1) steps to index 1 ("command:connect"), and ↓ (+1) steps back to index 0 ("command:btw").
+        assertEquals("command:new", store.state.autocomplete.selectedRowID)
+        // In bottom order, ↑ (-1) steps to index 1 ("command:resume"), and ↓ (+1) steps back to index 0 ("command:new").
         store.send(Action.Autocomplete(ComposerAutocompleteAction.MoveHighlight(-1))) {
-            it.autocomplete { copy(userMovedSelection = true, selectedRowID = "command:connect") }
+            it.autocomplete { copy(userMovedSelection = true, selectedRowID = "command:resume") }
         }
         store.send(Action.Autocomplete(ComposerAutocompleteAction.MoveHighlight(1))) {
-            it.autocomplete { copy(userMovedSelection = true, selectedRowID = "command:btw") }
+            it.autocomplete { copy(userMovedSelection = true, selectedRowID = "command:new") }
         }
 
         // Dismiss via Escape / outside tap.

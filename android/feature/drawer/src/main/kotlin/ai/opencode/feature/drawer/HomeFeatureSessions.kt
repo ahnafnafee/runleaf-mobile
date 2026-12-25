@@ -301,6 +301,8 @@ private fun HomeFeature.reduceSessionDelegate(state: State, delegate: SessionFea
     }
     SessionFeature.Delegate.OpenConnections ->
         Reduced(if (state.settings != null) state else state.presentingSettings(SettingsFeature.State.connections(state.server)))
+    SessionFeature.Delegate.OpenSessions -> Reduced(state.copy(sessionListRequests = state.sessionListRequests + 1))
+    SessionFeature.Delegate.OpenSettings -> Reduced(state, Effect.send(Action.SettingsTapped))
     SessionFeature.Delegate.ReportProblem -> {
         val context = state.problemReportContext
         Reduced(state, Effect.send(Action.Traces(TraceUploadsFeature.Action.ReportProblemTapped(context, state.problemReportDestination(context)))))

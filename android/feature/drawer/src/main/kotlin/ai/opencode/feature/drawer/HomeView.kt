@@ -616,6 +616,17 @@ private fun HomeSidebarEffects(store: StoreOf<HomeFeature.State, HomeFeature.Act
         }
         store.send(HomeFeature.Action.DrawerLabelAvailabilityChanged(!usesSidebar))
     }
+    val sessionListRequests by store.observe { it.sessionListRequests }
+    val seenListRequests = remember { mutableStateOf(sessionListRequests) }
+    LaunchedEffect(sessionListRequests) {
+        if (seenListRequests.value == sessionListRequests) return@LaunchedEffect
+        seenListRequests.value = sessionListRequests
+        if (!view.usesSidebar) {
+            view.isSessionDrawerPresented = true
+        } else if (!store.state.isSidebarShown) {
+            store.send(HomeFeature.Action.Settings(HomeSettingsFeature.Action.SidebarToggled))
+        }
+    }
     // A computer just paired: open its sessions as the drawer button does.
     LaunchedEffect(opensDrawerForPairing) {
         if (!opensDrawerForPairing || !store.state.opensDrawerForPairing) return@LaunchedEffect

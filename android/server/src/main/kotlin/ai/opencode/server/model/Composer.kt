@@ -391,7 +391,15 @@ data class OpenCodeAutocompleteAgent(
 
 /** A slash command returned by `GET /api/command`. */
 @Serializable
-data class OpenCodeAutocompleteCommand(val name: String, val description: String? = null) {
+data class OpenCodeAutocompleteCommand(
+    val name: String,
+    val description: String? = null,
+    /** What may follow the command, suggested once it is typed or picked. */
+    val choices: List<Choice> = emptyList(),
+) {
+    @Serializable
+    data class Choice(val name: String, val description: String? = null)
+
     val id: String get() = name
 }
 

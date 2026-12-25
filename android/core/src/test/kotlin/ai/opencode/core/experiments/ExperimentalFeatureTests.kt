@@ -58,12 +58,12 @@ class ExperimentalFeatureTests {
         assertTrue(ExperimentalFeatures.enabling(setOf(ExperimentalFeature.inAppBrowser))(ExperimentalFeature.inAppBrowser))
     }
 
-    /** No experiment starts on: graduated features have no switch at all. */
+    /** Only Session List Options starts on. */
     @Test
     fun everyExperimentIsOffUntilSwitchedOn() {
         withFreshStorage {
             for (feature in ExperimentalFeature.allCases) {
-                assertFalse("$feature starts off", ExperimentalFeatures.liveValue(feature))
+                assertEquals("$feature", feature == ExperimentalFeature.sessionList, ExperimentalFeatures.liveValue(feature))
             }
         }
     }

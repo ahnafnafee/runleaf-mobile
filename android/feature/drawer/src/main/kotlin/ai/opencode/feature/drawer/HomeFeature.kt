@@ -209,6 +209,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val showsWhatsNewButton: Boolean = false,
         /** Bumped when an action takes the screen to the session from over the open drawer; the drawer closes as it changes. */
         val drawerCloseRequests: Int = 0,
+        /** Counts `/resume`: each one opens the session list. */
+        val sessionListRequests: Int = 0,
         /** A computer just paired: the drawer opens on its sessions. Holds the [detailGeneration] it was asked on. */
         val drawerOpenRequest: Int? = null,
         /**

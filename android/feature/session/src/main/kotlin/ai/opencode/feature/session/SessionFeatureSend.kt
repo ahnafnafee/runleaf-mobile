@@ -5,6 +5,7 @@ import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.sound.SoundEffect
 import ai.opencode.core.sound.soundEffectsSend
+import ai.opencode.feature.composer.AppCommand
 import ai.opencode.feature.composer.RequestDockFeature
 import ai.opencode.feature.composer.AutocompleteItem
 import ai.opencode.feature.composer.ComposerCommandResult
@@ -317,6 +318,28 @@ internal fun SessionFeature.sendComposer(
     // arrived: it goes as the message it was.
     if (next.hasPendingRequests && !keepsDictation) return Reduced(next)
     if (next.isSubagentSession) return Reduced(next)
+    AppCommand.of(next.draft)?.let { (command, count) ->
+        next = forgetSharedSend(next).withSendAfterUploads(null).withDictationError(null)
+        val run = when (command) {
+            AppCommand.New -> Action.Delegate(SessionFeature.Delegate.OpenDraft(next.effectiveDirectory))
+            AppCommand.Resume -> Action.Delegate(SessionFeature.Delegate.OpenSessions)
+            AppCommand.Settings -> Action.Delegate(SessionFeature.Delegate.OpenSettings)
+            AppCommand.Rewind -> next.takeIf { !it.isRunning }?.promptBack(count)?.let(Action::RevertToHereTapped)
+        }
+        if (run == null) {
+            haptics.play(Haptic.error)
+            return Reduced(next)
+        }
+        next = next.copy(autocomplete = next.autocomplete.clearForSend()).withDraft("")
+        if (!isDeferred && command != AppCommand.Rewind) haptics.play(Haptic.tap)
+        var stopDictating: Effect<Action> = Effect.none()
+        if (!keepsDictation) {
+            val stopped = stopDictation(next)
+            next = stopped.state
+            stopDictating = stopped.effect
+        }
+        return Reduced(next, Effect.merge(stopDictating, Effect.send(run)))
+    }
     if (isConnectText(next.draft)) {
         next = forgetSharedSend(next).withSendAfterUploads(null).withDictationError(null)
         next = next.copy(autocomplete = next.autocomplete.clearForSend()).withDraft("")

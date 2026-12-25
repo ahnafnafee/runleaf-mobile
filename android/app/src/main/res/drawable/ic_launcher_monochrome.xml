@@ -4,7 +4,7 @@
     android:height="108dp"
     android:viewportWidth="432"
     android:viewportHeight="432">
-    <group android:translateX="118" android:translateY="118">
+    <group android:translateX="118" android:translateY="118" android:pivotX="98" android:pivotY="98" android:scaleX="0.8" android:scaleY="0.8">
         <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M0,147A147,147 0 0,1 147,0H196V49A147,147 0 0,1 49,196H0ZM63,63L78,48L122,99L58,163L43,148L92,99ZM100,133H147V153H100Z" />
     </group>
 </vector>

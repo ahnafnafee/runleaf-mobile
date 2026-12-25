@@ -110,7 +110,7 @@ class AllExperimentsTests {
         store.finish()
         val before = setOf(ExperimentalFeature.hideModels, ExperimentalFeature.soundEffects, ExperimentalFeature.backgroundCallIntent)
         for (feature in listed) {
-            assertEquals("$feature", feature in before, shared.on(feature))
+            assertEquals("$feature", feature in before || feature == ExperimentalFeature.sessionList, shared.on(feature))
         }
         assertEquals("back on as before, preloaded again", listOf("sound.prepare"), log.value)
         assertNull("nothing saved while it's off", shared.get(allExperimentsSaved(ExperimentalFeature.hideModels)))
@@ -145,7 +145,7 @@ class AllExperimentsTests {
         val shared = SettingsTestShared()
         shared.read { ExperimentalFeature.adoptNewExperimentsIntoAll() }
         for (feature in ExperimentalFeature.allCases) {
-            assertFalse("$feature", shared.on(feature))
+            assertEquals("$feature", feature == ExperimentalFeature.sessionList, shared.on(feature))
             assertFalse("$feature", shared.store.contains(allExperimentsSaved(feature)))
         }
     }

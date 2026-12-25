@@ -337,6 +337,7 @@ object ComposerAutocompleteReducer {
             chips = state.chips,
             caretUTF16Offset = state.caretUTF16Offset,
             openMentionKey = openMention,
+            commands = state.commands,
         )
         if (state.dismissedKey != null && detected?.key != state.dismissedKey) {
             state = state.copy(dismissedKey = null)
@@ -613,7 +614,7 @@ object ComposerAutocompleteReducer {
             ComposerAutocompleteAction.ConfirmSelection, is ComposerAutocompleteAction.RowChosen -> {
                 val targetID = if (action is ComposerAutocompleteAction.RowChosen) action.id else state.selectedRowID
                     ?: return outcome(state, draft, Effect.none())
-                chooseRow(targetID, state, draft, env)
+                chooseRow(targetID, state, host, env)
             }
 
             ComposerAutocompleteAction.Dismissed -> close(state, draft, env, dismissed = true)
@@ -672,9 +673,10 @@ object ComposerAutocompleteReducer {
     private fun <A> chooseRow(
         id: String,
         autocomplete: ComposerAutocompleteState,
-        draft: String,
+        host: ComposerAutocompleteHost,
         env: ComposerAutocompleteEnvironment<A>,
     ): ComposerAutocompleteOutcome<A> {
+        val draft = host.draft
         val trigger = autocomplete.activeTrigger ?: return outcome(autocomplete, draft, Effect.none())
         val item = autocomplete.rows.firstOrNull { it.id == id && it.isSelectable } ?: return outcome(autocomplete, draft, Effect.none())
 
@@ -700,6 +702,15 @@ object ComposerAutocompleteReducer {
             )
         }
 
+        val command = (item.payload as? AutocompleteItem.Payload.Command)?.command
+        if (command != null && command.choices.isNotEmpty()) {
+            // The command alone does little: its choices come next, in the same list.
+            val typed = "${item.title} "
+            val completed = typed + draft.substring(end).trimStart()
+            env.haptics.play(Haptic.tap)
+            return draftChanged(autocomplete.setCaret(typed.length, completed.length), host.copy(draft = completed), env, isCaretUpdate = true)
+        }
+
         val chip = ComposerAutocompleteChip(item = item, id = env.uuid.next())
         val replacement = "${chip.token} "
         val nextDraft = draft.substring(0, start) + replacement + draft.substring(end)
@@ -713,7 +724,8 @@ object ComposerAutocompleteReducer {
 
         state = state.closePopover(dismissed = false)
         env.haptics.play(Haptic.tap)
-        if (item.kind == AutocompleteItem.Kind.Command && ComposerAutocompleteTunables.commandAction == AutocompleteCommandAction.Run) {
+        val runsAtOnce = ComposerAutocompleteTunables.commandAction == AutocompleteCommandAction.Run || AppCommand.entries.any { it.word == command?.name && !it.takesCount }
+        if (item.kind == AutocompleteItem.Kind.Command && runsAtOnce) {
             val delay = max(0.01, ComposerAutocompleteTunables.runDelay).seconds
             val clock = env.clock
             return outcome(

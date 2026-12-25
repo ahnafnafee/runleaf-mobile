@@ -21,6 +21,7 @@ import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
+import androidx.annotation.StringRes
 import java.io.File
 import java.time.Instant
 import java.util.UUID
@@ -225,11 +226,42 @@ const val connectCommand = "connect"
 /** `/compact` uses the session's Compact action. */
 const val compactCommand = "compact"
 
-/** The app's own `/btw`, `/connect` and `/compact`, then the server's commands. */
+/** Commands the app answers itself, without the server. */
+enum class AppCommand(val word: String, @StringRes val description: Int, val takesCount: Boolean = false) {
+    New("new", R.string.composer_autocomplete_new),
+    Resume("resume", R.string.composer_autocomplete_resume),
+    Settings("settings", R.string.composer_autocomplete_settings),
+    Rewind("rewind", R.string.composer_autocomplete_rewind, takesCount = true),
+    ;
+
+    companion object {
+        /** The command [text] is, with its number (1 when it names none). */
+        fun of(text: String): Pair<AppCommand, Int>? {
+            val words = text.trim().split(Regex("\\s+"))
+            val command = entries.firstOrNull { "/${it.word}".equals(words[0], ignoreCase = true) } ?: return null
+            if (words.size == 1) return command to 1
+            val count = words[1].toIntOrNull()
+            return if (command.takesCount && words.size == 2 && count != null && count > 0) command to count else null
+        }
+    }
+}
+
+/** `/model gp`: the choices that fit what follows a command, each as the whole command. */
+fun List<OpenCodeAutocompleteCommand>.choiceItems(body: String): List<AutocompleteItem> {
+    val space = body.indexOf(' ')
+    if (space < 0) return emptyList()
+    val command = firstOrNull { it.choices.isNotEmpty() && it.name.equals(body.substring(0, space), ignoreCase = true) } ?: return emptyList()
+    val typed = body.substring(space + 1).trimStart()
+    return command.choices
+        .filter { typed.isEmpty() || AutocompleteFuzzy.score(it.name, typed) != null || it.description.orEmpty().contains(typed, ignoreCase = true) }
+        .sortedByDescending { it.name.startsWith(typed, ignoreCase = true) }
+        .map { AutocompleteItem.command(OpenCodeAutocompleteCommand("${command.name} ${it.name}", it.description)) }
+}
+
+/** The app's own commands and `/compact`, then the server's. */
 fun List<OpenCodeAutocompleteCommand>.withAppCommands(): List<OpenCodeAutocompleteCommand> =
-    listOf(
-        OpenCodeAutocompleteCommand(sideQuestionCommand, localized(R.string.composer_autocomplete_btw)),
-        OpenCodeAutocompleteCommand(connectCommand, localized(R.string.composer_autocomplete_connect)),
+    // Runleaf has no side questions, and accounts are signed in on the computer, so `/btw` and `/connect` stay unlisted.
+    AppCommand.entries.map { OpenCodeAutocompleteCommand(it.word, localized(it.description)) } + listOf(
         firstOrNull { it.name == compactCommand } ?: OpenCodeAutocompleteCommand(compactCommand),
     ) + filter { it.name != sideQuestionCommand && !it.name.equals(connectCommand, ignoreCase = true) && it.name != compactCommand }
 
@@ -293,6 +325,7 @@ data class AutocompleteTrigger(
             chips: List<ComposerAutocompleteChip> = emptyList(),
             caretUTF16Offset: Int? = null,
             openMentionKey: String? = null,
+            commands: List<OpenCodeAutocompleteCommand> = emptyList(),
         ): AutocompleteTrigger? {
             val totalLength = draft.length
             if (totalLength <= 0) return null
@@ -312,6 +345,7 @@ data class AutocompleteTrigger(
                 if (body.none { it.isWhitespace() || it == '/' }) {
                     return AutocompleteTrigger(Mode.Command, body, "slash:0", 0, limit)
                 }
+                if (commands.choiceItems(body).isNotEmpty()) return AutocompleteTrigger(Mode.Command, body, "slash:1", 0, limit)
             }
 
             // 2. `@` at a word start with no whitespace or second `@` after it. An open mention
@@ -487,6 +521,7 @@ object AutocompleteFuzzy {
         commands: List<OpenCodeAutocompleteCommand>,
         limit: Int,
     ): List<AutocompleteItem> {
+        if (mode == AutocompleteTrigger.Mode.Command && query.any { it.isWhitespace() }) return commands.choiceItems(query)
         val pool: List<AutocompleteItem> = when (mode) {
             // Still loading: the list opens once, with every command.
             AutocompleteTrigger.Mode.Command -> (if (commands.isEmpty()) commands else commands.withAppCommands()).map(AutocompleteItem::command)
@@ -497,7 +532,8 @@ object AutocompleteFuzzy {
         }
 
         val matched: List<AutocompleteItem> = if (query.isEmpty()) {
-            pool.take(limit)
+            // Commands scroll: a bare `/` is how people find out what there is.
+            if (mode == AutocompleteTrigger.Mode.Command) pool else pool.take(limit)
         } else {
             val filtered = results(pool, query)
             if (filtered.isEmpty()) {

@@ -196,13 +196,13 @@ class ComposerAutocompleteTests {
         val trigger = AutocompleteTrigger(mode = AutocompleteTrigger.Mode.Command, query = "", key = "slash:0", utf16Start = 0, utf16End = 1)
         store.send(draft("/")) { it.withDraft("/").ac { a -> a.copy(activeTrigger = trigger).recomputeRows() } }
 
-        assertEquals("command:btw", store.state.autocomplete.selectedRowID)
-        // In bottom order, ↑ (-1) steps to index 1 ("command:connect"), and ↓ (+1) steps back to index 0 ("command:btw").
+        assertEquals("command:new", store.state.autocomplete.selectedRowID)
+        // In bottom order, ↑ (-1) steps to index 1 ("command:resume"), and ↓ (+1) steps back to index 0 ("command:new").
         store.send(autocomplete(ComposerAutocompleteAction.MoveHighlight(-1))) {
-            it.ac { a -> a.copy(userMovedSelection = true, selectedRowID = "command:connect") }
+            it.ac { a -> a.copy(userMovedSelection = true, selectedRowID = "command:resume") }
         }
         store.send(autocomplete(ComposerAutocompleteAction.MoveHighlight(1))) {
-            it.ac { a -> a.copy(userMovedSelection = true, selectedRowID = "command:btw") }
+            it.ac { a -> a.copy(userMovedSelection = true, selectedRowID = "command:new") }
         }
 
         // Dismiss via Escape / outside tap.

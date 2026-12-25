@@ -159,6 +159,20 @@ private fun OpenCodeOutgoingAttachment.withMediaHash(hash: String?): OpenCodeOut
         mediaHash = hash, byteCount = byteCount, videoDuration = videoDuration,
     )
 
+/** `/rewind`: the reader's message [count] back, leaving out commands the server answered without the model. */
+internal fun State.promptBack(count: Int): String? {
+    val boundary = session?.revertMessageID
+    val end = boundary?.let { id -> items.indexOfFirst { startsMessage(it, id) } }?.takeIf { it >= 0 } ?: items.size
+    val answered = autocomplete.commands.map { "/${it.name}" }.toSet()
+    return items.subList(0, end)
+        .filterNot { item ->
+            item is OpenCodeTranscriptItem.UserText && item.text.substringBefore(' ') in answered && !swarmAssignment.containsMatchIn(item.text)
+        }
+        .mapNotNull(TranscriptEntry::promptID).distinct().let { it.getOrNull(it.size - count) }
+}
+
+private val swarmAssignment = Regex("^/swarm (run|review|retry) ")
+
 /** A new prompt, plain or command, ends any staged revert still in flight. Returns the state and the revert's cancellation. */
 fun State.settleRevertForNewPrompt(): Pair<State, Effect<SessionFeature.Action>> =
     copy(isUndoingLastMessage = false).dropUndone() to Effect.cancel(SessionFeature.CancelID.Revert)

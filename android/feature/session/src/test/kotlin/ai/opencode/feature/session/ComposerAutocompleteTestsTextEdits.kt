@@ -96,7 +96,7 @@ class ComposerAutocompleteTestsTextEdits {
         assertFalse(store.state.isAwaitingReply)
     }
 
-    @Test fun builtInConnectAppearsInSlashPickerAndOpensConnectionsWithoutSending() = sessionTest { h ->
+    @Test fun connectIsNotListed() = sessionTest { h ->
         val haptics = HapticsRecorder()
         val sent = LockIsolated(listOf<String>())
         val store = h.makeStore(
@@ -116,14 +116,8 @@ class ComposerAutocompleteTestsTextEdits {
         store.send(Action.Binding(BindingAction.Draft("/con"))) {
             it.withDraft("/con").copy(autocomplete = it.autocomplete.copy(activeTrigger = trigger).recomputeRows())
         }
-        assertEquals(listOf("command:connect"), store.state.autocomplete.rows.map { it.id })
-
-        store.send(Action.Autocomplete(ComposerAutocompleteAction.RowChosen("command:connect"))) {
-            it.withDraft("").copy(autocomplete = it.autocomplete.closePopover(dismissed = false))
-        }
-        store.receive(Action.Delegate(SessionFeature.Delegate.OpenConnections))
+        assertTrue("Runleaf does not list /connect", store.state.autocomplete.rows.none { it.id == "command:connect" })
         store.finish()
-        assertEquals(listOf(Haptic.tap), haptics.log)
         assertTrue(sent.value.isEmpty())
         assertTrue(store.state.autocomplete.chips.isEmpty())
     }
@@ -151,7 +145,7 @@ class ComposerAutocompleteTestsTextEdits {
         assertFalse(isConnectText("/connected"))
     }
 
-    @Test fun bareSlashIncludesConnectEvenWithMoreThanEightServerCommands() {
+    @Test fun bareSlashListsEveryCommand() {
         val many = (1..10).map { OpenCodeAutocompleteCommand(name = "cmd$it", description = "Server command $it") }
         val rows = AutocompleteFuzzy.displayRows(
             mode = AutocompleteTrigger.Mode.Command,
@@ -161,7 +155,7 @@ class ComposerAutocompleteTestsTextEdits {
             files = emptyList(),
             commands = many,
         )
-        assertEquals(8, rows.size)
-        assertTrue(rows.any { it.id == "command:connect" })
+        assertEquals(listOf("command:new", "command:resume", "command:settings", "command:rewind", "command:compact"), rows.take(5).map { it.id })
+        assertEquals(15, rows.size)
     }
 }
