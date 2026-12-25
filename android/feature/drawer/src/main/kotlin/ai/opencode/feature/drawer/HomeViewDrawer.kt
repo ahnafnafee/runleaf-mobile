@@ -338,6 +338,7 @@ fun HomeDrawer(
             held = selection::toggle,
             openCatchUp = viewState::openCatchUp,
             openArchived = openArchived,
+            newSession = viewState::startNewSessionInProject,
             modifier = Modifier.fillMaxSize().then(beneathArchived),
         ) else DrawerListView(
             store = store,

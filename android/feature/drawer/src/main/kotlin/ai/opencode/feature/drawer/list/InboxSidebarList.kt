@@ -2,6 +2,8 @@ package ai.opencode.feature.drawer.list
 
 import ai.opencode.core.experiments.ExperimentalFeature
 import ai.opencode.core.experiments.key
+import ai.opencode.core.sharing.SessionListGrouping
+import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
@@ -14,6 +16,7 @@ import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.drawer.InboxSidebarFeature
 import ai.opencode.feature.drawer.InboxSidebarRow
 import ai.opencode.feature.drawer.R
+import ai.opencode.feature.drawer.byProject
 import ai.opencode.feature.drawer.catchUpSessions
 import ai.opencode.feature.drawer.inboxSidebarRows
 import ai.opencode.feature.drawer.style.DrawerHeaderScrollState
@@ -34,6 +37,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
@@ -47,6 +51,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -93,6 +98,7 @@ internal fun InboxSidebarList(
     held: (String) -> Unit,
     openCatchUp: () -> Unit,
     openArchived: () -> Unit,
+    newSession: (directory: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val rows by store.observe { it.inboxSidebarRows() }
@@ -108,6 +114,9 @@ internal fun InboxSidebarList(
             now = Instant.now()
         }
     }
+    val grouping by remember { shared(SharedKeys.sessionListGrouping).flow }.collectAsState()
+    val searching by store.observe { it.search.isNotEmpty() }
+    var expanded by rememberSaveable { mutableStateOf(emptyList<String>()) }
     val listState = rememberLazyListState()
     // As in DrawerListView: a list resting at its top stays there when a row arrives above the
     // first one (Catch Up, a session that just got busy), without cancelling an active scroll.
@@ -162,7 +171,7 @@ internal fun InboxSidebarList(
                     ArchivedEntryRow(archivedCount, regularList = false, onClick = openArchived)
                 }
             }
-            items(rows, key = { it.id }) { row ->
+            val sessions: LazyListScope.(List<InboxSidebarRow>) -> Unit = { shown -> items(shown, key = { it.id }) { row ->
                 InboxSidebarSessionRow(
                     row = row,
                     now = now,
@@ -171,6 +180,19 @@ internal fun InboxSidebarList(
                     select = { select(row.id) },
                     held = { held(row.id) },
                 )
+            } }
+            if (grouping != SessionListGrouping.Project || searching) {
+                sessions(rows)
+            } else for ((project, listed) in rows.byProject()) {
+                item(key = "project-${project.id}") {
+                    DrawerListProjectHeaderCell(project, serverLabel = null, isScope = false, onBack = {}, onNewSession = { newSession(project.directory) })
+                }
+                // The header names the project, so its rows don't.
+                val shown = if (project.id in expanded) listed else listed.take(DrawerListModel.projectGroupSize)
+                sessions(shown.map { it.copy(project = null) })
+                if (shown.size < listed.size) item(key = "show-all-${project.id}") {
+                    DrawerListShowAllRow(project, onClick = { expanded = expanded + project.id })
+                }
             }
         }
         if (rows.isEmpty() && snapshotLoaded) {

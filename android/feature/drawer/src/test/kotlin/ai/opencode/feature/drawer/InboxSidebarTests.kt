@@ -94,6 +94,10 @@ class InboxSidebarTests {
     @Test
     fun needsYourInputThenUnreadThenNewestAndArchivedLeftOut() = homeTest { h ->
         val rows = h.state { state() }.inboxSidebarRows()
+        val groups = rows.byProject()
+        assertEquals("grouping drops no session", rows.map { it.id }.toSet(), groups.flatMap { it.second }.map { it.id }.toSet())
+        assertEquals("the first row's project leads", rows.first().id, groups.first().second.first().id)
+        assertEquals(groups.size, groups.map { it.first.id }.toSet().size)
         assertEquals(listOf("waiting", "unread_new", "unread_old", "newest_read", "working", "read_old"), rows.map { it.id })
         assertEquals(InboxSidebarRow.Line.NeedsInput, rows.first { it.id == "waiting" }.line)
         assertEquals(InboxSidebarRow.Line.Working, rows.first { it.id == "working" }.line)

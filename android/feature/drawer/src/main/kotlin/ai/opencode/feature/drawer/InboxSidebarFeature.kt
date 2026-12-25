@@ -240,6 +240,8 @@ data class InboxSidebarRow(
     val line: Line,
     val unread: Boolean,
     val updatedAt: Instant,
+    /** The project the row is listed under while the list groups by project. */
+    val group: OpenCodeProject? = null,
 ) {
     sealed interface Line {
         data object NeedsInput : Line
@@ -312,6 +314,10 @@ internal fun HomeFeature.archiveConfirmed(state: HomeFeature.State, sessionID: S
 val HomeFeature.State.inboxSidebar: InboxSidebarFeature.State
     get() = InboxSidebarFeature.State(server = server, status = inboxSidebarStatus)
 
+/** The rows under their projects. The project of the first row, which matters most, leads. */
+internal fun List<InboxSidebarRow>.byProject(): List<Pair<OpenCodeProject, List<InboxSidebarRow>>> =
+    filter { it.group != null }.groupBy { it.group!!.id }.values.map { it.first().group!! to it }
+
 /** Every listed session except archived ones: Needs your input first, then unread, then most recent. */
 fun HomeFeature.State.inboxSidebarRows(): List<InboxSidebarRow> {
     val status = statusSnapshot()
@@ -325,14 +331,15 @@ fun HomeFeature.State.inboxSidebarRows(): List<InboxSidebarRow> {
                 cachedTranscriptItems(session)?.let(InboxSidebarRow::replySnippet)?.let(InboxSidebarRow.Line::Reply)
                     ?: InboxSidebarRow.Line.None
         }
-        val project = OpenCodeProject.resolved(session, projects).name
+        val project = OpenCodeProject.resolved(session, projects)
         InboxSidebarRow(
             id = session.id,
             title = session.title,
-            project = project.ifEmpty { null },
+            project = project.name.ifEmpty { null },
             line = line,
             unread = status.isUnread(session) && !status.isMuted(session.id),
             updatedAt = session.updatedAt,
+            group = project,
         )
     }
     return rows.sortedWith { a, b ->
