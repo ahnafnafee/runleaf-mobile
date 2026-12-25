@@ -6,6 +6,10 @@ import dev.runleaf.mobile.data.remote.RunleafMapping.toSessionDetail
 import dev.runleaf.mobile.data.remote.RunleafMapping.toSessionDto
 import dev.runleaf.mobile.data.remote.dto.MessageDto
 import dev.runleaf.mobile.data.remote.dto.SessionDto
+import dev.runleaf.mobile.domain.connection.ConnectionProfile
+import dev.runleaf.mobile.domain.connection.ConnectionProfileIdentity
+import dev.runleaf.mobile.domain.connection.ConnectionProfileStore
+import dev.runleaf.mobile.network.KtorClientFactory
 import dev.runleaf.mobile.network.OpencodeHttpClient
 import dev.runleaf.mobile.network.ServerConnection
 import dev.runleaf.mobile.network.setJsonBody
@@ -27,10 +31,14 @@ import io.ktor.http.isSuccess
 import io.ktor.utils.io.readLine
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.put
+import java.net.URI
 import javax.inject.Inject
 
 /**
@@ -45,6 +53,9 @@ object RunleafDefaults {
     const val PASSWORD = "runleaf"
     const val PORT = 4097
     const val BASE_URL = "http://127.0.0.1:$PORT/"
+
+    private val TUNNEL_HOST_REGEX =
+        Regex("""^[0-9a-f]{16}\.[a-z0-9][a-z0-9-]{3,61}[a-z0-9]\.opentunnel\.xyz$""")
 
     val json: Json =
         Json {
@@ -62,6 +73,42 @@ object RunleafDefaults {
             username = username,
             password = password,
         )
+
+    /**
+     * Parses a persistent OpenTunnel address from a scanned QR payload (`https://...` or
+     * `{"urls":["https://..."]}`) or a pasted bare hostname (`<16-hex>.<id>.opentunnel.xyz`).
+     *
+     * Rejects cleartext `http://`, embedded credentials, query/fragment/path suffixes, and
+     * hostnames outside the persistent `*.opentunnel.xyz` shape.
+     */
+    fun parseTunnelAddress(raw: String): String? {
+        val trimmed = raw.trim()
+        if (trimmed.isEmpty()) return null
+        if (trimmed.startsWith("{")) {
+            val obj = runCatching { json.parseToJsonElement(trimmed) as? JsonObject }.getOrNull() ?: return null
+            if (obj.keys != setOf("urls")) return null
+            val urls = obj["urls"] as? JsonArray ?: return null
+            val first = (urls.firstOrNull() as? JsonPrimitive)?.contentOrNull ?: return null
+            return parseTunnelAddress(first)
+        }
+        val candidate =
+            if ("://" in trimmed) {
+                if (!trimmed.startsWith("https://", ignoreCase = true)) return null
+                trimmed
+            } else {
+                "https://$trimmed"
+            }
+        val uri = runCatching { URI(candidate) }.getOrNull() ?: return null
+        if (uri.scheme?.lowercase() != "https") return null
+        if (uri.userInfo != null || uri.rawQuery != null || uri.rawFragment != null || uri.port != -1) return null
+        val path = uri.rawPath.orEmpty()
+        if (path.isNotEmpty() && path != "/") return null
+        val host = uri.host?.lowercase() ?: return null
+        if (!TUNNEL_HOST_REGEX.matches(host)) return null
+        return "https://$host/"
+    }
+
+    fun isTunnelUrl(raw: String): Boolean = parseTunnelAddress(raw) != null
 }
 
 class RunleafApi private constructor(
@@ -317,5 +364,126 @@ class RunleafApi private constructor(
 
     private fun interface ClientProvider {
         fun get(): HttpClient
+    }
+}
+
+/**
+ * End-to-end pairing and cold-restart reconnection over a persistent OpenTunnel address.
+ *
+ * Parses an address-only QR or pasted hostname, verifies `/health` through the tunnel,
+ * persists the profile in [ConnectionProfileStore] (backed by DataStore in the app), and
+ * restores/reconnects after app restart without re-pairing.
+ */
+object RunleafTunnelConnector {
+    suspend fun pair(
+        rawQrOrUrl: String,
+        store: ConnectionProfileStore,
+        username: String = RunleafDefaults.USERNAME,
+        password: String = RunleafDefaults.PASSWORD,
+        clientFactory: (ServerConnection) -> HttpClient = { conn ->
+            KtorClientFactory.create(conn, RunleafDefaults.json)
+        },
+    ): ServerConnection {
+        val normalizedUrl =
+            RunleafDefaults.parseTunnelAddress(rawQrOrUrl)
+                ?: throw IllegalArgumentException("Invalid Runleaf tunnel address: $rawQrOrUrl")
+        val connection =
+            ServerConnection(
+                baseUrl = normalizedUrl,
+                username = username.ifBlank { RunleafDefaults.USERNAME },
+                password = password,
+            )
+        clientFactory(connection).use { client ->
+            val health = RunleafApi(client).health()
+            check(health.healthy) { "Runleaf tunnel health check failed for $normalizedUrl" }
+        }
+        persistProfile(store, connection)
+        return connection
+    }
+
+    suspend fun connectAndListSessions(
+        rawQrOrUrl: String,
+        store: ConnectionProfileStore,
+        username: String = RunleafDefaults.USERNAME,
+        password: String = RunleafDefaults.PASSWORD,
+        clientFactory: (ServerConnection) -> HttpClient = { conn ->
+            KtorClientFactory.create(conn, RunleafDefaults.json)
+        },
+    ): List<SessionDto> {
+        val normalizedUrl =
+            RunleafDefaults.parseTunnelAddress(rawQrOrUrl)
+                ?: throw IllegalArgumentException("Invalid Runleaf tunnel address: $rawQrOrUrl")
+        val connection =
+            ServerConnection(
+                baseUrl = normalizedUrl,
+                username = username.ifBlank { RunleafDefaults.USERNAME },
+                password = password,
+            )
+        return clientFactory(connection).use { client ->
+            val api = RunleafApi(client)
+            val health = api.health()
+            check(health.healthy) { "Runleaf tunnel health check failed for $normalizedUrl" }
+            persistProfile(store, connection)
+            api.listSessions()
+        }
+    }
+
+    suspend fun restore(store: ConnectionProfileStore): ServerConnection? {
+        val profile = store.activeProfile() ?: return null
+        val normalizedUrl = RunleafDefaults.parseTunnelAddress(profile.baseUrl) ?: return null
+        return ServerConnection(
+            baseUrl = normalizedUrl,
+            username = profile.username.ifBlank { RunleafDefaults.USERNAME },
+            password = profile.password.ifEmpty { RunleafDefaults.PASSWORD },
+            serverProtocol = profile.serverProtocol,
+        )
+    }
+
+    suspend fun reconnectAndListSessions(
+        store: ConnectionProfileStore,
+        clientFactory: (ServerConnection) -> HttpClient = { conn ->
+            KtorClientFactory.create(conn, RunleafDefaults.json)
+        },
+    ): List<SessionDto> {
+        val connection =
+            restore(store)
+                ?: throw IllegalStateException("No persisted Runleaf tunnel profile available")
+        return clientFactory(connection).use { client ->
+            val api = RunleafApi(client)
+            val health = api.health()
+            check(health.healthy) { "Runleaf tunnel health check failed for ${connection.baseUrl}" }
+            api.listSessions()
+        }
+    }
+
+    private suspend fun persistProfile(
+        store: ConnectionProfileStore,
+        connection: ServerConnection,
+    ) {
+        val normalizedUrl = ConnectionProfileIdentity.normalizeBaseUrl(connection.baseUrl)
+        val host = URI(normalizedUrl).host ?: "tunnel"
+        val existing = store.activeProfile()
+        val id =
+            existing
+                ?.takeIf {
+                    ConnectionProfileIdentity.sameConnectionIdentity(
+                        it.baseUrl,
+                        it.username,
+                        normalizedUrl,
+                        connection.username,
+                    )
+                }?.id
+                ?.takeIf { it.isNotBlank() }
+                ?: "runleaf-tunnel-$host"
+        store.saveProfile(
+            ConnectionProfile(
+                id = id,
+                baseUrl = normalizedUrl,
+                username = connection.username,
+                password = connection.password.orEmpty(),
+                serverProtocol = connection.serverProtocol,
+                serverUrls = listOf(normalizedUrl),
+            ),
+        )
     }
 }

@@ -1,0 +1,129 @@
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeDetermineSystem.cmake:146 (include)
+  CMakeLists.txt:2 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeDetermineSystem.cmake:146 (include)
+  CMakeLists.txt:2 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  CMakeLists.txt:2 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCInformation.cmake:48 (include)
+  CMakeLists.txt:2 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/CMakeFiles/CMakeScratch/TryCompile-wi8qqf/CMakeLists.txt:2 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/CMakeFiles/CMakeScratch/TryCompile-wi8qqf/CMakeLists.txt:2 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/CMakeFiles/CMakeScratch/TryCompile-wi8qqf/CMakeLists.txt:2 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/CMakeFiles/CMakeScratch/TryCompile-ps8ptr/CMakeLists.txt:2 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/CMakeFiles/CMakeScratch/TryCompile-ps8ptr/CMakeLists.txt:2 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/CMakeFiles/CMakeScratch/TryCompile-ps8ptr/CMakeLists.txt:2 (project)
+
+

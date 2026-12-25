@@ -1,0 +1,2271 @@
+ninja: Entering directory `F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\voice-engine\adapter\android\.cxx\RelWithDebInfo\161a4k4w\arm64-v8a'
+[1/36] Creating directories for 'transcribe_src'
+[2/36] Building C object CMakeFiles/voiceengine_cpu.dir/cpu_features_jni.c.o
+[3/36] Linking C shared library F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\voice-engine\adapter\android\build\intermediates\cxx\RelWithDebInfo\161a4k4w\obj\arm64-v8a\libvoiceengine_cpu.so
+[4/36] Performing download step (download, verify and extract) for 'transcribe_src'
+-- Downloading...
+   dst='F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/src/src/archive.tar'
+   timeout='none'
+   inactivity timeout='none'
+-- Using src='https://codeload.github.com/anomalyco/transcribe.cpp/tar.gz/60bed89dab84f7c1fddc3a17ad7fa8a27ddfba19'
+-- verifying file...
+       file='F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/src/src/archive.tar'
+-- Downloading... done
+-- extracting...
+     src='F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/src/src/archive.tar'
+     dst='F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/src/src/transcribe_src'
+-- extracting... [tar xf]
+-- extracting... [analysis]
+-- extracting... [rename]
+-- extracting... [clean up]
+-- extracting... done
+[5/36] No update step for 'transcribe_src'
+[6/36] Performing patch step for 'transcribe_src'
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file ggml/src/ggml.c
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file src/transcribe-arch.cpp
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file ggml/src/ggml-cpu/ggml-cpu.c
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file src/arch/parakeet/model.cpp
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file src/arch/parakeet/decoder.cpp
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file ggml/src/ggml-cpu/llamafile/sgemm.cpp
+[7/36] No configure step for 'transcribe_src'
+[8/36] No build step for 'transcribe_src'
+[9/36] No install step for 'transcribe_src'
+[10/36] Completed 'transcribe_src'
+[11/36] Creating directories for 'transcribe_armv8'
+[12/36] Creating directories for 'transcribe_dotprod'
+[13/36] No download step for 'transcribe_armv8'
+[14/36] No download step for 'transcribe_dotprod'
+[15/36] No update step for 'transcribe_armv8'
+[16/36] No update step for 'transcribe_dotprod'
+[17/36] No patch step for 'transcribe_armv8'
+[18/36] No patch step for 'transcribe_dotprod'
+[19/36] Performing configure step for 'transcribe_armv8'
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeDetermineSystem.cmake:146 (include)
+  CMakeLists.txt:27 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeDetermineSystem.cmake:146 (include)
+  CMakeLists.txt:27 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  CMakeLists.txt:27 (project)
+
+
+-- The C compiler identification is Clang 18.0.3
+-- The CXX compiler identification is Clang 18.0.3
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCInformation.cmake:48 (include)
+  CMakeLists.txt:27 (project)
+
+
+-- Detecting C compiler ABI info
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-rwb4ic/CMakeLists.txt:4 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-rwb4ic/CMakeLists.txt:4 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-rwb4ic/CMakeLists.txt:4 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-rwb4ic/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-rwb4ic/CMakeFiles/cmTC_b9ac7.dir/./
+
+  has 256 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    CMakeCCompilerABI.c.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/bin/clang.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-mmjrcc/CMakeLists.txt:4 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-mmjrcc/CMakeLists.txt:4 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-mmjrcc/CMakeLists.txt:4 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-mmjrcc/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-mmjrcc/CMakeFiles/cmTC_479c0.dir/./
+
+  has 256 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    CMakeCXXCompilerABI.cpp.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/bin/clang++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- transcribe version: 0.4.1 (commit unknown)
+-- The ASM compiler identification is Clang with GNU-like command-line
+-- Found assembler: C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/bin/clang.exe
+-- Setting GGML_NATIVE_DEFAULT to OFF
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-1w81kr/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-1w81kr/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-1w81kr/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-1w81kr/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-1w81kr/CMakeFiles/cmTC_da7fd.dir/./
+
+  has 256 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    src.c.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Check if compiler accepts -pthread
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-ps2z2l/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-ps2z2l/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-ps2z2l/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-ps2z2l/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-ps2z2l/CMakeFiles/cmTC_331d1.dir/./
+
+  has 256 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    CheckForPthreads.c.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Check if compiler accepts -pthread - yes
+-- Found Threads: TRUE
+-- CMAKE_SYSTEM_PROCESSOR: aarch64
+-- GGML_SYSTEM_ARCH: ARM
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-arfu5d/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-arfu5d/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-arfu5d/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-arfu5d/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-arfu5d/CMakeFiles/cmTC_da473.dir/./
+
+  has 256 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    OpenMPTryFlag.c.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-o1zubj/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-o1zubj/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-o1zubj/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-o1zubj/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-o1zubj/CMakeFiles/cmTC_69bd0.dir/./
+
+  has 256 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    OpenMPTryFlag.cpp.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-s2wa10/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-s2wa10/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-s2wa10/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-s2wa10/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-s2wa10/CMakeFiles/cmTC_c6795.dir/./
+
+  has 256 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    OpenMPCheckVersion.c.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Found OpenMP_C: -fopenmp=libomp (found version "5.1")
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-yiitwt/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-yiitwt/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-yiitwt/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-yiitwt/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-yiitwt/CMakeFiles/cmTC_501ed.dir/./
+
+  has 256 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    OpenMPCheckVersion.cpp.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Found OpenMP_CXX: -fopenmp=libomp (found version "5.1")
+-- Found OpenMP: TRUE (found version "5.1")
+-- Including CPU backend
+-- ARM detected
+-- Performing Test GGML_COMPILER_SUPPORTS_FP16_FORMAT_I3E
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-u4tdj8/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-u4tdj8/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-u4tdj8/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-u4tdj8/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-u4tdj8/CMakeFiles/cmTC_dae0e.dir/./
+
+  has 256 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    src.cxx.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Performing Test GGML_COMPILER_SUPPORTS_FP16_FORMAT_I3E - Failed
+-- Checking for ARM features using flags:
+--   -march=armv8-a
+-- Performing Test HAVE_DOTPROD
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-9swxx1/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-9swxx1/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-9swxx1/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-9swxx1/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-9swxx1/CMakeFiles/cmTC_7aac0.dir/./
+
+  has 256 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    src.cxx.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Performing Test HAVE_DOTPROD - Failed
+-- Performing Test HAVE_SVE
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-n6i0uo/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-n6i0uo/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-n6i0uo/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-n6i0uo/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-n6i0uo/CMakeFiles/cmTC_6bd95.dir/./
+
+  has 256 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    src.cxx.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Performing Test HAVE_SVE - Failed
+-- Performing Test HAVE_MATMUL_INT8
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-y1cjs6/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-y1cjs6/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-y1cjs6/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-y1cjs6/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-y1cjs6/CMakeFiles/cmTC_65437.dir/./
+
+  has 256 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    src.cxx.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Performing Test HAVE_MATMUL_INT8 - Failed
+-- Performing Test HAVE_FMA
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-62vz9j/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-62vz9j/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-62vz9j/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-62vz9j/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-62vz9j/CMakeFiles/cmTC_6b5fa.dir/./
+
+  has 256 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    src.cxx.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Performing Test HAVE_FMA - Success
+-- Performing Test HAVE_FP16_VECTOR_ARITHMETIC
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-ha5sap/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-ha5sap/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-ha5sap/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-ha5sap/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-ha5sap/CMakeFiles/cmTC_7f103.dir/./
+
+  has 256 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    src.cxx.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Performing Test HAVE_FP16_VECTOR_ARITHMETIC - Failed
+-- Performing Test HAVE_SME
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-kk4d7m/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-kk4d7m/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-kk4d7m/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-kk4d7m/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/CMakeFiles/CMakeScratch/TryCompile-kk4d7m/CMakeFiles/cmTC_e3483.dir/./
+
+  has 256 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    src.cxx.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Performing Test HAVE_SME - Failed
+-- Adding CPU backend variant ggml-cpu: -march=armv8-a 
+-- ggml version: 0.26.0
+-- ggml commit:  c1f85dc
+-- transcribe: TRANSCRIBE_USE_SYSTEM_BLAS=OFF — decoder uses scalar fallback (official-wheel posture; no system BLAS vendored)
+-- Configuring done (9.2s)
+CMake Warning in ggml/src/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/ggml/src/CMakeFiles/ggml-cpu.dir/./
+
+  has 221 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    ggml-cpu/tiled/tiled-kernel.cpp.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+CMake Warning in src/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build/src/CMakeFiles/transcribe.dir/./
+
+  has 218 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    granite_conformer/shaw_attn.cpp.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Generating done (0.2s)
+-- Build files have been written to: F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/armv8/src/transcribe_armv8-build
+[20/36] Performing configure step for 'transcribe_dotprod'
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeDetermineSystem.cmake:146 (include)
+  CMakeLists.txt:27 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeDetermineSystem.cmake:146 (include)
+  CMakeLists.txt:27 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  CMakeLists.txt:27 (project)
+
+
+-- The C compiler identification is Clang 18.0.3
+-- The CXX compiler identification is Clang 18.0.3
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCInformation.cmake:48 (include)
+  CMakeLists.txt:27 (project)
+
+
+-- Detecting C compiler ABI info
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-7z7ok2/CMakeLists.txt:4 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-7z7ok2/CMakeLists.txt:4 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-7z7ok2/CMakeLists.txt:4 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-7z7ok2/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-7z7ok2/CMakeFiles/cmTC_c1476.dir/./
+
+  has 260 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    CMakeCCompilerABI.c.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/bin/clang.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-i2mygm/CMakeLists.txt:4 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-i2mygm/CMakeLists.txt:4 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-i2mygm/CMakeLists.txt:4 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-i2mygm/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-i2mygm/CMakeFiles/cmTC_6af58.dir/./
+
+  has 260 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    CMakeCXXCompilerABI.cpp.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/bin/clang++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- transcribe version: 0.4.1 (commit unknown)
+-- The ASM compiler identification is Clang with GNU-like command-line
+-- Found assembler: C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/bin/clang.exe
+-- Setting GGML_NATIVE_DEFAULT to OFF
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-x8wwfo/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-x8wwfo/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-x8wwfo/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-x8wwfo/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-x8wwfo/CMakeFiles/cmTC_852a0.dir/./
+
+  has 260 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    src.c.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Check if compiler accepts -pthread
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-m15hfa/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-m15hfa/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-m15hfa/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-m15hfa/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-m15hfa/CMakeFiles/cmTC_bc1f0.dir/./
+
+  has 260 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    CheckForPthreads.c.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Check if compiler accepts -pthread - yes
+-- Found Threads: TRUE
+-- CMAKE_SYSTEM_PROCESSOR: aarch64
+-- GGML_SYSTEM_ARCH: ARM
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-e2767b/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-e2767b/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-e2767b/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-e2767b/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-e2767b/CMakeFiles/cmTC_21e39.dir/./
+
+  has 260 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    OpenMPTryFlag.c.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-rwu8v0/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-rwu8v0/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-rwu8v0/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-rwu8v0/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-rwu8v0/CMakeFiles/cmTC_2ceff.dir/./
+
+  has 260 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    OpenMPTryFlag.cpp.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-ipg0dd/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-ipg0dd/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-ipg0dd/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-ipg0dd/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-ipg0dd/CMakeFiles/cmTC_0891f.dir/./
+
+  has 260 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    OpenMPCheckVersion.c.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Found OpenMP_C: -fopenmp=libomp (found version "5.1")
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-knra26/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-knra26/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-knra26/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-knra26/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-knra26/CMakeFiles/cmTC_4520f.dir/./
+
+  has 260 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    OpenMPCheckVersion.cpp.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Found OpenMP_CXX: -fopenmp=libomp (found version "5.1")
+-- Found OpenMP: TRUE (found version "5.1")
+-- Including CPU backend
+-- ARM detected
+-- Performing Test GGML_COMPILER_SUPPORTS_FP16_FORMAT_I3E
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-7svtjx/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-7svtjx/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-7svtjx/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-7svtjx/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-7svtjx/CMakeFiles/cmTC_62702.dir/./
+
+  has 260 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    src.cxx.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Performing Test GGML_COMPILER_SUPPORTS_FP16_FORMAT_I3E - Failed
+-- Checking for ARM features using flags:
+--   -march=armv8.2-a+dotprod+fp16
+-- Performing Test HAVE_DOTPROD
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-i5eeoy/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-i5eeoy/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-i5eeoy/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-i5eeoy/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-i5eeoy/CMakeFiles/cmTC_15cdd.dir/./
+
+  has 260 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    src.cxx.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Performing Test HAVE_DOTPROD - Success
+-- Performing Test HAVE_SVE
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-ri07bz/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-ri07bz/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-ri07bz/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-ri07bz/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-ri07bz/CMakeFiles/cmTC_68695.dir/./
+
+  has 260 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    src.cxx.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Performing Test HAVE_SVE - Failed
+-- Performing Test HAVE_MATMUL_INT8
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-msecx9/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-msecx9/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-msecx9/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-msecx9/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-msecx9/CMakeFiles/cmTC_12e88.dir/./
+
+  has 260 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    src.cxx.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Performing Test HAVE_MATMUL_INT8 - Failed
+-- Performing Test HAVE_FMA
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-undfy3/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-undfy3/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-undfy3/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-undfy3/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-undfy3/CMakeFiles/cmTC_6af5a.dir/./
+
+  has 260 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    src.cxx.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Performing Test HAVE_FMA - Success
+-- Performing Test HAVE_FP16_VECTOR_ARITHMETIC
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-u3aoq5/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-u3aoq5/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-u3aoq5/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-u3aoq5/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-u3aoq5/CMakeFiles/cmTC_86226.dir/./
+
+  has 260 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    src.cxx.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Performing Test HAVE_FP16_VECTOR_ARITHMETIC - Success
+-- Performing Test HAVE_SME
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-7hmodc/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-7hmodc/CMakeLists.txt:3 (project)
+
+
+CMake Deprecation Warning at C:/Users/ahnaf/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang.cmake:23 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  C:/Users/ahnaf/AppData/Local/Android/Sdk/cmake/3.31.6/share/cmake-3.31/Modules/CMakeCXXInformation.cmake:48 (include)
+  F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-7hmodc/CMakeLists.txt:3 (project)
+
+
+CMake Warning in F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-7hmodc/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/CMakeFiles/CMakeScratch/TryCompile-7hmodc/CMakeFiles/cmTC_52700.dir/./
+
+  has 260 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    src.cxx.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Performing Test HAVE_SME - Failed
+-- Adding CPU backend variant ggml-cpu: -march=armv8.2-a+dotprod+fp16 
+-- ggml version: 0.26.0
+-- ggml commit:  c1f85dc
+-- transcribe: TRANSCRIBE_USE_SYSTEM_BLAS=OFF — decoder uses scalar fallback (official-wheel posture; no system BLAS vendored)
+-- Configuring done (9.6s)
+CMake Warning in ggml/src/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/ggml/src/CMakeFiles/ggml-cpu.dir/./
+
+  has 225 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    ggml-cpu/tiled/tiled-kernel.cpp.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+CMake Warning in src/CMakeLists.txt:
+  The object file directory
+
+    F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build/src/CMakeFiles/transcribe.dir/./
+
+  has 222 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    arch/canary/capabilities.cpp.o
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Generating done (0.2s)
+-- Build files have been written to: F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/dotprod/src/transcribe_dotprod-build
+[21/36] Performing build step for 'transcribe_dotprod'
+[1/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/hbm.cpp.o
+[2/170] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-alloc.c.o
+[3/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled-kernel.cpp.o
+[4/170] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.c.o
+[5/170] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/arm/quants.c.o
+[6/170] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/quants.c.o
+[7/170] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o
+[8/170] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.o
+[9/170] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.o
+[10/170] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.o
+[11/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/traits.cpp.o
+[12/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/mmq.cpp.o
+[13/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/vec.cpp.o
+[14/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/amx.cpp.o
+[15/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-prompting.cpp.o
+[16/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-kaldi-fbank.cpp.o
+[17/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled.cpp.o
+[18/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-arch.cpp.o
+[19/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.cpp.o
+[20/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-flash-policy.cpp.o
+[21/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-env.cpp.o
+[22/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-meta.cpp.o
+[23/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-diarize.cpp.o
+[24/170] Building CXX object ggml/src/CMakeFiles/ggml.dir/ggml-backend-dl.cpp.o
+[25/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-model.cpp.o
+[26/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-loader.cpp.o
+[27/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-vad.cpp.o
+[28/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/binary-ops.cpp.o
+[29/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-weights-util.cpp.o
+[30/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-langid.cpp.o
+[31/170] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend.cpp.o
+[32/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-tokenizer.cpp.o
+[33/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/arm/repack.cpp.o
+[34/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe.cpp.o
+[35/170] Building CXX object ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o
+[36/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/unary-ops.cpp.o
+[37/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/llamafile/sgemm.cpp.o
+[38/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-unicode.cpp.o
+[39/170] Building CXX object src/CMakeFiles/transcribe.dir/conformer/conformer.cpp.o
+[40/170] Building CXX object src/CMakeFiles/transcribe.dir/granite_conformer/shaw_attn.cpp.o
+[41/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-mel.cpp.o
+[42/170] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-opt.cpp.o
+[43/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-asr.cpp.o
+[44/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-unicode-data.cpp.o
+[45/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/repack.cpp.o
+[46/170] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend-meta.cpp.o
+[47/170] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.o
+[48/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-backend.cpp.o
+[49/170] Linking CXX static library ggml\src\libggml-base.a
+[50/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-debug.cpp.o
+[51/170] Building CXX object src/CMakeFiles/transcribe.dir/sanm/sanm.cpp.o
+[52/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-load-common.cpp.o
+[53/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-mmap.cpp.o
+[54/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-bin-loader.cpp.o
+[55/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/weights.cpp.o
+[56/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/longform.cpp.o
+[57/170] Building CXX object src/CMakeFiles/transcribe.dir/causal_lm/causal_lm.cpp.o
+[58/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/capabilities.cpp.o
+[59/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/cohere/encoder.cpp.o
+[60/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/cohere/weights.cpp.o
+[61/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/cohere/capabilities.cpp.o
+[62/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/encoder.cpp.o
+[63/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-batch-util.cpp.o
+[64/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary/capabilities.cpp.o
+[65/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary/encoder.cpp.o
+[66/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/cohere/decoder.cpp.o
+[67/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary/weights.cpp.o
+[68/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/multitalker.cpp.o
+[69/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary/decoder.cpp.o
+[70/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/qwen3_asr/encoder.cpp.o
+[71/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/qwen3_asr/weights.cpp.o
+[72/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ops.cpp.o
+[73/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/qwen3_asr/capabilities.cpp.o
+[74/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/vocabulary.cpp.o
+[75/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/qwen3_asr/decoder.cpp.o
+[76/170] Linking CXX static library ggml\src\libggml-cpu.a
+[77/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/cohere/model.cpp.o
+[78/170] Linking CXX static library ggml\src\libggml.a
+[79/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moss/encoder.cpp.o
+[80/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moss/weights.cpp.o
+[81/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary/model.cpp.o
+[82/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moss/capabilities.cpp.o
+[83/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/sortformer/weights.cpp.o
+[84/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moss/decoder.cpp.o
+[85/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moss/diarize.cpp.o
+[86/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/ecapa_tdnn/weights.cpp.o
+[87/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/ecapa_tdnn/graph.cpp.o
+[88/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/qwen3_asr/model.cpp.o
+[89/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/silero_vad/weights.cpp.o
+[90/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/silero_vad/encoder.cpp.o
+[91/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/model.cpp.o
+[92/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/silero_vad/decoder.cpp.o
+[93/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/sortformer/stream.cpp.o
+[94/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral/capabilities.cpp.o
+[95/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral/weights.cpp.o
+[96/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moss/model.cpp.o
+[97/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral/encoder.cpp.o
+[98/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/sortformer/model.cpp.o
+[99/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/ecapa_tdnn/model.cpp.o
+[100/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral_realtime/capabilities.cpp.o
+[101/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral_realtime/weights.cpp.o
+[102/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/silero_vad/model.cpp.o
+[103/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral/decoder.cpp.o
+[104/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral_realtime/encoder.cpp.o
+[105/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral_realtime/decoder.cpp.o
+F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/src/src/transcribe_src/src/arch/voxtral_realtime/decoder.cpp:281:19: warning: unused variable 'vocab' [-Wunused-variable]
+  281 |     const int64_t vocab        = hp.dec_vocab_size;
+      |                   ^~~~~
+1 warning generated.
+[106/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary_qwen/capabilities.cpp.o
+[107/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary_qwen/weights.cpp.o
+[108/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary_qwen/encoder.cpp.o
+[109/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary_qwen/decoder.cpp.o
+[110/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/whisper/capabilities.cpp.o
+[111/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/whisper/weights.cpp.o
+[112/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral/model.cpp.o
+[113/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/decoder.cpp.o
+[114/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/whisper/encoder.cpp.o
+[115/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/whisper/decoder.cpp.o
+[116/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine/weights.cpp.o
+[117/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine/capabilities.cpp.o
+[118/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/whisper/public.cpp.o
+[119/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine/encoder.cpp.o
+[120/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral_realtime/model.cpp.o
+[121/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/sensevoice/encoder.cpp.o
+[122/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/funasr_nano/decoder.cpp.o
+[123/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary_qwen/model.cpp.o
+F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/src/src/transcribe_src/src/arch/canary_qwen/model.cpp:1021:16: warning: variable 't_prefill_us' set but not used [-Wunused-but-set-variable]
+ 1021 |     int64_t    t_prefill_us         = 0;
+      |                ^
+1 warning generated.
+[124/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/funasr_nano/capabilities.cpp.o
+[125/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/funasr_nano/encoder.cpp.o
+[126/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/funasr_nano/adaptor.cpp.o
+[127/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/gigaam/weights.cpp.o
+[128/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine_streaming/encoder.cpp.o
+[129/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine_streaming/capabilities.cpp.o
+[130/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine_streaming/decoder.cpp.o
+[131/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/sensevoice/weights.cpp.o
+[132/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/gigaam/encoder.cpp.o
+[133/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine/decoder.cpp.o
+[134/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/gigaam/capabilities.cpp.o
+[135/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/sensevoice/capabilities.cpp.o
+[136/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/whisper/bin_load.cpp.o
+[137/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite/diarize.cpp.o
+[138/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/funasr_nano/weights.cpp.o
+[139/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine/model.cpp.o
+[140/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/gigaam/mel.cpp.o
+[141/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine_streaming/weights.cpp.o
+[142/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite/capabilities.cpp.o
+[143/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite/weights.cpp.o
+[144/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite/projector.cpp.o
+[145/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/gigaam/decoder.cpp.o
+[146/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite/decoder.cpp.o
+[147/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite/encoder.cpp.o
+[148/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/sensevoice/model.cpp.o
+[149/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/funasr_nano/model.cpp.o
+[150/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/gigaam/model.cpp.o
+[151/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/whisper/model.cpp.o
+[152/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine_streaming/model.cpp.o
+[153/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite5_ctc/capabilities.cpp.o
+[154/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite_nar/weights.cpp.o
+[155/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite5_ctc/weights.cpp.o
+[156/170] Building C object src/CMakeFiles/transcribe.dir/third_party/miniz/miniz.c.o
+[157/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite5_ctc/decoder.cpp.o
+[158/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite_nar/projector.cpp.o
+[159/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite_nar/capabilities.cpp.o
+[160/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite/model.cpp.o
+[161/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite5_ctc/encoder.cpp.o
+[162/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite5_ctc/model.cpp.o
+[163/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/medasr/encoder.cpp.o
+[164/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/medasr/capabilities.cpp.o
+[165/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/medasr/weights.cpp.o
+[166/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite_nar/decoder.cpp.o
+[167/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite_nar/encoder.cpp.o
+[168/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite_nar/model.cpp.o
+[169/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/medasr/model.cpp.o
+[170/170] Linking CXX static library src\libtranscribe.a
+[22/36] No install step for 'transcribe_dotprod'
+[23/36] Performing build step for 'transcribe_armv8'
+[1/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/hbm.cpp.o
+[2/170] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-alloc.c.o
+[3/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled-kernel.cpp.o
+[4/170] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.c.o
+[5/170] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/arm/quants.c.o
+[6/170] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/quants.c.o
+[7/170] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o
+[8/170] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.o
+[9/170] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.o
+[10/170] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.o
+[11/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/mmq.cpp.o
+[12/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/traits.cpp.o
+[13/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/vec.cpp.o
+[14/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/arm/repack.cpp.o
+[15/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-kaldi-fbank.cpp.o
+[16/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled.cpp.o
+[17/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/amx.cpp.o
+[18/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-prompting.cpp.o
+[19/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-arch.cpp.o
+[20/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-env.cpp.o
+[21/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-flash-policy.cpp.o
+[22/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.cpp.o
+[23/170] Building CXX object ggml/src/CMakeFiles/ggml.dir/ggml-backend-dl.cpp.o
+[24/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-meta.cpp.o
+[25/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-model.cpp.o
+[26/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-diarize.cpp.o
+[27/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-vad.cpp.o
+[28/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-loader.cpp.o
+[29/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/binary-ops.cpp.o
+[30/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-weights-util.cpp.o
+[31/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-langid.cpp.o
+[32/170] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend.cpp.o
+[33/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe.cpp.o
+[34/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/llamafile/sgemm.cpp.o
+[35/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-tokenizer.cpp.o
+[36/170] Building CXX object ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o
+[37/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-unicode.cpp.o
+[38/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/unary-ops.cpp.o
+[39/170] Building CXX object src/CMakeFiles/transcribe.dir/conformer/conformer.cpp.o
+[40/170] Building CXX object src/CMakeFiles/transcribe.dir/granite_conformer/shaw_attn.cpp.o
+[41/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-mel.cpp.o
+[42/170] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-opt.cpp.o
+[43/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-asr.cpp.o
+[44/170] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend-meta.cpp.o
+[45/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/repack.cpp.o
+[46/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-unicode-data.cpp.o
+[47/170] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.o
+[48/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-debug.cpp.o
+[49/170] Linking CXX static library ggml\src\libggml-base.a
+[50/170] Building CXX object src/CMakeFiles/transcribe.dir/sanm/sanm.cpp.o
+[51/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-backend.cpp.o
+[52/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-load-common.cpp.o
+[53/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-bin-loader.cpp.o
+[54/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-mmap.cpp.o
+[55/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/weights.cpp.o
+[56/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/cohere/encoder.cpp.o
+[57/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/longform.cpp.o
+[58/170] Building CXX object src/CMakeFiles/transcribe.dir/causal_lm/causal_lm.cpp.o
+[59/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/cohere/weights.cpp.o
+[60/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/capabilities.cpp.o
+[61/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/encoder.cpp.o
+[62/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/cohere/capabilities.cpp.o
+[63/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/cohere/decoder.cpp.o
+[64/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary/encoder.cpp.o
+[65/170] Building CXX object src/CMakeFiles/transcribe.dir/transcribe-batch-util.cpp.o
+[66/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary/capabilities.cpp.o
+[67/170] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ops.cpp.o
+[68/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary/weights.cpp.o
+[69/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/multitalker.cpp.o
+[70/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary/decoder.cpp.o
+[71/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/qwen3_asr/weights.cpp.o
+[72/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/qwen3_asr/encoder.cpp.o
+[73/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/qwen3_asr/capabilities.cpp.o
+[74/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/vocabulary.cpp.o
+[75/170] Linking CXX static library ggml\src\libggml-cpu.a
+[76/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/qwen3_asr/decoder.cpp.o
+[77/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/cohere/model.cpp.o
+[78/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moss/capabilities.cpp.o
+[79/170] Linking CXX static library ggml\src\libggml.a
+[80/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moss/weights.cpp.o
+[81/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moss/encoder.cpp.o
+[82/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary/model.cpp.o
+[83/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moss/diarize.cpp.o
+[84/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moss/decoder.cpp.o
+[85/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/sortformer/weights.cpp.o
+[86/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/ecapa_tdnn/weights.cpp.o
+[87/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/silero_vad/decoder.cpp.o
+[88/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/ecapa_tdnn/graph.cpp.o
+[89/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/qwen3_asr/model.cpp.o
+[90/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral/weights.cpp.o
+[91/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/silero_vad/weights.cpp.o
+[92/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moss/model.cpp.o
+[93/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/silero_vad/encoder.cpp.o
+[94/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral/encoder.cpp.o
+[95/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/sortformer/stream.cpp.o
+[96/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/model.cpp.o
+[97/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral/capabilities.cpp.o
+[98/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/sortformer/model.cpp.o
+[99/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral/decoder.cpp.o
+[100/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/ecapa_tdnn/model.cpp.o
+[101/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral_realtime/capabilities.cpp.o
+[102/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/silero_vad/model.cpp.o
+[103/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral_realtime/weights.cpp.o
+[104/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral_realtime/encoder.cpp.o
+[105/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral_realtime/decoder.cpp.o
+F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/src/src/transcribe_src/src/arch/voxtral_realtime/decoder.cpp:281:19: warning: unused variable 'vocab' [-Wunused-variable]
+  281 |     const int64_t vocab        = hp.dec_vocab_size;
+      |                   ^~~~~
+1 warning generated.
+[106/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary_qwen/encoder.cpp.o
+[107/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary_qwen/weights.cpp.o
+[108/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary_qwen/capabilities.cpp.o
+[109/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary_qwen/decoder.cpp.o
+[110/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/whisper/weights.cpp.o
+[111/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/parakeet/decoder.cpp.o
+[112/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/whisper/capabilities.cpp.o
+[113/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral/model.cpp.o
+[114/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/whisper/encoder.cpp.o
+[115/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/whisper/public.cpp.o
+[116/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/whisper/decoder.cpp.o
+[117/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine/capabilities.cpp.o
+[118/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine/weights.cpp.o
+[119/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine/encoder.cpp.o
+[120/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine_streaming/weights.cpp.o
+[121/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine/decoder.cpp.o
+[122/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/sensevoice/weights.cpp.o
+[123/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/voxtral_realtime/model.cpp.o
+[124/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/funasr_nano/capabilities.cpp.o
+[125/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/sensevoice/capabilities.cpp.o
+[126/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/funasr_nano/weights.cpp.o
+[127/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/gigaam/weights.cpp.o
+[128/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/funasr_nano/decoder.cpp.o
+[129/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/gigaam/capabilities.cpp.o
+[130/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/sensevoice/encoder.cpp.o
+[131/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine_streaming/capabilities.cpp.o
+[132/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/whisper/bin_load.cpp.o
+[133/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine/model.cpp.o
+[134/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/gigaam/mel.cpp.o
+[135/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine_streaming/decoder.cpp.o
+[136/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/funasr_nano/encoder.cpp.o
+[137/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/gigaam/encoder.cpp.o
+[138/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine_streaming/encoder.cpp.o
+[139/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/funasr_nano/adaptor.cpp.o
+[140/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite/diarize.cpp.o
+[141/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite/projector.cpp.o
+[142/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite/capabilities.cpp.o
+[143/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/canary_qwen/model.cpp.o
+F:/Miscellaneous/GitHub/runleaf/mobile/runleaf-mobile/shared/voice-engine/adapter/android/.cxx/RelWithDebInfo/161a4k4w/arm64-v8a/transcribe-d07946973de4/src/src/transcribe_src/src/arch/canary_qwen/model.cpp:1021:16: warning: variable 't_prefill_us' set but not used [-Wunused-but-set-variable]
+ 1021 |     int64_t    t_prefill_us         = 0;
+      |                ^
+1 warning generated.
+[144/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite/weights.cpp.o
+[145/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite/decoder.cpp.o
+[146/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/gigaam/decoder.cpp.o
+[147/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/whisper/model.cpp.o
+[148/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite/encoder.cpp.o
+[149/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/sensevoice/model.cpp.o
+[150/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/gigaam/model.cpp.o
+[151/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/moonshine_streaming/model.cpp.o
+[152/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/funasr_nano/model.cpp.o
+[153/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite5_ctc/decoder.cpp.o
+[154/170] Building C object src/CMakeFiles/transcribe.dir/third_party/miniz/miniz.c.o
+[155/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite_nar/capabilities.cpp.o
+[156/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/medasr/capabilities.cpp.o
+[157/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite5_ctc/capabilities.cpp.o
+[158/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite_nar/projector.cpp.o
+[159/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite5_ctc/weights.cpp.o
+[160/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/medasr/weights.cpp.o
+[161/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite/model.cpp.o
+[162/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite_nar/decoder.cpp.o
+[163/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite_nar/weights.cpp.o
+[164/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/medasr/encoder.cpp.o
+[165/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite_nar/encoder.cpp.o
+[166/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite5_ctc/encoder.cpp.o
+[167/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite_nar/model.cpp.o
+[168/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/granite5_ctc/model.cpp.o
+[169/170] Building CXX object src/CMakeFiles/transcribe.dir/arch/medasr/model.cpp.o
+[170/170] Linking CXX static library src\libtranscribe.a
+[24/36] Completed 'transcribe_dotprod'
+[25/36] No install step for 'transcribe_armv8'
+[26/36] Building C object CMakeFiles/voiceengine_dotprod.dir/openmp_runtime.c.o
+[27/36] Building C object CMakeFiles/voiceengine_dotprod.dir/cpu_affinity_jni.c.o
+[28/36] Completed 'transcribe_armv8'
+[29/36] Building C object CMakeFiles/voiceengine.dir/cpu_affinity_jni.c.o
+[30/36] Building C object CMakeFiles/voiceengine.dir/openmp_runtime.c.o
+[31/36] Building CXX object CMakeFiles/voiceengine_dotprod.dir/voiceengine_jni.cpp.o
+[32/36] Building CXX object CMakeFiles/voiceengine.dir/voiceengine_jni.cpp.o
+[33/36] Building CXX object CMakeFiles/voiceengine_dotprod.dir/hexenglish.cpp.o
+[34/36] Building CXX object CMakeFiles/voiceengine.dir/hexenglish.cpp.o
+[35/36] Linking CXX shared library F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\voice-engine\adapter\android\build\intermediates\cxx\RelWithDebInfo\161a4k4w\obj\arm64-v8a\libvoiceengine.so
+[36/36] Linking CXX shared library F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\voice-engine\adapter\android\build\intermediates\cxx\RelWithDebInfo\161a4k4w\obj\arm64-v8a\libvoiceengine_dotprod.so
