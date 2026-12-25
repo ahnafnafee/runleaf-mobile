@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Runleaf leaf in one color, for notification icons and widgets that tint it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="228"
+    android:viewportHeight="228">
+    <group android:translateX="16" android:translateY="16">
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M0,147A147,147 0 0,1 147,0H196V49A147,147 0 0,1 49,196H0ZM63,63L78,48L122,99L58,163L43,148L92,99ZM100,133H147V153H100Z" />
+    </group>
+</vector>

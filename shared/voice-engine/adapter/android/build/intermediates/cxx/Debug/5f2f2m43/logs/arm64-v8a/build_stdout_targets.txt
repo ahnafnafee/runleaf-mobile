@@ -1,2 +1,0 @@
-ninja: Entering directory `F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\voice-engine\adapter\android\.cxx\Debug\5f2f2m43\arm64-v8a'
-ninja: no work to do.

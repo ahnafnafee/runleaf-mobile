@@ -1,9 +1,0 @@
-dev.runleaf.voiceengine.voice-engine-pngs-0 F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\voice-engine\adapter\android\build\generated\res\pngs\release
-dev.runleaf.voiceengine.voice-engine-updated_navigation_xml-1 F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\voice-engine\adapter\android\build\generated\updated_navigation_xml\release
-dev.runleaf.voiceengine.voice-engine-mergeReleaseResources-2 F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\voice-engine\adapter\android\build\intermediates\incremental\release\mergeReleaseResources\merged.dir
-dev.runleaf.voiceengine.voice-engine-mergeReleaseResources-3 F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\voice-engine\adapter\android\build\intermediates\incremental\release\mergeReleaseResources\stripped.dir
-dev.runleaf.voiceengine.voice-engine-release-4 F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\voice-engine\adapter\android\build\intermediates\merged_res\release\mergeReleaseResources
-dev.runleaf.voiceengine.voice-engine-release-5 F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\voice-engine\adapter\android\build\intermediates\packaged_res\release\packageReleaseResources
-dev.runleaf.voiceengine.voice-engine-main-6 F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\voice-engine\adapter\android\src\main\res
-dev.runleaf.voiceengine.voice-engine-release-7 F:\Miscellaneous\GitHub\runleaf\mobile\runleaf-mobile\shared\voice-engine\adapter\android\src\release\res
-gradleHome-0 C:\Users\ahnaf\.gradle

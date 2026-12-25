@@ -1,15 +1,23 @@
-// Top-level build file where you can add configuration options common to all sub-projects/modules.
-plugins {
-  alias(libs.plugins.android.application) apply false
-  alias(libs.plugins.android.library) apply false
-  alias(libs.plugins.kotlin.android) apply false
-  alias(libs.plugins.kotlin.jvm) apply false
-  alias(libs.plugins.kotlin.multiplatform) apply false
-  alias(libs.plugins.compose.compiler) apply false
-  alias(libs.plugins.kotlin.serialization) apply false
-  alias(libs.plugins.hilt) apply false
-  alias(libs.plugins.ksp) apply false
-  alias(libs.plugins.ktlint) apply false
-  alias(libs.plugins.google.services) apply false
-  alias(libs.plugins.firebase.crashlytics) apply false
+// Plugins come from build-logic (convention plugins: opencode.android.library,
+// opencode.android.feature, opencode.android.application).
+
+val robolectricSdkDir = layout.buildDirectory.dir("robolectric-sdks")
+val prepareRobolectricSdks = tasks.register<Sync>("prepareRobolectricSdks") {
+    // Resolve each SDK separately: Gradle would select just one version in a shared configuration.
+    for (sdk in listOf(libs.android.all.api34, libs.android.all.api35)) {
+        from(configurations.detachedConfiguration(sdk.get()).apply { isTransitive = false })
+    }
+    into(robolectricSdkDir)
+}
+
+subprojects {
+    tasks.withType<Test>().configureEach {
+        // Local runs enforce wall-clock budgets; don't reuse CI results for those runs.
+        inputs.property("ci", providers.environmentVariable("CI").orElse("false"))
+        if (configurations.getByName("testImplementation").dependencies.any { it.group == "org.robolectric" && it.name == "robolectric" }) {
+            inputs.files(prepareRobolectricSdks).withPathSensitivity(PathSensitivity.RELATIVE)
+            systemProperty("robolectric.offline", "true")
+            systemProperty("robolectric.dependency.dir", robolectricSdkDir.get().asFile.relativeTo(workingDir).path)
+        }
+    }
 }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Runleaf wordmark on a 30 x 6 grid. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="150dp"
+    android:height="30dp"
+    android:viewportWidth="30"
+    android:viewportHeight="6">
+    <path android:fillColor="#8A8A90" android:pathData="M0,1h4v1h-4zM0,2h1v1h-1zM0,3h1v1h-1zM0,4h1v1h-1zM0,5h1v1h-1zM5,1h1v1h-1zM8,1h1v1h-1zM5,2h1v1h-1zM8,2h1v1h-1zM5,3h1v1h-1zM8,3h1v1h-1zM5,4h1v1h-1zM8,4h1v1h-1zM5,5h4v1h-4zM10,1h4v1h-4zM10,2h1v1h-1zM13,2h1v1h-1zM10,3h1v1h-1zM13,3h1v1h-1zM10,4h1v1h-1zM13,4h1v1h-1zM10,5h1v1h-1zM13,5h1v1h-1z" />
+    <path android:fillColor="#131010" android:pathData="M15,0h1v1h-1zM15,1h1v1h-1zM15,2h1v1h-1zM15,3h1v1h-1zM15,4h1v1h-1zM15,5h1v1h-1zM17,1h4v1h-4zM17,2h1v1h-1zM20,2h1v1h-1zM17,3h4v1h-4zM17,4h1v1h-1zM17,5h4v1h-4zM22,1h4v1h-4zM25,2h1v1h-1zM22,3h4v1h-4zM22,4h1v1h-1zM25,4h1v1h-1zM22,5h4v1h-4zM27,0h3v1h-3zM27,1h1v1h-1zM27,2h3v1h-3zM27,3h1v1h-1zM27,4h1v1h-1zM27,5h1v1h-1z" />
+</vector>

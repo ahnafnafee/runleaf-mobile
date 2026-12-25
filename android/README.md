@@ -1,30 +1,55 @@
-# OpenCode Mobile (Android)
+# OpenCode for Android
 
-Kotlin + Jetpack Compose app. Kotlin sources use **4-space** indentation (see repo-root [`.editorconfig`](../.editorconfig)).
+The OpenCode app for Android, in Kotlin with Jetpack Compose and Material 3
+Expressive. The iOS app is the spec: same features, flows, copy and server contract, with
+Android-native visuals. Contributor and agent rules are in [AGENTS.md](AGENTS.md); parity with
+iOS is tracked file by file in [docs/parity](docs/parity/README.md).
 
-## Code style
+## Contributing
 
-Formatting and style checks use [ktlint](https://github.com/pinterest/ktlint) via the Gradle plugin:
+We don't accept pull requests from outside contributors. Open an
+[issue](https://github.com/anomalyco/opencode-mobile/issues) instead: our agent triages every
+issue automatically and the team picks up the work.
 
-```bash
-./gradlew ktlintFormat   # auto-fix style (including indentation)
-./gradlew ktlintCheck    # fail on violations — run before opening a PR
-```
+## Try it on Android
 
-Generated [`OpenCodeIcons.kt`](app/src/main/java/dev/opencode/mobile/ui/icons/OpenCodeIcons.kt) is excluded from ktlint; regenerate with `npm run icons:sync` from the repo root.
+**From Google Play (Anomaly team):** open
+https://play.google.com/apps/internaltest/4698009188042349382 with your @anoma.ly Google
+account, tap **Become a tester**, then install OpenCode from Play. Every release (an `android/v*` GitHub
+Release) arrives as a Play update. Details in [docs/releasing.md](docs/releasing.md).
 
-Android Checks runs `ktlintCheck` for ready-for-review pull requests. The check
-currently reports violations without blocking the unit-test gate.
+**Sideload instead:** every release has an APK on its
+[GitHub release](https://github.com/anomalyco/opencode-mobile/releases/latest). It runs on
+Android 13 or newer.
+
+1. On your phone, open
+   [opencode-android.apk](https://github.com/anomalyco/opencode-mobile/releases/latest/download/opencode-android.apk).
+2. Open the downloaded file. Android asks to allow installing apps from your browser: tap
+   **Settings**, turn on **Allow from this source**, then go back and tap **Install**.
+3. Open **OpenCode** and pair with your computer: run `opencode pair --remote` there (works from
+   any network) or type `/pair` in OpenCode, then scan the code. **Enter a Server Manually**
+   works too.
+
+To update, install a newer release's APK over it. The APK and the Google Play build are signed
+with different keys, so to switch from one to the other, uninstall first.
+
+To install from a computer instead: `adb install -r opencode-android.apk`.
+
+Every push to `dev` that changes `android/` also publishes a debug build as the rolling
+[`android/dev-latest` pre-release](https://github.com/anomalyco/opencode-mobile/releases/tag/android/dev-latest).
+It installs beside the release app, and its version (Settings, at the bottom) ends with the
+commit it was built from (for example `0.1.0-6be3053`). Each one is signed with a new debug key,
+so uninstall the previous debug build before installing the next.
 
 ## Build
 
-```bash
-./gradlew :app:assembleDebug
-./gradlew :app:testDebugUnitTest
+```sh
+scripts/check.sh                 # assemble, lint and unit tests for every module (what CI runs)
+./gradlew :app:assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Screenshots for a pull request come from [`scripts/evidence.sh`](../scripts/evidence.sh). `:screenshot` renders single components on the JVM with Paparazzi (Java 21 Gradle JVM), not `:app`. The module is included only on Java 21, or when you request a `:screenshot` / Paparazzi task (`-PincludeScreenshot=true` forces it):
+Needs JDK 17 and the Android SDK with platform 37.
 
-```bash
-./gradlew :screenshot:recordPaparazziDebug
-```
+## License
+
+OpenCode Android is licensed under the [MIT License](../LICENSE).
