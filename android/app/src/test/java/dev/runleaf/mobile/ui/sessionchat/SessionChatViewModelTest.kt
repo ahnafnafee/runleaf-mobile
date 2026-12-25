@@ -5063,7 +5063,7 @@ class SessionChatViewModelTest {
             val v1 = createViewModel(repository = FakeMessageRepository(), homeProjectsSnapshot = moveProjectsSnapshot())
             v1.bind("ses-1", "Title", "/repo")
             advanceUntilIdle()
-            assertEquals("Needs an opencode v2 server", v1.uiState.value.moveToWorktree.availability.subtitle?.english())
+            assertEquals("Needs a Runleaf v2 server", v1.uiState.value.moveToWorktree.availability.subtitle?.english())
             assertFalse(v1.uiState.value.moveToWorktree.availability.enabled)
 
             // One checkout: the sheet still opens while "New worktree…" can make another.

@@ -274,5 +274,5 @@ enum class CompactionStart {
 }
 
 internal const val SESSION_MOVE_UNAVAILABLE = "session move is not available"
-internal const val ARCHIVED_SESSIONS_UNAVAILABLE = "archived sessions need an opencode v2 server with archive"
-internal const val SIDE_QUESTION_UNAVAILABLE = "side questions need an opencode v2 server"
+internal const val ARCHIVED_SESSIONS_UNAVAILABLE = "archived sessions need a Runleaf v2 server with archive"
+internal const val SIDE_QUESTION_UNAVAILABLE = "side questions need a Runleaf v2 server"

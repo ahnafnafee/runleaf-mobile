@@ -136,7 +136,6 @@ object ProductAnalytics {
         const val ONBOARDING_OPEN_SETUP_GUIDE = "onboarding_open_setup_guide"
         const val ONBOARDING_SWIPE_PAGE = "onboarding_swipe_page"
         const val SETUP_GUIDE_BACK = "setup_guide_back"
-        const val SETUP_GUIDE_OPEN_DOCS = "setup_guide_open_docs"
 
         // Home
         const val HOME_OPEN_SETTINGS = "home_open_settings"

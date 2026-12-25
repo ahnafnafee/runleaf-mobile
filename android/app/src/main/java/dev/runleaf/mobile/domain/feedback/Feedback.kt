@@ -156,7 +156,7 @@ data class FeedbackSharePayload(
                     metadata.locale,
                     metadata.screen.wireValue,
                     metadata.serverProtocol,
-                    metadata.serverVersion?.let { "opencode $it" },
+                    metadata.serverVersion?.let { "Runleaf $it" },
                     "Ref ${report.reference}",
                 )
             return FeedbackSharePayload(

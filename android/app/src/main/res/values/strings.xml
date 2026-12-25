@@ -29,7 +29,7 @@
     <string name="connection_setup_action_enter_pairing_code">Enter a pairing code</string>
     <string name="connection_setup_action_use_host_password">Use a host and password</string>
     <string name="connection_setup_action_scan_qr_instead">Scan a QR instead</string>
-    <string name="connection_setup_scan_qr_instead_hint">From opencode pair</string>
+    <string name="connection_setup_scan_qr_instead_hint">Shown by runleaf pair</string>
     <string name="connection_setup_remove_server">Remove server</string>
     <string name="connection_setup_remove_dialog_title_unnamed">Remove “server”?</string>
     <string name="connection_setup_instructions_run">On your computer, run this, then scan the QR.</string>
@@ -43,7 +43,7 @@
     <string name="connection_setup_name_hint">Optional name</string>
     <string name="connection_setup_username_hint">Username</string>
     <string name="connection_setup_password_hint">Password, optional</string>
-    <string name="connection_setup_password_help">Default user is opencode. Password is optional.</string>
+    <string name="connection_setup_password_help">The default user is runleaf.</string>
     <string name="connection_setup_pairing_code_hint">Pairing code</string>
     <string name="connection_setup_pairing_code_help">From the pair link. Works once and expires in 5 minutes.</string>
     <string name="connection_setup_segment_password">Password</string>
@@ -92,7 +92,7 @@
     <string name="connection_cleartext_message_this_address">This address uses plain http outside your local network or Tailscale. Your server password and everything in your sessions would travel unencrypted. Prefer https, a VPN, or a tunnel.</string>
     <string name="connection_cleartext_connect_anyway">Connect anyway</string>
 
-    <string name="connection_error_invalid_qr">This isn\'t an Runleaf 2 pairing QR</string>
+    <string name="connection_error_invalid_qr">This isn\'t a Runleaf 2 pairing QR</string>
     <string name="connection_error_localhost_qr">That QR only has a localhost address</string>
     <string name="connection_error_camera_denied">Allow camera access to scan the pairing QR</string>
     <string name="connection_error_camera_unavailable">Camera isn\'t available on this device</string>
@@ -119,21 +119,20 @@
 
     <string name="connection_scanner_title">Scan pairing QR</string>
     <string name="connection_scanner_card_title">Runleaf pairing QR</string>
-    <string name="connection_scanner_card_body">From opencode pair --remote. Plain pair shows a QR only when the server is reachable beyond localhost.</string>
+    <string name="connection_scanner_card_body">Shown by this command on your computer.</string>
 
     <string name="connection_onboarding_title">Connect to your server</string>
-    <string name="connection_onboarding_body">Runleaf Mobile controls sessions on an opencode server running on your development machine.</string>
+    <string name="connection_onboarding_body">Runleaf Mobile controls the Runleaf sessions on your computer.</string>
     <string name="connection_onboarding_connect">Connect to server</string>
 
     <!-- App onboarding -->
     <string name="onboarding_skip">Skip</string>
     <string name="onboarding_next">Next</string>
     <string name="onboarding_connect">Connect to server</string>
-    <string name="onboarding_unofficial_title">An unofficial\nopencode client</string>
-    <string name="onboarding_unofficial_body">Runleaf Mobile is a native client for opencode sessions — work in progress. It is not an official Runleaf product.</string>
-    <string name="onboarding_unofficial_badge">Unofficial</string>
+    <string name="onboarding_unofficial_title">Runleaf\non your phone</string>
+    <string name="onboarding_unofficial_body">Runleaf Mobile shows and continues the Runleaf sessions on your computer.</string>
     <string name="onboarding_connect_page_title">Connect to\nyour servers</string>
-    <string name="onboarding_connect_page_body">Point the app at an opencode server on your machine. We recommend Tailscale so your phone can reach it securely from anywhere.</string>
+    <string name="onboarding_connect_page_body">Run runleaf pair on your computer, type the password it shows, then scan the code. It works from any network.</string>
     <string name="onboarding_connect_page_setup_link">Need the server first?</string>
     <string name="onboarding_features_title">What you can\ndo from here</string>
     <string name="onboarding_features_sessions_title">Sessions</string>
@@ -146,19 +145,16 @@
     <string name="onboarding_features_changes_detail">Inspect session diffs</string>
     <string name="onboarding_features_live_title">Live while open</string>
     <string name="onboarding_features_live_detail">Foreground event stream; refresh after reconnect</string>
-    <string name="onboarding_setup_title">Set up opencode serve</string>
-    <string name="onboarding_setup_intro">The app talks to an opencode server you run. Short path below — full detail in the official docs.</string>
+    <string name="onboarding_setup_title">Set up Runleaf</string>
+    <string name="onboarding_setup_intro">The app connects to Runleaf on your computer.</string>
     <!-- %1$d is the step number. Shown in capitals. -->
     <string name="onboarding_setup_step_number">Step %1$d</string>
-    <string name="onboarding_setup_step1_title">Start the server on your machine</string>
-    <string name="onboarding_setup_step1_body">In your project, run the opencode server (headless). Keep it running while you use the phone.</string>
-    <string name="onboarding_setup_step2_title">Require a password</string>
-    <string name="onboarding_setup_step2_body">Set OPENCODE_SERVER_PASSWORD. Username defaults to opencode unless you set OPENCODE_SERVER_USERNAME.</string>
-    <string name="onboarding_setup_step3_title">Reach it from your phone</string>
-    <string name="onboarding_setup_step3_body">Recommended: Tailscale — install Tailscale on the machine and phone, then use the machine’s Tailscale IP or MagicDNS name as the server URL.\n\nAlso fine: same LAN, VPN, HTTPS, or another tunnel you manage. The app does not create a relay for you.</string>
-    <string name="onboarding_setup_step4_title">Connect in the app</string>
-    <string name="onboarding_setup_step4_body">Enter base URL + password. The app checks GET /global/health, then saves a Connection Profile on this device.</string>
-    <string name="onboarding_setup_open_docs">Open server docs</string>
+    <string name="onboarding_setup_step1_title">Start pairing on your computer</string>
+    <string name="onboarding_setup_step1_body">Run this in a terminal. Keep the window open while you use the phone.</string>
+    <string name="onboarding_setup_step2_title">Type the password</string>
+    <string name="onboarding_setup_step2_body">The command shows a password. Type it in the app. You only need to do this once.</string>
+    <string name="onboarding_setup_step3_title">Scan the QR code</string>
+    <string name="onboarding_setup_step3_body">You can also paste the address shown under the code.</string>
 
     <!-- Privacy cover (App Lock) -->
     <string name="privacy_cover_title">Runleaf Mobile</string>
@@ -473,7 +469,7 @@
     <string name="worktree_new_row">New worktree…</string>
     <string name="worktree_run_in_subtitle">Create a checkout and start there</string>
     <string name="worktree_move_subtitle">Create a checkout and move there</string>
-    <string name="worktree_needs_v2">Needs an opencode v2 server</string>
+    <string name="worktree_needs_v2">Needs a Runleaf v2 server</string>
     <string name="worktree_turn_on">Turn on Worktrees in Settings</string>
     <string name="worktree_not_git">Needs a git repository</string>
     <string name="worktree_no_commit">Needs a git repository with a commit</string>
@@ -482,11 +478,11 @@
     <string name="worktree_name">Name</string>
     <string name="worktree_branch">Branch</string>
     <string name="worktree_base">Create from</string>
-    <string name="worktree_v1_branch_note">opencode v1 names it after the worktree</string>
+    <string name="worktree_v1_branch_note">Runleaf v1 names it after the worktree</string>
     <string name="worktree_v2_no_branch">No branch (detached)</string>
-    <string name="worktree_v2_branch_note">opencode v2 checkouts have no branch</string>
+    <string name="worktree_v2_branch_note">Runleaf v2 checkouts have no branch</string>
     <string name="worktree_current_checkout">Current checkout</string>
-    <string name="worktree_v1_base_note">opencode v1 uses the current checkout</string>
+    <string name="worktree_v1_base_note">Runleaf v1 uses the current checkout</string>
     <string name="worktree_base_pick_hint">Tap to pick a branch</string>
     <string name="worktree_current_branch">%1$s (current)</string>
     <string name="worktree_base_loading">Loading branches…</string>
@@ -702,8 +698,8 @@
     <string name="session_chat_model_notice_none_usable">No usable models are available. Tap Model to retry.</string>
     <string name="session_chat_model_notice_variant_unavailable">Remembered Variant is unavailable. Using Default.</string>
     <string name="session_chat_model_notice_model_unavailable">Selected model is unavailable. Using %1$s.</string>
-    <string name="session_chat_side_question_unsupported">/btw needs an opencode v2 server that answers side questions. This server can\'t answer without adding to the conversation.</string>
-    <string name="session_chat_side_question_unavailable">/btw needs a newer opencode server.</string>
+    <string name="session_chat_side_question_unsupported">/btw needs a Runleaf v2 server that answers side questions. This server can\'t answer without adding to the conversation.</string>
+    <string name="session_chat_side_question_unavailable">/btw needs a newer Runleaf server.</string>
     <string name="session_chat_side_question_copied">Answer copied</string>
     <string name="session_chat_side_question_failed">/btw failed: “%1$s”</string>
     <string name="attachment_error_folder">Folders can\'t be attached.</string>
@@ -1106,11 +1102,11 @@
     <!-- Android clipboard label for a copied code block. -->
     <string name="session_chat_sheet_message_actions_clip_label_code">Code</string>
     <string name="session_chat_sheet_mcp_loading_title">Checking MCP servers</string>
-    <string name="session_chat_sheet_mcp_loading_subtitle">Reading status from the opencode server</string>
+    <string name="session_chat_sheet_mcp_loading_subtitle">Reading status from the Runleaf server</string>
     <string name="session_chat_sheet_mcp_error_title">Couldn\'t load MCP servers</string>
     <string name="session_chat_sheet_mcp_error_message">The MCP server list didn\'t load.</string>
     <string name="session_chat_sheet_mcp_empty_title">No MCP servers</string>
-    <string name="session_chat_sheet_mcp_empty_message">None are configured on this opencode server.</string>
+    <string name="session_chat_sheet_mcp_empty_message">None are configured on this Runleaf server.</string>
     <!-- %1$d connected MCP servers, %2$d configured. The plural follows %2$d. -->
     <plurals name="session_chat_sheet_mcp_headline">
         <item quantity="one">%1$d of %2$d connected</item>
@@ -2387,19 +2383,19 @@
     <!-- Notifications setting note in builds without push support. -->
     <string name="push_settings_status_unavailable">Not available in this build</string>
     <!-- Notifications setting note for a server on the older API. -->
-    <string name="push_settings_status_requires_v2">Requires opencode v2</string>
+    <string name="push_settings_status_requires_v2">Requires Runleaf v2</string>
     <!-- Notifications setting note when the system permission is denied; shown with an Open Settings button. -->
     <string name="push_settings_status_permission_denied">Notifications are turned off for Runleaf in system settings.</string>
     <!-- Notifications setting note when the server couldn't be reached to save the choice; the choice stays selected and is sent again when the app next opens. Shown with a Retry button on Android. -->
     <string name="push_settings_status_retry_later">Couldn’t reach the server. Runleaf will try again the next time it opens.</string>
-    <!-- Notifications setting note when the server's opencode is too old for core push notifications; shown with a Retry button on Android. Keep opencode and 2.4.5 as written. -->
-    <string name="push_settings_status_update_server">Update opencode on this server to 2.4.5 or newer to get notifications.</string>
+    <!-- Notifications setting note when the server's Runleaf is too old for core push notifications; shown with a Retry button on Android. Keep Runleaf and 2.4.5 as written. -->
+    <string name="push_settings_status_update_server">Update Runleaf on this server to 2.4.5 or newer to get notifications.</string>
     <!-- Notifications screen in Settings (#1273) -->
-    <!-- Intro at the top of the Notifications screen, which lists every saved server. Keep opencode and 2.4.5 as written. -->
-    <string name="push_settings_intro">Get a notification when a session needs permission, asks a question, or finishes. Each server sends its own, so choose for each one. Servers need opencode 2.4.5 or newer.</string>
+    <!-- Intro at the top of the Notifications screen, which lists every saved server. Keep Runleaf and 2.4.5 as written. -->
+    <string name="push_settings_intro">Get a notification when a session needs permission, asks a question, or finishes. Each server sends its own, so choose for each one. Servers need Runleaf 2.4.5 or newer.</string>
     <!-- Notifications screen section header: servers that can send notifications. -->
     <string name="push_settings_section_ready">Ready</string>
-    <!-- Notifications screen section header: servers that need opencode updated or installed before they can send notifications. -->
+    <!-- Notifications screen section header: servers that need Runleaf updated or installed before they can send notifications. -->
     <string name="push_settings_section_needs_setup">Needs setup on the server</string>
     <!-- Summary of notifications across servers, in the Settings row and the Notifications screen's top bar. %1$d is how many servers have notifications on, %2$d is how many servers are saved; the quantity follows %2$d. -->
     <plurals name="push_settings_summary_on">
@@ -2410,7 +2406,7 @@
     <string name="push_settings_summary_no_servers">No servers saved</string>
     <!-- Settings row summary when no server has notifications on. -->
     <string name="push_settings_summary_off_all">Off for all servers</string>
-    <!-- Added to the Settings row summary after a separator: how many servers need opencode updated before they can send notifications. -->
+    <!-- Added to the Settings row summary after a separator: how many servers need Runleaf updated before they can send notifications. -->
     <plurals name="push_settings_summary_needs_update">
         <item quantity="one">%d needs an update</item>
         <item quantity="other">%d need an update</item>
@@ -2419,38 +2415,38 @@
     <string name="push_settings_summary_joined">%1$s · %2$s</string>
     <!-- Settings row summary, and a server's Notifications row in Edit server, when the system blocks the app's notifications. -->
     <string name="push_settings_summary_system_off">Turned off in system settings</string>
-    <!-- A server card's second line: the opencode version the server runs, such as "opencode 2.4.7". Keep opencode as written. -->
-    <string name="push_settings_version">opencode %1$s</string>
+    <!-- A server card's second line: the Runleaf version the server runs, such as "Runleaf 2.4.7". Keep Runleaf as written. -->
+    <string name="push_settings_version">Runleaf %1$s</string>
     <!-- Status pill on a server card: notifications are on for this server. -->
     <string name="push_settings_pill_on">On</string>
     <!-- Status pill on a server card: a level is chosen but the system blocks the app's notifications. -->
     <string name="push_settings_pill_blocked">Blocked</string>
-    <!-- Status pill on a server card: the server's opencode is too old for notifications. -->
+    <!-- Status pill on a server card: the server's Runleaf is too old for notifications. -->
     <string name="push_settings_pill_update_needed">Update needed</string>
-    <!-- Status pill on a server card: the server uses the older opencode API, which has no notifications. -->
+    <!-- Status pill on a server card: the server uses the older Runleaf API, which has no notifications. -->
     <string name="push_settings_pill_not_supported">Not supported</string>
-    <!-- How to update a server too old for notifications, above the command to run. %1$s is the server name, %2$s its opencode version such as 2.3.1. Keep opencode, 2.4.5 and opencode serve as written. -->
-    <string name="push_settings_update_instructions">%1$s runs opencode %2$s. Notifications need 2.4.5 or newer. Run this on that machine, then restart opencode serve:</string>
-    <!-- Like push_settings_update_instructions, when the server didn't report its version. %1$s is the server name. Keep opencode, 2.4.5 and opencode serve as written. -->
-    <string name="push_settings_update_instructions_unknown">%1$s runs an opencode older than 2.4.5. Run this on that machine, then restart opencode serve:</string>
+    <!-- How to update a server too old for notifications, above the command to run. %1$s is the server name, %2$s its Runleaf version such as 2.3.1. Keep Runleaf, 2.4.5 and runleaf serve as written. -->
+    <string name="push_settings_update_instructions">%1$s runs Runleaf %2$s. Notifications need 2.4.5 or newer. Run this on that machine, then restart runleaf serve:</string>
+    <!-- Like push_settings_update_instructions, when the server didn't report its version. %1$s is the server name. Keep Runleaf, 2.4.5 and runleaf serve as written. -->
+    <string name="push_settings_update_instructions_unknown">%1$s runs a Runleaf older than 2.4.5. Run this on that machine, then restart runleaf serve:</string>
     <!-- Accessibility label of the button that copies the update command. -->
     <string name="push_settings_copy_command">Copy command</string>
     <!-- Snackbar after the update command was copied. -->
     <string name="push_settings_copied">Copied</string>
-    <!-- Button that checks a server's opencode version again after the user updated it. -->
+    <!-- Button that checks a server's Runleaf version again after the user updated it. -->
     <string name="push_settings_check_again">Check again</string>
     <!-- Shown with a spinner on the Check again button while the server is checked. -->
     <string name="push_settings_checking">Checking…</string>
-    <!-- Snackbar when Check again found the server still too old. %1$s is the server name, %2$s its opencode version. Keep opencode as written. -->
-    <string name="push_settings_still_outdated">%1$s still runs opencode %2$s</string>
-    <!-- Like push_settings_still_outdated, when the server didn't report its version. %1$s is the server name. Keep opencode and 2.4.5 as written. -->
-    <string name="push_settings_still_outdated_unknown">%1$s still runs an opencode older than 2.4.5</string>
-    <!-- On a v1 server's card. Keep opencode, v2 and 2.4.5 as written. -->
-    <string name="push_settings_requires_v2_detail">This server uses the older opencode API. Install opencode v2 (2.4.5 or newer) on it to get notifications.</string>
-    <!-- Subtitle of the Notifications row in Edit server when the server's opencode is too old. Keep opencode and 2.4.5+ as written. -->
-    <string name="push_settings_row_update">Update opencode to 2.4.5+</string>
-    <!-- Subtitle of the Notifications row in Edit server for a server on the older API. Keep opencode and v2 as written. -->
-    <string name="push_settings_row_requires_v2">Needs opencode v2</string>
+    <!-- Snackbar when Check again found the server still too old. %1$s is the server name, %2$s its Runleaf version. Keep Runleaf as written. -->
+    <string name="push_settings_still_outdated">%1$s still runs Runleaf %2$s</string>
+    <!-- Like push_settings_still_outdated, when the server didn't report its version. %1$s is the server name. Keep Runleaf and 2.4.5 as written. -->
+    <string name="push_settings_still_outdated_unknown">%1$s still runs a Runleaf older than 2.4.5</string>
+    <!-- On a v1 server's card. Keep Runleaf, v2 and 2.4.5 as written. -->
+    <string name="push_settings_requires_v2_detail">This server uses the older Runleaf API. Install Runleaf v2 (2.4.5 or newer) on it to get notifications.</string>
+    <!-- Subtitle of the Notifications row in Edit server when the server's Runleaf is too old. Keep Runleaf and 2.4.5+ as written. -->
+    <string name="push_settings_row_update">Update Runleaf to 2.4.5+</string>
+    <!-- Subtitle of the Notifications row in Edit server for a server on the older API. Keep Runleaf and v2 as written. -->
+    <string name="push_settings_row_requires_v2">Needs Runleaf v2</string>
     <!-- Notification button: approve this permission request and save its patterns for the project. -->
     <!-- Notification button that opens a text field to answer an agent's question. -->
     <string name="push_action_answer">Answer</string>
@@ -2553,9 +2549,9 @@
     <!-- Icon editor caption under the colors of a project; %1$s is the server name. -->
     <string name="item_icon_caption_project">Auto picks the color fewest other projects on %1$s use. A number shows how many already use a color.</string>
     <!-- Icon editor footnote for a server icon. -->
-    <string name="item_icon_footnote_server">Saved with this server on this device. Not sent to the opencode server.</string>
+    <string name="item_icon_footnote_server">Saved with this server on this device. Not sent to the Runleaf server.</string>
     <!-- Icon editor footnote for a project icon; %1$s is the server name. -->
-    <string name="item_icon_footnote_project">Saved on this device for %1$s. Not sent to the opencode server.</string>
+    <string name="item_icon_footnote_project">Saved on this device for %1$s. Not sent to the Runleaf server.</string>
     <!-- Icon editor: accessibility detail of a color swatch; %1$d is how many other servers or projects use the color. -->
     <string name="item_icon_swatch_used_by">Used by %1$d</string>
     <!-- Badge color names, shown in the icon editor. -->
@@ -2713,14 +2709,13 @@
     <string name="dictation_try">Try dictation</string>
     <string name="runleaf_serve_title">Runleaf server</string>
     <string name="runleaf_tunnel_title">Connect to Runleaf</string>
-    <string name="runleaf_tunnel_onboarding">Scan a Runleaf tunnel QR or paste a tunnel URL</string>
+    <string name="runleaf_tunnel_onboarding">On your computer, run runleaf pair. Type the password it shows, then scan the code or paste the address.</string>
     <string name="runleaf_tunnel_scan">Scan QR code</string>
-    <string name="runleaf_tunnel_scan_instruction">Scan the tunnel QR shown on your computer.</string>
-    <string name="runleaf_tunnel_address">Tunnel URL</string>
-    <string name="runleaf_tunnel_password">Server password (optional)</string>
+    <string name="runleaf_tunnel_scan_instruction">Shown by this command on your computer.</string>
+    <string name="runleaf_tunnel_address">Address</string>
+    <string name="runleaf_tunnel_password">Password</string>
     <string name="runleaf_tunnel_direct">Enter a direct server address</string>
-    <string name="runleaf_tunnel_connect_opencode">Connect to an opencode server</string>
-    <string name="runleaf_tunnel_invalid_address">Enter an HTTPS OpenTunnel address with a 16-digit hex route and tunnel ID.</string>
+    <string name="runleaf_tunnel_invalid_address">That is not a runleaf pair address. Scan the code or paste the whole address.</string>
     <string name="runleaf_tunnel_store_failed">Could not update the saved tunnel connection.</string>
     <string name="runleaf_serve_version">Server %1$s</string>
     <string name="runleaf_serve_connect_hint">Connect to a host running runleaf serve.</string>

@@ -49,7 +49,7 @@ class SessionChatWorktreeMoveTest {
 
         fun SessionChatWorktreeMoveAvailability.english() = enabled to subtitle?.english()
 
-        assertEquals(false to "Needs an opencode v2 server", resolve(v2 = false, on = false, count = 1, canCreate = true).english())
+        assertEquals(false to "Needs a Runleaf v2 server", resolve(v2 = false, on = false, count = 1, canCreate = true).english())
         assertEquals(false to "Turn on Worktrees in Settings", resolve(on = false, count = 1, canCreate = true).english())
         assertEquals(SessionChatWorktreeMoveAvailability(false, null), resolve(created = false, count = 1, canCreate = true))
         assertEquals(false to "This project has no other worktrees", resolve(count = 1).english())

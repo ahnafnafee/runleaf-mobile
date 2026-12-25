@@ -120,7 +120,7 @@ private fun PairingQRInstructionCard(@StringRes instruction: Int, modifier: Modi
             modifier = Modifier.padding(top = 6.dp),
         )
         RunleafCodeSnippet(
-            code = "opencode pair --remote",
+            code = "runleaf pair",
             modifier = Modifier.padding(top = 10.dp),
         )
     }

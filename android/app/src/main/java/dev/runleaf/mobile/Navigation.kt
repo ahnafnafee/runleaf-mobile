@@ -354,6 +354,11 @@ fun MainNavigation(appCovered: Boolean = false) {
         initialProfile: ConnectionProfile?,
         mode: ConnectionSetupMode = if (initialProfile == null) ConnectionSetupMode.First else ConnectionSetupMode.Edit,
     ) {
+        // New connections pair with Runleaf. The older form only edits servers that are already saved.
+        if (initialProfile == null) {
+            backStack.addRouteUnlessTop(RunleafServeHome)
+            return
+        }
         setupViewModel.configure(initialProfile, mode)
         if (backStack.lastOrNull() != ConnectionSetupHome) {
             backStack.add(ConnectionSetupHome)

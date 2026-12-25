@@ -77,7 +77,7 @@ import dev.runleaf.mobile.ui.text.resolve
 import kotlinx.coroutines.delay
 
 /** The command that updates opencode on a server too old for notifications. */
-internal const val OPENCODE_UPGRADE_COMMAND = "opencode upgrade"
+internal const val OPENCODE_UPGRADE_COMMAND = "runleaf update"
 
 /** How long a server card opened from Edit server stays highlighted. */
 private const val FOCUS_HIGHLIGHT_MS = 1_600L

@@ -177,7 +177,7 @@ fun ConnectionSetupFields(
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Spacer(modifier = Modifier.height(12.dp))
-            RunleafCodeSnippet(code = "opencode pair --remote")
+            RunleafCodeSnippet(code = "runleaf pair")
             return@Column
         }
         if (uiState.usesQrLayout) {
@@ -346,7 +346,7 @@ private fun PairingInstructions() {
         color = MaterialTheme.colorScheme.onSurface,
     )
     Spacer(modifier = Modifier.height(12.dp))
-    RunleafCodeSnippet(code = "opencode pair --remote")
+    RunleafCodeSnippet(code = "runleaf pair")
     Text(
         text = stringResource(R.string.connection_setup_instructions_first_run),
         style = MaterialTheme.typography.bodySmall,
@@ -366,9 +366,7 @@ private fun PairingInstructions() {
         modifier = Modifier.padding(top = 6.dp),
     )
     Spacer(modifier = Modifier.height(12.dp))
-    RunleafCodeSnippet(code = "opencode service set hostname 0.0.0.0")
-    Spacer(modifier = Modifier.height(8.dp))
-    RunleafCodeSnippet(code = "opencode pair")
+    RunleafCodeSnippet(code = "runleaf serve")
 }
 
 @Composable

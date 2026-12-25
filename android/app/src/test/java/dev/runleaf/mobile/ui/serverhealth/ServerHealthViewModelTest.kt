@@ -214,7 +214,7 @@ class ServerHealthViewModelTest {
 
             assertEquals("192.168.1.2:4096", viewModel.uiState.value.address)
             val report = viewModel.reportText()!!
-            assertTrue(report.startsWith("Runleaf Mobile 1.6.1 · server health report\nServer: [REDACTED-HOST] · API v2 · opencode 1.4.0\n"))
+            assertTrue(report.startsWith("Runleaf Mobile 1.6.1 · server health report\nServer: [REDACTED-HOST] · API v2 · Runleaf 1.4.0\n"))
             assertTrue(report.contains("State: not measuring"))
             assertFalse(report.contains("192.168.1.2"))
             assertFalse(report.contains("Work"))

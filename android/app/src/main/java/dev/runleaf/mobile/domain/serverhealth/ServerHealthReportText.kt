@@ -185,7 +185,7 @@ object ServerHealthReportText {
     private fun serverLine(context: Context): String {
         val address = if (context.masksAddress) MASKED_ADDRESS else context.address ?: "unknown address"
         return "Server: " +
-            listOfNotNull(address, context.protocolLabel, context.serverVersion?.let { "opencode $it" }).joinToString(" · ")
+            listOfNotNull(address, context.protocolLabel, context.serverVersion?.let { "Runleaf $it" }).joinToString(" · ")
     }
 
     private fun stateLine(
@@ -213,9 +213,9 @@ object ServerHealthReportText {
                 entry.recoveryMs?.let { "live again, back in ${duration(it)}" } ?: "live"
             ServerHealthActivityKind.Restart ->
                 if (entry.version != null && entry.version == entry.previousVersion) {
-                    "opencode ${entry.version}"
+                    "Runleaf ${entry.version}"
                 } else {
-                    "opencode ${entry.previousVersion ?: "?"} → ${entry.version ?: "?"}"
+                    "Runleaf ${entry.previousVersion ?: "?"} → ${entry.version ?: "?"}"
                 }
             ServerHealthActivityKind.Check, ServerHealthActivityKind.Stream -> {
                 val result = entry.result

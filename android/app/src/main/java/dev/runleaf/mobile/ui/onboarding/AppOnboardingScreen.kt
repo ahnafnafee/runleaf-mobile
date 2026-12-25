@@ -42,8 +42,6 @@ import androidx.compose.ui.unit.dp
 import dev.runleaf.mobile.ProductAnalytics
 import dev.runleaf.mobile.R
 import dev.runleaf.mobile.ProductRouteScreenViewEffect
-import dev.runleaf.mobile.platform.ExternalTarget
-import dev.runleaf.mobile.platform.LocalExternalOpener
 import dev.runleaf.mobile.ui.components.RunleafButton
 import dev.runleaf.mobile.ui.components.RunleafButtonVariant
 import dev.runleaf.mobile.ui.components.RunleafTag
@@ -307,7 +305,6 @@ private fun AppOnboardingSetupGuideScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val externalOpener = LocalExternalOpener.current
     Column(
         modifier =
             modifier
@@ -341,7 +338,7 @@ private fun AppOnboardingSetupGuideScreen(
                         number = 1,
                         title = stringResource(R.string.onboarding_setup_step1_title),
                         body = stringResource(R.string.onboarding_setup_step1_body),
-                        code = "opencode serve",
+                        code = "runleaf pair",
                     )
                     SetupStep(
                         number = 2,
@@ -352,31 +349,9 @@ private fun AppOnboardingSetupGuideScreen(
                         number = 3,
                         title = stringResource(R.string.onboarding_setup_step3_title),
                         body = stringResource(R.string.onboarding_setup_step3_body),
-                    )
-                    SetupStep(
-                        number = 4,
-                        title = stringResource(R.string.onboarding_setup_step4_title),
-                        body = stringResource(R.string.onboarding_setup_step4_body),
                         showDivider = false,
                     )
-                    Spacer(modifier = Modifier.height(12.dp))
-                }
-                Box(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 24.dp, vertical = 28.dp),
-                ) {
-                    RunleafButton(
-                        variant = RunleafButtonVariant.FullWidthText(stringResource(R.string.onboarding_setup_open_docs)),
-                        onClick = {
-                            ProductAnalytics.logUserAction(
-                                screenId = ProductAnalytics.Screen.APP_ONBOARDING_SETUP_GUIDE,
-                                actionId = ProductAnalytics.Action.SETUP_GUIDE_OPEN_DOCS,
-                            )
-                            externalOpener.open(ExternalTarget.Web(AppOnboardingCopy.SERVER_DOCS_URL))
-                        },
-                    )
+                    Spacer(modifier = Modifier.height(28.dp))
                 }
             }
         }

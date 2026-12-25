@@ -86,7 +86,7 @@ class ServerHealthReportTextTest {
         val restart =
             ServerHealthActivityEntry(ServerHealthActivityKind.Restart, now, version = "2.2.5", previousVersion = "2.2.4")
         assertEquals(
-            "2026-03-02 09:41:00  restart -         opencode 2.2.4 → 2.2.5",
+            "2026-03-02 09:41:00  restart -         Runleaf 2.2.4 → 2.2.5",
             ServerHealthReportText.line(restart, context()),
         )
         val old = ServerHealthActivityEntry(ServerHealthActivityKind.Check, now, category = ServerHealthFailureCategory.Network)
@@ -106,7 +106,7 @@ class ServerHealthReportTextTest {
             context(),
         )
 
-        val prefix = "2026-03-02 09:41:00  restart -         opencode"
+        val prefix = "2026-03-02 09:41:00  restart -         Runleaf"
         assertEquals("$prefix 2.2.5", line(previous = "2.2.5", version = "2.2.5"))
         assertEquals("$prefix ? → 2.2.5", line(previous = null, version = "2.2.5"))
         assertEquals("$prefix 2.2.4 → ?", line(previous = "2.2.4", version = null))
@@ -125,7 +125,7 @@ class ServerHealthReportTextTest {
         assertEquals(
             listOf(
                 "Runleaf Mobile 1.6.1 · server health event",
-                "Server: [REDACTED-HOST] · API v2 · opencode 2.2.5",
+                "Server: [REDACTED-HOST] · API v2 · Runleaf 2.2.5",
                 "2026-03-02 09:41:00  stream  network   GET /api/event  no connection  Failed to connect to [REDACTED-HOST]",
             ).joinToString("\n"),
             ServerHealthReportText.event(entry, context()),
@@ -223,7 +223,7 @@ class ServerHealthReportTextTest {
         assertEquals(
             listOf(
                 "Runleaf Mobile 1.6.1 · server health report",
-                "Server: [REDACTED-HOST] · API v2 · opencode 2.2.5",
+                "Server: [REDACTED-HOST] · API v2 · Runleaf 2.2.5",
                 "Range: last 1 h, to 2026-03-02 06:11:00 -03:30",
                 "State: live since 2026-03-02 05:41:37 · 1 of 1 event streams live",
                 "Uptime 99.0% of 1 h 0 m measured · 1 reconnects · 1 of 3 checks failed",

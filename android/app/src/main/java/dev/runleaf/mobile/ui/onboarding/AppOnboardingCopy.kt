@@ -21,15 +21,12 @@ internal data class AppOnboardingPage(
 )
 
 internal object AppOnboardingCopy {
-    const val SERVER_DOCS_URL = "https://opencode.ai/docs/server/"
-
     val pages: List<AppOnboardingPage> =
         listOf(
             AppOnboardingPage(
                 id = "unofficial",
                 title = R.string.onboarding_unofficial_title,
                 body = R.string.onboarding_unofficial_body,
-                badge = R.string.onboarding_unofficial_badge,
                 illustration = RunleafSkeletonIllustrationTopic.Unofficial,
             ),
             AppOnboardingPage(

@@ -15,7 +15,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dev.runleaf.mobile.R
 import dev.runleaf.mobile.ui.components.RunleafButton
-import dev.runleaf.mobile.ui.components.RunleafButtonContrast
 import dev.runleaf.mobile.ui.components.RunleafButtonVariant
 import dev.runleaf.mobile.ui.components.RunleafReadableColumn
 
@@ -50,14 +49,6 @@ fun ConnectionOnboardingScreen(
                 ),
                 onClick = onRunleafServeClick ?: onConnectClick,
             )
-            if (onRunleafServeClick != null) {
-                Spacer(modifier = Modifier.height(8.dp))
-                RunleafButton(
-                    variant = RunleafButtonVariant.FullWidthText(stringResource(R.string.runleaf_tunnel_connect_opencode)),
-                    contrast = RunleafButtonContrast.Low,
-                    onClick = onConnectClick,
-                )
-            }
             Spacer(modifier = Modifier.weight(1f))
         }
     }

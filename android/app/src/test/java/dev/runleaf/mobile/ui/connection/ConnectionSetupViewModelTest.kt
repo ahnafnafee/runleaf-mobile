@@ -1114,7 +1114,7 @@ class ConnectionSetupViewModelTest {
         viewModel.configure(initialProfile = null, mode = ConnectionSetupMode.Add)
         viewModel.applyPairingQR("nope")
         assertEquals(
-            "This isn't an Runleaf 2 pairing QR",
+            "This isn't a Runleaf 2 pairing QR",
             viewModel.uiState.value.snackbar
                 ?.text?.english(),
         )
