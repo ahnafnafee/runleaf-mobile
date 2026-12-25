@@ -189,6 +189,11 @@ import dev.runleaf.mobile.ui.push.PushOpenViewModel
 import dev.runleaf.mobile.ui.push.handlePushOpens
 import dev.runleaf.mobile.ui.root.AppRootState
 import dev.runleaf.mobile.ui.root.AppRootViewModel
+import dev.runleaf.mobile.ui.runleaf.RunleafConversationScreen
+import dev.runleaf.mobile.ui.runleaf.RunleafFeatureMenu
+import dev.runleaf.mobile.ui.runleaf.RunleafFeatureScreen
+import dev.runleaf.mobile.ui.runleaf.RunleafServerScreen
+import dev.runleaf.mobile.ui.runleaf.RunleafServerViewModel
 import dev.runleaf.mobile.ui.serverhealth.ServerHealthScreen
 import dev.runleaf.mobile.ui.settings.AboutScreen
 import dev.runleaf.mobile.ui.settings.AgentSettingsRoute
@@ -707,6 +712,7 @@ fun MainNavigation(appCovered: Boolean = false) {
                                             val home: @Composable () -> Unit = {
                                                 MainScreen(
                                                     onSettingsClick = { backStack.add(SettingsHome) },
+                                                    onRunleafServeClick = { backStack.addRouteUnlessTop(RunleafServeHome) },
                                                     onTerminalClick = { backStack.add(TerminalsCatalog) },
                                                     onArchivedSessionsClick = { scopeId -> backStack.add(ArchivedSessions(scopeId)) },
                                                     onWorktreesClick = { backStack.add(WorktreesHome) },
@@ -762,6 +768,51 @@ fun MainNavigation(appCovered: Boolean = false) {
                                             } else {
                                                 home()
                                             }
+                                        }
+                                    }
+                                    entry<RunleafServeHome> {
+                                        RouteSurface {
+                                            RunleafServerScreen(
+                                                viewModel = hiltViewModel(homeViewModelStoreOwner),
+                                                onOpenSession = { id ->
+                                                    backStack.addRouteUnlessTop(RunleafServeConversation(id))
+                                                },
+                                                onBack = { backStack.popRouteUnlessRoot() },
+                                            )
+                                        }
+                                    }
+                                    entry<RunleafServeConversation> { key ->
+                                        RouteSurface {
+                                            val serverViewModel: RunleafServerViewModel = hiltViewModel(homeViewModelStoreOwner)
+                                            val state by serverViewModel.state.collectAsStateWithLifecycle()
+                                            RunleafConversationScreen(
+                                                server = state.server,
+                                                sessionId = key.sessionId,
+                                                onOpenFeatures = { backStack.addRouteUnlessTop(RunleafServeMenu(key.sessionId)) },
+                                                onBack = { backStack.popRouteUnlessRoot() },
+                                            )
+                                        }
+                                    }
+                                    entry<RunleafServeMenu> { key ->
+                                        RouteSurface {
+                                            RunleafFeatureMenu(
+                                                onOpen = { feature ->
+                                                    backStack.addRouteUnlessTop(RunleafServeFeature(key.sessionId, feature))
+                                                },
+                                                onBack = { backStack.popRouteUnlessRoot() },
+                                            )
+                                        }
+                                    }
+                                    entry<RunleafServeFeature> { key ->
+                                        RouteSurface {
+                                            val serverViewModel: RunleafServerViewModel = hiltViewModel(homeViewModelStoreOwner)
+                                            val state by serverViewModel.state.collectAsStateWithLifecycle()
+                                            RunleafFeatureScreen(
+                                                server = state.server,
+                                                sessionId = key.sessionId,
+                                                feature = key.feature,
+                                                onBack = { backStack.popRouteUnlessRoot() },
+                                            )
                                         }
                                     }
                                     entry<SettingsHome> {

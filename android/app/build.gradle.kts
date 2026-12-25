@@ -57,11 +57,11 @@ if (releaseArtifactTaskRequested) {
 val releaseVersionCode = releaseEnvironment.getValue("ANDROID_VERSION_CODE")?.toIntOrNull()
 val releaseVersionName = releaseEnvironment.getValue("ANDROID_VERSION_NAME")
 val semanticVersionPattern = Regex("^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$")
-val appVersionFile = rootProject.projectDir.resolve("../VERSION")
+val appVersionFile = rootProject.layout.projectDirectory.file("../VERSION")
 val defaultVersionName =
-    appVersionFile
-        .takeIf { it.isFile }
-        ?.readText()
+    providers.fileContents(appVersionFile)
+        .asText
+        .orNull
         ?.trim()
         .orEmpty()
 if (defaultVersionName.isEmpty() || !Regex("^[0-9]+\\.[0-9]+\\.[0-9]+$").matches(defaultVersionName)) {

@@ -151,6 +151,7 @@ data class HomeSessionActionsCallbacks(
 @Composable
 fun MainScreen(
     onSettingsClick: () -> Unit,
+    onRunleafServeClick: (() -> Unit)? = null,
     onTerminalClick: () -> Unit = {},
     onArchivedSessionsClick: (scopeId: String) -> Unit = {},
     onWorktreesClick: () -> Unit = {},
@@ -225,6 +226,7 @@ fun MainScreen(
         serversChrome = home.servers,
         sessionActionsCallbacks = viewModel.homeSessionActionsCallbacks(),
         onSettingsClick = onSettingsClick,
+        onRunleafServeClick = onRunleafServeClick,
         onTerminalClick = onTerminalClick,
         archivedMenu = home.archivedMenu,
         onHomeMenuOpen = viewModel::refreshArchivedMenu,
@@ -322,6 +324,7 @@ internal fun MainScreen(
     liveUpdatesConnectionStatus: SessionConnectionStatus,
     removalSnackbar: RunleafSnackbarMessage?,
     onSettingsClick: () -> Unit,
+    onRunleafServeClick: (() -> Unit)? = null,
     onTerminalClick: () -> Unit = {},
     onWorktreesClick: () -> Unit = {},
     onShowAllSessions: (homeFilterId: String) -> Unit = {},
@@ -497,6 +500,16 @@ internal fun MainScreen(
         HomeMenu.entries(
             features =
                 listOfNotNull(
+                    onRunleafServeClick?.let { openRunleaf ->
+                        RunleafOverflowMenuEntry(
+                            title = stringResource(R.string.runleaf_serve_title),
+                            icon = RunleafIcons.Terminal,
+                            onClick = {
+                                homeMenuExpanded = false
+                                openRunleaf()
+                            },
+                        )
+                    },
                     // Search needs Home's sessions, so it waits for a loaded Home.
                     RunleafOverflowMenuEntry(
                         title = stringResource(R.string.session_search_title),
@@ -639,6 +652,7 @@ internal fun MainScreen(
                                 contentAlignment = Alignment.Center,
                             ) {
                                 ConnectionOnboardingScreen(
+                                    onRunleafServeClick = onRunleafServeClick,
                                     onConnectClick = {
                                         ProductAnalytics.logUserAction(
                                             screenId = ProductAnalytics.Screen.HOME_CONNECTION_EMPTY,

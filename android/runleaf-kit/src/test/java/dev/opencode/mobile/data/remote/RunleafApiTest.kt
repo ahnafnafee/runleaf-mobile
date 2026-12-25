@@ -50,6 +50,16 @@ class RunleafApiTest {
         }
 
     @Test
+    fun healthReportsUnauthorizedWithoutRequiringAnErrorBody() =
+        runTest {
+            val api = api { respond("", HttpStatusCode.Unauthorized) }
+
+            val error = runCatching { api.health() }.exceptionOrNull() as HttpBodyResponseException
+
+            assertEquals(HttpStatusCode.Unauthorized, error.response.status)
+        }
+
+    @Test
     fun listSessionsMapsServeRowsIntoSessionDtos() =
         runTest {
             val captured = mutableListOf<HttpRequestData>()
@@ -59,7 +69,8 @@ class RunleafApiTest {
                     respond(
                         """[
                             {"id":"rl-1","title":"Fix mobile client","provider":"anthropic","model":"opus","cwd":"/repo","modified_ms":1700000000000},
-                            {"id":"rl-2","title":"","provider":"openai","model":"gpt-5","cwd":"","modified_ms":0}
+                            {"id":"rl-2","title":"","provider":"openai","model":"gpt-5","cwd":"","modified_ms":0},
+                            {"id":"rl-3","title":[{"type":"text","text":"Native prompt"}]}
                         ]""",
                         HttpStatusCode.OK,
                         jsonHeaders,
@@ -70,7 +81,7 @@ class RunleafApiTest {
 
             assertEquals(HttpMethod.Get, captured.single().method)
             assertTrue(captured.single().url.encodedPath.endsWith("/session"))
-            assertEquals(2, sessions.size)
+            assertEquals(3, sessions.size)
 
             assertEquals("rl-1", sessions[0].id)
             assertEquals("Fix mobile client", sessions[0].title)
@@ -84,6 +95,7 @@ class RunleafApiTest {
             assertNull(sessions[1].directory)
             assertEquals("runleaf-gpt-5", sessions[1].version)
             assertNull(sessions[1].time)
+            assertEquals("Native prompt", sessions[2].title)
         }
 
     @Test
@@ -100,7 +112,15 @@ class RunleafApiTest {
                     )
                 }
 
-            val created = api.createSession(title = "Phone session", cwd = "/work", prompt = "Start work")
+            val created =
+                api.createSession(
+                    title = "Phone session",
+                    cwd = "/work",
+                    prompt = "Start work",
+                    provider = "anthropic",
+                    model = "opus",
+                    effort = "high",
+                )
 
             val request = captured.single()
             assertEquals(HttpMethod.Post, request.method)
@@ -109,6 +129,9 @@ class RunleafApiTest {
             assertEquals("Phone session", sent["title"]?.jsonPrimitive?.content)
             assertEquals("/work", sent["cwd"]?.jsonPrimitive?.content)
             assertEquals("Start work", sent["prompt"]?.jsonPrimitive?.content)
+            assertEquals("anthropic", sent["provider"]?.jsonPrimitive?.content)
+            assertEquals("opus", sent["model"]?.jsonPrimitive?.content)
+            assertEquals("high", sent["effort"]?.jsonPrimitive?.content)
 
             assertEquals("rl-abc12345", created.id)
             assertEquals("Phone session", created.title)
@@ -172,6 +195,8 @@ class RunleafApiTest {
             assertEquals("hello", detail.session.title)
             assertEquals("/repo", detail.session.directory)
             assertEquals(1700000001234L, detail.session.time?.updated)
+            assertEquals("anthropic", detail.header.provider)
+            assertEquals("opus", detail.header.model)
 
             assertEquals(2, detail.messages.size)
             assertEquals("rl-0", detail.messages[0].info.id)
@@ -251,6 +276,111 @@ class RunleafApiTest {
             val httpError = error as HttpBodyResponseException
             assertEquals(404, httpError.response.status.value)
             assertTrue(httpError.bodyText.contains("session not found"))
+        }
+
+    @Test
+    fun sessionCommandReadsUseServePathsAndCatalogShapes() =
+        runTest {
+            val api = api { request ->
+                assertEquals(HttpMethod.Get, request.method)
+                assertEquals("rl-1", request.url.parameters["session"])
+                val payload =
+                    when (request.url.encodedPath) {
+                        "/provider" -> """{"provider":"anthropic","model":"opus","options":["anthropic","codex","agy"]}"""
+                        "/model" -> """{"provider":"anthropic","model":"opus","models":{"claude":{"models":["opus"],"default_model":"opus"},"schema":1}}"""
+                        "/effort" -> """{"effort":"medium","options":["low","medium"]}"""
+                        "/permissions" -> """{"permission_mode":"plan","allowed":["Read"],"disallowed":["Write"]}"""
+                        "/tools" -> """{"tools":[{"name":"Read","description":"Read a file"}]}"""
+                        "/skills" -> """{"skills":[{"name":"example","description":"Example skill","path":"/skills/example"}]}"""
+                        "/agents" -> """{"agents":[{"name":"reviewer","tools":"Read"}],"catalog":"reviewer"}"""
+                        "/mcp" -> """{"mcp":[{"name":"mcp__project__list","description":"List items"}]}"""
+                        "/swarm" -> """{"swarm":"Ready"}"""
+                        "/monitor" -> """{"monitors":[{"id":"m-1","description":"Build","state":"done","exit_code":0}]}"""
+                        "/ps" -> {
+                            assertEquals("p-1", request.url.parameters["process_id"])
+                            """{"processes":"Build finished"}"""
+                        }
+                        "/prompt" -> """{"prompt":"Use short replies."}"""
+                        "/statusline" -> """{"statusline":"opus · medium"}"""
+                        "/cost" -> """{"usage":{},"note":"No pooled usage"}"""
+                        else -> error("Unexpected path ${request.url.encodedPath}")
+                    }
+                respond(payload, HttpStatusCode.OK, jsonHeaders)
+            }
+
+            assertEquals("codex", api.providers("rl-1").options[1])
+            assertEquals(listOf("opus"), api.models("rl-1").catalog("anthropic")?.models)
+            assertEquals("medium", api.effort("rl-1").effort)
+            assertEquals("plan", api.permissions("rl-1").mode)
+            assertEquals("Read", api.tools("rl-1").tools.single().name)
+            assertEquals("example", api.skills("rl-1").skills.single().name)
+            assertEquals("Read", api.agents("rl-1").agents.single().tools)
+            assertEquals("mcp__project__list", api.mcp("rl-1").mcp.single().name)
+            assertEquals("Ready", api.swarmStatus("rl-1").swarm)
+            assertEquals(0, api.monitors("rl-1").monitors.single().exitCode)
+            assertEquals("Build finished", api.processes("rl-1", "p-1").processes)
+            assertEquals("Use short replies.", api.prompt("rl-1").prompt)
+            assertEquals("opus · medium", api.statusline("rl-1").statusline)
+            assertEquals("No pooled usage", api.cost("rl-1").note)
+        }
+
+    @Test
+    fun sessionCommandWritesCarryTheSessionAndUseServeFieldNames() =
+        runTest {
+            val requests = mutableListOf<Pair<String, Map<String, String>>>()
+            val api = api { request ->
+                assertEquals(HttpMethod.Post, request.method)
+                val body = Json.parseToJsonElement(request.body.asText()).jsonObject
+                assertEquals("rl-1", body.getValue("session").jsonPrimitive.content)
+                val path = request.url.encodedPath
+                requests += path to body.filterKeys { it != "session" }.mapValues { it.value.jsonPrimitive.content }
+                val payload =
+                    when (path) {
+                        "/provider", "/model" -> """{"provider":"codex","model":"gpt"}"""
+                        "/effort" -> """{"effort":"high","id":"rl-1"}"""
+                        "/prompt" -> """{"prompt":"","id":"rl-1"}"""
+                        "/compact" -> """{"compact_next":true,"id":"rl-1"}"""
+                        "/rename" -> """{"title":"Phone","id":"rl-1"}"""
+                        "/swarm" -> """{"swarm":"OK"}"""
+                        else -> error("Unexpected path $path")
+                    }
+                respond(payload, HttpStatusCode.OK, jsonHeaders)
+            }
+
+            api.setProvider("rl-1", "codex", "gpt")
+            api.setModel("rl-1", "gpt", "codex")
+            api.setEffort("rl-1", "high")
+            api.savePrompt("rl-1", "")
+            assertTrue(api.compact("rl-1").compactNext)
+            assertEquals("Phone", api.rename("rl-1", "Phone").title)
+            api.swarmRead("rl-1", 12)
+            api.swarmPost("rl-1", "reviewer", "Review complete")
+
+            assertEquals(
+                listOf(
+                    "/provider" to mapOf("provider" to "codex", "model" to "gpt"),
+                    "/model" to mapOf("model" to "gpt", "provider" to "codex"),
+                    "/effort" to mapOf("effort" to "high"),
+                    "/prompt" to mapOf("prompt" to ""),
+                    "/compact" to emptyMap(),
+                    "/rename" to mapOf("title" to "Phone"),
+                    "/swarm" to mapOf("arg" to "read 12"),
+                    "/swarm" to mapOf("arg" to "post reviewer Review complete"),
+                ),
+                requests,
+            )
+        }
+
+    @Test
+    fun commandSurfacesErrorsFromSuccessfulHttpResponses() =
+        runTest {
+            val api = api {
+                respond("""{"tools":[],"error":"Catalog unavailable"}""", HttpStatusCode.OK, jsonHeaders)
+            }
+
+            val error = runCatching { api.tools("rl-1") }.exceptionOrNull() as HttpBodyResponseException
+
+            assertEquals("Catalog unavailable", error.bodyText)
         }
 
     private fun api(handler: MockRequestHandler): RunleafApi {

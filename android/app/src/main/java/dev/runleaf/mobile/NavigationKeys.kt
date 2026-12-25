@@ -3,9 +3,18 @@ package dev.runleaf.mobile
 import androidx.navigation3.runtime.NavKey
 import dev.runleaf.mobile.ui.changes.ChangeSource
 import dev.runleaf.mobile.ui.componentgallery.ComponentGalleryEntryId
+import dev.runleaf.mobile.ui.runleaf.RunleafFeature
 import kotlinx.serialization.Serializable
 
 @Serializable data object ProjectListHome : NavKey
+
+@Serializable data object RunleafServeHome : NavKey
+
+@Serializable data class RunleafServeConversation(val sessionId: String) : NavKey
+
+@Serializable internal data class RunleafServeMenu(val sessionId: String) : NavKey
+
+@Serializable internal data class RunleafServeFeature(val sessionId: String, val feature: RunleafFeature) : NavKey
 
 @Serializable data object SettingsHome : NavKey
 

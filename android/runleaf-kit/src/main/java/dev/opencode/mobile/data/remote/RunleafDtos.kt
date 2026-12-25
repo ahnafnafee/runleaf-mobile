@@ -27,7 +27,7 @@ import kotlinx.serialization.json.contentOrNull
 @Serializable
 data class RunleafSessionDto(
     val id: String,
-    val title: String = "",
+    @Serializable(with = RunleafMessageContentSerializer::class) val title: String = "",
     val provider: String = "anthropic",
     val model: String = "opus",
     val cwd: String = "",
@@ -43,6 +43,8 @@ data class RunleafHeaderDto(
     val cwd: String = "",
     val provider: String = "anthropic",
     val model: String = "opus",
+    val effort: String? = null,
+    @SerialName("compact_next") val compactNext: Boolean = false,
     @SerialName("updated_ms") val updatedMs: Long = 0L,
 )
 
@@ -111,6 +113,10 @@ data class RunleafCreateSessionRequest(
     val cwd: String? = null,
     val prompt: String = "Hello",
     val id: String? = null,
+    val provider: String? = null,
+    val model: String? = null,
+    val effort: String? = null,
+    val system: String? = null,
 )
 
 @Serializable
@@ -141,6 +147,7 @@ data class RunleafEventDto(
 data class RunleafSessionDetail(
     val session: SessionDto,
     val messages: List<MessageDto>,
+    val header: RunleafHeaderDto,
 )
 
 object RunleafMapping {
@@ -220,6 +227,7 @@ object RunleafMapping {
         RunleafSessionDetail(
             session = toSessionDto(fallbackId = fallbackId),
             messages = toMessageDtos(fallbackSessionId = fallbackId),
+            header = header,
         )
 
     fun RunleafReplyDto.toMessageDto(messageId: String = "rl-reply-$id"): MessageDto {
