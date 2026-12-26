@@ -248,9 +248,10 @@ enum class AppCommand(val word: String, @StringRes val description: Int, val tak
 
 /** `/model gp`: the choices that fit what follows a command, each as the whole command. */
 fun List<OpenCodeAutocompleteCommand>.choiceItems(body: String): List<AutocompleteItem> {
-    val space = body.indexOf(' ')
+    val space = body.indexOfFirst { it == ' ' || it == '\t' }
     if (space < 0) return emptyList()
-    val command = firstOrNull { it.choices.isNotEmpty() && it.name.equals(body.substring(0, space), ignoreCase = true) } ?: return emptyList()
+    val command = firstOrNull { it.choices.isNotEmpty() && it.name.removePrefix("/").equals(body.substring(0, space), ignoreCase = true) } ?: return emptyList()
+    if ('\n' in body || '\r' in body) return emptyList()
     val typed = body.substring(space + 1).trimStart()
     return command.choices
         .filter { typed.isEmpty() || AutocompleteFuzzy.score(it.name, typed) != null || it.description.orEmpty().contains(typed, ignoreCase = true) }
@@ -261,7 +262,10 @@ fun List<OpenCodeAutocompleteCommand>.choiceItems(body: String): List<Autocomple
 /** The app's own commands and `/compact`, then the server's. */
 fun List<OpenCodeAutocompleteCommand>.withAppCommands(): List<OpenCodeAutocompleteCommand> =
     // Runleaf has no side questions, and accounts are signed in on the computer, so `/btw` and `/connect` stay unlisted.
-    AppCommand.entries.map { OpenCodeAutocompleteCommand(it.word, localized(it.description)) } + listOf(
+    AppCommand.entries.map { app ->
+        val choices = firstOrNull { it.name.removePrefix("/").equals(app.word, ignoreCase = true) }?.choices.orEmpty()
+        OpenCodeAutocompleteCommand(app.word, localized(app.description), choices)
+    } + listOf(
         firstOrNull { it.name == compactCommand } ?: OpenCodeAutocompleteCommand(compactCommand),
     ) + filter { it.name != sideQuestionCommand && !it.name.equals(connectCommand, ignoreCase = true) && it.name != compactCommand }
 
@@ -326,6 +330,7 @@ data class AutocompleteTrigger(
             caretUTF16Offset: Int? = null,
             openMentionKey: String? = null,
             commands: List<OpenCodeAutocompleteCommand> = emptyList(),
+            awaitingCommands: Boolean = false,
         ): AutocompleteTrigger? {
             val totalLength = draft.length
             if (totalLength <= 0) return null
@@ -345,7 +350,8 @@ data class AutocompleteTrigger(
                 if (body.none { it.isWhitespace() || it == '/' }) {
                     return AutocompleteTrigger(Mode.Command, body, "slash:0", 0, limit)
                 }
-                if (commands.choiceItems(body).isNotEmpty()) return AutocompleteTrigger(Mode.Command, body, "slash:1", 0, limit)
+                if (commands.choiceItems(body).isNotEmpty() ||
+                    (awaitingCommands && body.indexOfFirst { it == ' ' || it == '\t' } > 0 && '\n' !in body && '\r' !in body)) return AutocompleteTrigger(Mode.Command, body, "slash:1", 0, limit)
             }
 
             // 2. `@` at a word start with no whitespace or second `@` after it. An open mention
@@ -523,8 +529,7 @@ object AutocompleteFuzzy {
     ): List<AutocompleteItem> {
         if (mode == AutocompleteTrigger.Mode.Command && query.any { it.isWhitespace() }) return commands.choiceItems(query)
         val pool: List<AutocompleteItem> = when (mode) {
-            // Still loading: the list opens once, with every command.
-            AutocompleteTrigger.Mode.Command -> (if (commands.isEmpty()) commands else commands.withAppCommands()).map(AutocompleteItem::command)
+            AutocompleteTrigger.Mode.Command -> commands.withAppCommands().distinctBy { it.name.removePrefix("/").lowercase() }.map(AutocompleteItem::command)
             AutocompleteTrigger.Mode.Mention ->
                 skills.map(AutocompleteItem::skill) +
                     agents.filter { !it.hidden && it.mode != "primary" }.map(AutocompleteItem::agent) +

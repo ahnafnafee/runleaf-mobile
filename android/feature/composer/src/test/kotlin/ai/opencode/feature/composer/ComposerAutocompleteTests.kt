@@ -13,6 +13,7 @@ import ai.opencode.feature.composer.ComposerAutocompleteFixtures.session
 import ai.opencode.feature.composer.ComposerAutocompleteFixtures.state
 import ai.opencode.feature.composer.ComposerAutocompleteTestHost.Action
 import ai.opencode.server.OpenCodeClient
+import ai.opencode.server.model.OpenCodeAutocompleteCommand
 import ai.opencode.server.model.OpenCodeAgentMention
 import ai.opencode.server.model.OpenCodeAutocompleteFile
 import ai.opencode.server.model.OpenCodeFileMention
@@ -343,6 +344,31 @@ class ComposerAutocompleteTests {
         assertTrue(truncatedAugmentation.mentions.agents.isEmpty())
     }
 
+    @Test fun slashMenuMergesSharedCommandsAndKeepsChoices() {
+        val rewind = OpenCodeAutocompleteCommand("rewind", choices = listOf(OpenCodeAutocompleteCommand.Choice("2")))
+        val state = ComposerAutocompleteState(activeTrigger = AutocompleteTrigger.detect("/"))
+        assertTrue(state.recomputeRows().rows.any { it.title == "/new" })
+        val rows = state.copy(commands = listOf(rewind)).recomputeRows().rows
+        val item = rows.single { it.title == "/rewind" }
+        assertEquals(rewind.choices, (item.payload as AutocompleteItem.Payload.Command).command.choices)
+    }
+
+    @Test fun commandChoicesCompleteAndPreserveTrailingArguments() {
+        val commands = listOf(OpenCodeAutocompleteCommand("/demo", choices = listOf(OpenCodeAutocompleteCommand.Choice("alpha", "First"))))
+        assertNull(AutocompleteTrigger.detect("/demo missing", commands = commands))
+        assertNull(AutocompleteTrigger.detect("/demo \n", commands = commands))
+        assertEquals("slash:1", AutocompleteTrigger.detect("/demo a", awaitingCommands = true)?.key)
+        for (draft in listOf("/demo ", "/DEMO   a", "/demo\tal")) {
+            val trigger = requireNotNull(AutocompleteTrigger.detect(draft, commands = commands))
+            val row = ComposerAutocompleteState(activeTrigger = trigger, commands = commands).recomputeRows().rows.single()
+            assertEquals("/demo alpha", row.title)
+            val sent = ComposerAutocompleteDraftResolution.resolve("${row.title} extra", chips = listOf(chip(200, row)))
+            val execution = (sent as ComposerAutocompleteDraftResolution.Command).execution
+            assertEquals("demo alpha", execution.name)
+            assertEquals("extra", execution.argumentsText)
+        }
+    }
+
     @Test fun choosingCommandChipResolvesSlashCommandPayload() {
         val commandChip = chip(201, AutocompleteItem.command(sampleCommands[0]))
         val resolution = ComposerAutocompleteDraftResolution.resolve(draft = "/review check main", chips = listOf(commandChip))
@@ -396,7 +422,7 @@ class ComposerAutocompleteTests {
                     sessionSearch = null,
                     isLoadingCommands = true,
                     loadingCommandsDirectoryKey = directory,
-                )
+                ).recomputeRows()
             }
         }
 

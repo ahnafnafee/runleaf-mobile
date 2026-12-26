@@ -328,6 +328,24 @@ class ComposerAutocompleteTests {
         assertEquals("review" to "check main", capturedCommand.value)
     }
 
+    @Test fun slashChoicesAppearWhenCatalogArrivesAfterTyping() = sessionTest { h ->
+        val command = ai.opencode.server.model.OpenCodeAutocompleteCommand(
+            "fast", choices = listOf(ai.opencode.server.model.OpenCodeAutocompleteCommand.Choice("on")),
+        )
+        val store = h.makeStore(
+            exhaustive = false,
+            configureDependencies = {
+                this[OpenCodeClient] = this[OpenCodeClient].copy(commands = { _, _ -> listOf(command) })
+            },
+        )
+        store.send(draft("/fast o"))
+        store.receive({ (it as? Action.Autocomplete)?.action is ComposerAutocompleteAction.CommandsLoaded }, "autocomplete.commandsLoaded")
+        assertEquals("/fast on", store.state.autocomplete.rows.single().title)
+        store.send(autocomplete(ComposerAutocompleteAction.ConfirmSelection))
+        assertFalse(store.state.autocomplete.isOpen)
+        h.skipInFlightEffects()
+    }
+
     @Test fun typedSlashCommandInARestoredDraftRunsAsACommand() = sessionTest { h ->
         val capturedCommand = LockIsolated<Pair<String, String>?>(null)
 
@@ -545,7 +563,7 @@ class ComposerAutocompleteTests {
                     sessionSearch = null,
                     isLoadingCommands = true,
                     loadingCommandsDirectoryKey = session.directory,
-                )
+                ).recomputeRows()
             }
         }
 
@@ -585,12 +603,13 @@ class ComposerAutocompleteTests {
         val trigger = AutocompleteTrigger(mode = AutocompleteTrigger.Mode.Command, query = "", key = "slash:0", utf16Start = 0, utf16End = 1)
 
         store.send(draft("/")) {
-            it.withDraft("/").ac { a -> a.copy(activeTrigger = trigger, isLoadingCommands = true, loadingCommandsDirectoryKey = session.directory) }
+            it.withDraft("/").ac { a -> a.copy(activeTrigger = trigger, isLoadingCommands = true, loadingCommandsDirectoryKey = session.directory).recomputeRows() }
         }
         store.receive(autocomplete(ComposerAutocompleteAction.CommandsLoaded(directoryKey = session.directory, commands = emptyList()))) {
             it.ac { a -> a.copy(isLoadingCommands = false, loadingCommandsDirectoryKey = null, loadedCommandsDirectoryKey = session.directory) }
         }
 
+        assertTrue(store.state.autocomplete.rows.any { it.title == "/new" })
         store.send(autocomplete(ComposerAutocompleteAction.CommandsChanged)) {
             it.ac { a -> a.copy(loadedCommandsDirectoryKey = null, isLoadingCommands = true, loadingCommandsDirectoryKey = session.directory) }
         }

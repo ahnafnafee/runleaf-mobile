@@ -338,6 +338,7 @@ object ComposerAutocompleteReducer {
             caretUTF16Offset = state.caretUTF16Offset,
             openMentionKey = openMention,
             commands = state.commands,
+            awaitingCommands = state.loadedCommandsDirectoryKey != directoryKey(host.effectiveDirectory),
         )
         if (state.dismissedKey != null && detected?.key != state.dismissedKey) {
             state = state.copy(dismissedKey = null)

@@ -265,7 +265,7 @@ a = m.index('            <intent-filter>', m.index('android:scheme="opencode" />
 assert 'opencode-ios' in m[a:b]; m = m[:a] + m[b:]
 wr('app/src/main/AndroidManifest.xml', m.replace('opencode://', 'runleaf://').replace('android:scheme="opencode"', 'android:scheme="runleaf"'))
 sub('app/build.gradle.kts', ('applicationId = "ai.opencode.mobilecode"', 'applicationId = "dev.runleaf.mobile"'),
- ('orNull?.toIntOrNull() ?: 1', 'orNull?.toIntOrNull() ?: 11'), ('"0.1.0" +', '"2.2.6" +'),
+ ('orNull?.toIntOrNull() ?: 1', 'orNull?.toIntOrNull() ?: 13'), ('"0.1.0" +', '"2.2.8" +'),
  ('    // The release bundle is built unsigned; android-release.yml signs it with the Play upload key.\n', '''    // The key lives outside the repo (mobile/signing). Without it a release build is unsigned.
     val uploadKey = providers.environmentVariable("ANDROID_UPLOAD_KEYSTORE_PATH").orNull
     if (uploadKey != null) {
@@ -707,9 +707,10 @@ enum class AppCommand(val word: String, @StringRes val description: Int, val tak
 
 /** `/model gp`: the choices that fit what follows a command, each as the whole command. */
 fun List<OpenCodeAutocompleteCommand>.choiceItems(body: String): List<AutocompleteItem> {
-    val space = body.indexOf(' ')
+    val space = body.indexOfFirst { it == ' ' || it == '\\t' }
     if (space < 0) return emptyList()
-    val command = firstOrNull { it.choices.isNotEmpty() && it.name.equals(body.substring(0, space), ignoreCase = true) } ?: return emptyList()
+    val command = firstOrNull { it.choices.isNotEmpty() && it.name.removePrefix("/").equals(body.substring(0, space), ignoreCase = true) } ?: return emptyList()
+    if ('\\n' in body || '\\r' in body) return emptyList()
     val typed = body.substring(space + 1).trimStart()
     return command.choices
         .filter { typed.isEmpty() || AutocompleteFuzzy.score(it.name, typed) != null || it.description.orEmpty().contains(typed, ignoreCase = true) }
@@ -723,25 +724,32 @@ fun List<OpenCodeAutocompleteCommand>.choiceItems(body: String): List<Autocomple
         OpenCodeAutocompleteCommand(sideQuestionCommand, localized(R.string.composer_autocomplete_btw)),
         OpenCodeAutocompleteCommand(connectCommand, localized(R.string.composer_autocomplete_connect)),
         firstOrNull""", """    // Runleaf has no side questions, and accounts are signed in on the computer, so `/btw` and `/connect` stay unlisted.
-    AppCommand.entries.map { OpenCodeAutocompleteCommand(it.word, localized(it.description)) } + listOf(
+    AppCommand.entries.map { app ->
+        val choices = firstOrNull { it.name.removePrefix("/").equals(app.word, ignoreCase = true) }?.choices.orEmpty()
+        OpenCodeAutocompleteCommand(app.word, localized(app.description), choices)
+    } + listOf(
         firstOrNull"""),
  ('import java.io.File\n', 'import androidx.annotation.StringRes\nimport java.io.File\n'),
  ("""            openMentionKey: String? = null,
         ): AutocompleteTrigger? {""", """            openMentionKey: String? = null,
             commands: List<OpenCodeAutocompleteCommand> = emptyList(),
+            awaitingCommands: Boolean = false,
         ): AutocompleteTrigger? {"""),
  ("""                    return AutocompleteTrigger(Mode.Command, body, "slash:0", 0, limit)
                 }
 """, """                    return AutocompleteTrigger(Mode.Command, body, "slash:0", 0, limit)
                 }
-                if (commands.choiceItems(body).isNotEmpty()) return AutocompleteTrigger(Mode.Command, body, "slash:1", 0, limit)
+                if (commands.choiceItems(body).isNotEmpty() ||
+                    (awaitingCommands && body.indexOfFirst { it == ' ' || it == '\\t' } > 0 && '\\n' !in body && '\\r' !in body)) return AutocompleteTrigger(Mode.Command, body, "slash:1", 0, limit)
 """),
  ("""        val pool: List<AutocompleteItem> = when (mode) {""", """        if (mode == AutocompleteTrigger.Mode.Command && query.any { it.isWhitespace() }) return commands.choiceItems(query)
         val pool: List<AutocompleteItem> = when (mode) {"""),
+ ("""            // Still loading: the list opens once, with every command.
+            AutocompleteTrigger.Mode.Command -> (if (commands.isEmpty()) commands else commands.withAppCommands()).map(AutocompleteItem::command)""", """            AutocompleteTrigger.Mode.Command -> commands.withAppCommands().distinctBy { it.name.removePrefix("/").lowercase() }.map(AutocompleteItem::command)"""),
  ("            pool.take(limit)\n", "            // Commands scroll: a bare `/` is how people find out what there is.\n            if (mode == AutocompleteTrigger.Mode.Command) pool else pool.take(limit)\n"),
 )
 sub(C + 'AutocompleteFeature.kt',
- ("            openMentionKey = openMention,\n", "            openMentionKey = openMention,\n            commands = state.commands,\n"),
+ ("            openMentionKey = openMention,\n", "            openMentionKey = openMention,\n            commands = state.commands,\n            awaitingCommands = state.loadedCommandsDirectoryKey != directoryKey(host.effectiveDirectory),\n"),
  ("chooseRow(targetID, state, draft, env)", "chooseRow(targetID, state, host, env)"),
  ("""        autocomplete: ComposerAutocompleteState,
         draft: String,
