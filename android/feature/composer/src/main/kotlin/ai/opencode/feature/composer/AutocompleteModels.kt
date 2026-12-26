@@ -527,7 +527,13 @@ object AutocompleteFuzzy {
         commands: List<OpenCodeAutocompleteCommand>,
         limit: Int,
     ): List<AutocompleteItem> {
-        if (mode == AutocompleteTrigger.Mode.Command && query.any { it.isWhitespace() }) return commands.choiceItems(query)
+        if (mode == AutocompleteTrigger.Mode.Command) {
+            if (query.any { it.isWhitespace() }) return commands.choiceItems(query)
+            if (query.isNotEmpty()) {
+                val choices = commands.choiceItems("$query ")
+                if (choices.isNotEmpty()) return choices
+            }
+        }
         val pool: List<AutocompleteItem> = when (mode) {
             AutocompleteTrigger.Mode.Command -> commands.withAppCommands().distinctBy { it.name.removePrefix("/").lowercase() }.map(AutocompleteItem::command)
             AutocompleteTrigger.Mode.Mention ->

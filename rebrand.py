@@ -265,7 +265,7 @@ a = m.index('            <intent-filter>', m.index('android:scheme="opencode" />
 assert 'opencode-ios' in m[a:b]; m = m[:a] + m[b:]
 wr('app/src/main/AndroidManifest.xml', m.replace('opencode://', 'runleaf://').replace('android:scheme="opencode"', 'android:scheme="runleaf"'))
 sub('app/build.gradle.kts', ('applicationId = "ai.opencode.mobilecode"', 'applicationId = "dev.runleaf.mobile"'),
- ('orNull?.toIntOrNull() ?: 1', 'orNull?.toIntOrNull() ?: 13'), ('"0.1.0" +', '"2.2.8" +'),
+ ('orNull?.toIntOrNull() ?: 1', 'orNull?.toIntOrNull() ?: 14'), ('"0.1.0" +', '"2.2.9" +'),
  ('    // The release bundle is built unsigned; android-release.yml signs it with the Play upload key.\n', '''    // The key lives outside the repo (mobile/signing). Without it a release build is unsigned.
     val uploadKey = providers.environmentVariable("ANDROID_UPLOAD_KEYSTORE_PATH").orNull
     if (uploadKey != null) {
@@ -742,7 +742,13 @@ fun List<OpenCodeAutocompleteCommand>.choiceItems(body: String): List<Autocomple
                 if (commands.choiceItems(body).isNotEmpty() ||
                     (awaitingCommands && body.indexOfFirst { it == ' ' || it == '\\t' } > 0 && '\\n' !in body && '\\r' !in body)) return AutocompleteTrigger(Mode.Command, body, "slash:1", 0, limit)
 """),
- ("""        val pool: List<AutocompleteItem> = when (mode) {""", """        if (mode == AutocompleteTrigger.Mode.Command && query.any { it.isWhitespace() }) return commands.choiceItems(query)
+ ("""        val pool: List<AutocompleteItem> = when (mode) {""", """        if (mode == AutocompleteTrigger.Mode.Command) {
+            if (query.any { it.isWhitespace() }) return commands.choiceItems(query)
+            if (query.isNotEmpty()) {
+                val choices = commands.choiceItems("$query ")
+                if (choices.isNotEmpty()) return choices
+            }
+        }
         val pool: List<AutocompleteItem> = when (mode) {"""),
  ("""            // Still loading: the list opens once, with every command.
             AutocompleteTrigger.Mode.Command -> (if (commands.isEmpty()) commands else commands.withAppCommands()).map(AutocompleteItem::command)""", """            AutocompleteTrigger.Mode.Command -> commands.withAppCommands().distinctBy { it.name.removePrefix("/").lowercase() }.map(AutocompleteItem::command)"""),

@@ -353,6 +353,21 @@ class ComposerAutocompleteTests {
         assertEquals(rewind.choices, (item.payload as AutocompleteItem.Payload.Command).command.choices)
     }
 
+    @Test fun exactCommandShowsChoicesWithoutSpaceOrTap() {
+        for (name in listOf("cyber", "config", "fast")) {
+            val commands = listOf(OpenCodeAutocompleteCommand(name, choices = listOf(
+                OpenCodeAutocompleteCommand.Choice("alpha"), OpenCodeAutocompleteCommand.Choice("beta"),
+            )))
+            fun rows(text: String) = ComposerAutocompleteState(
+                activeTrigger = AutocompleteTrigger.detect(text, awaitingCommands = true),
+            ).recomputeRows().copy(commands = commands).recomputeRows().rows.map { it.title }
+            assertTrue("/$name" in rows("/${name.dropLast(1)}"))
+            assertEquals(listOf("/$name alpha", "/$name beta"), rows("/$name"))
+            assertEquals(rows("/$name "), rows("/${name.uppercase()}"))
+            assertEquals(listOf("/$name beta"), rows("/$name b"))
+        }
+    }
+
     @Test fun commandChoicesCompleteAndPreserveTrailingArguments() {
         val commands = listOf(OpenCodeAutocompleteCommand("/demo", choices = listOf(OpenCodeAutocompleteCommand.Choice("alpha", "First"))))
         assertNull(AutocompleteTrigger.detect("/demo missing", commands = commands))
