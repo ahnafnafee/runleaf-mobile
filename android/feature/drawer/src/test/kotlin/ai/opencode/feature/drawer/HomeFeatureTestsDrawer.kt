@@ -32,6 +32,7 @@ import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.session.isDraft
 import ai.opencode.feature.session.withDraft
 import ai.opencode.feature.session.withPendingFiles
+import ai.opencode.feature.settings.HomeSettingsFeature
 import ai.opencode.feature.system.notifications.SessionNotificationsClient
 import ai.opencode.server.CachedTranscriptSnapshots
 import ai.opencode.server.OpenCodeClient
@@ -40,6 +41,7 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeServerEvent
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import androidx.compose.runtime.BroadcastFrameClock
@@ -119,7 +121,7 @@ class HomeFeatureTestsDrawer {
     }
 
     @Test
-    fun otherServersSessionsAreReadForTheSessionList() = homeTest { h ->
+    fun otherServersSessionsAreReadOnlyWhenIncluded() = homeTest { h ->
         val theirs = session("theirs", "Theirs", date(10))
         h.setShared(ServerSharedKeys.savedServers, listOf(server, otherServer))
         var reads = 0
@@ -136,13 +138,12 @@ class HomeFeatureTestsDrawer {
         }
         store.exhaustive = false
 
-        h.setShared(SharedKeys.sessionListHiddenServerIDs, setOf(otherServer.persistenceID))
         store.send(Action.SessionDrawerArrived(isOpen = true))
         settle()
-        assertEquals("a server switched off isn't read", 0, reads)
+        assertEquals("only the connected server is shown by default", 0, reads)
 
-        h.setShared(SharedKeys.sessionListHiddenServerIDs, emptySet())
-        store.send(Action.SessionDrawerArrived(isOpen = true))
+        val showOther = HomeSettingsFeature.Action.SessionListServerShownChanged(otherServer.persistenceID, true)
+        store.send(Action.Settings(showOther))
         store.receive(Action.OtherServerSnapshotLoaded::class)
         assertEquals(listOf(theirs), h.shared(ServerSharedKeys.cachedHomeSnapshots)[otherServer.persistenceID]?.snapshot?.sessions)
 
@@ -151,6 +152,18 @@ class HomeFeatureTestsDrawer {
         settle()
         assertEquals("a server just asked isn't asked again", 1, reads)
 
+        store.send(Action.DrawerProjectChanged(OpenCodeProject("project", "Project", "/project"), otherServer))
+        assertEquals(otherServer, store.state.drawerProjectServer)
+        store.send(Action.Settings(showOther.copy(on = false)))
+        assertNull(store.state.drawerProject)
+        assertNull(store.state.drawerProjectServer)
+        store.send(Action.OtherServerSnapshotLoaded(otherServer, snapshot(listOf(theirs))))
+        assertNull(h.shared(ServerSharedKeys.cachedHomeSnapshots)[otherServer.persistenceID])
+        store.send(Action.SessionDrawerArrived(isOpen = true))
+        settle()
+        assertEquals(1, reads)
+
+        h.setShared(SharedKeys.sessionListIncludedServerIDs, setOf(otherServer.persistenceID))
         h.setShared(ServerSharedKeys.savedServers, listOf(server))
         store.send(Action.OtherServerSnapshotLoaded(otherServer, snapshot(listOf(theirs))))
         assertEquals("a removed server's late answer isn't kept", null, h.shared(ServerSharedKeys.cachedHomeSnapshots)[otherServer.persistenceID])

@@ -393,13 +393,13 @@ private fun Reducer<State, Action>.homeChildrenObservers(feature: HomeFeature): 
             val threads = state.viewedNotificationThreads
             if (threads.isEmpty()) return@onChange Reduced(state)
             val delivered = dependency(DeliveredNotificationsClient)
-            Reduced(state, Effect.run { delivered.removeAll(threads) })
+            Reduced(state, Effect.run { delivered.removeAll(state.server.persistenceID, threads) })
         }
         .onChange({ it.attentionSessionIDs }) { old, new, state ->
             val answered = old - new
             if (answered.isEmpty() || !state.isConnected) return@onChange Reduced(state)
             val delivered = dependency(DeliveredNotificationsClient)
-            Reduced(state, Effect.run { delivered.removeNeedsInput(answered) })
+            Reduced(state, Effect.run { delivered.removeNeedsInput(state.server.persistenceID, answered) })
         }
         .onChange({ it.isFresh }) { _, _, state -> Reduced(state, removeStaleNotifications(state)) }
         // The share sheet offers what the drawer does, kept current for a share sheet opened over the app.

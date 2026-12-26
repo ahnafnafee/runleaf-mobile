@@ -12,6 +12,7 @@ import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.sharing.ExperimentalFeature
+import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
@@ -171,7 +172,7 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
         is Action.OtherServerSnapshotLoaded -> {
             val id = action.server.persistenceID
             val saved = shared(ServerSharedKeys.savedServers).value.any { it.persistenceID == id }
-            if (!saved || id == state.server.persistenceID) return Reduced(state)
+            if (!saved || id == state.server.persistenceID || id !in shared(SharedKeys.sessionListIncludedServerIDs).value) return Reduced(state)
             val snapshots = shared(ServerSharedKeys.cachedHomeSnapshots)
             val known = snapshots.value[id]?.snapshot?.sessions.orEmpty()
             val snapshot = action.snapshot.copy(sessions = action.snapshot.sessions.keepingFirstPrompts(known))

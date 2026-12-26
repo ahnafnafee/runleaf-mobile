@@ -181,7 +181,7 @@ internal object PushNotifications {
 
     @SuppressLint("MissingPermission")
     private fun post(context: Context, ref: String, key: String, message: PushMessage, shown: PushShown) {
-        if (SessionNotifications.shared.isOnScreen(message.sessionID)) return
+        if (SessionNotifications.shared.isOnScreen(ref, message.sessionID)) return
         if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
         SystemNotificationChannels.ensure(context)
         val target = Target(ref, key, message.sessionID, shown.title)

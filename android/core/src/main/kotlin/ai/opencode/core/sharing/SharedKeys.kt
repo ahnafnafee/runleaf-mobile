@@ -135,8 +135,8 @@ object SharedKeys {
 
     val sessionListGrouping = SharedKey.appStorage("session-list-grouping", SessionListGrouping.Project)
 
-    /** The saved servers (by `persistenceID`) whose sessions the drawer leaves out while another is in use. */
-    val sessionListHiddenServerIDs = SharedKey.appStorage<Set<String>>("session-list-hidden-servers", emptySet())
+    /** Saved servers explicitly included alongside the connected server. */
+    val sessionListIncludedServerIDs = SharedKey.appStorage<Set<String>>("session-list-included-servers", emptySet())
 
     /** Settings › Sessions › Start In: where a new session that names no folder starts. */
     val newSessionStart = SharedKey.appStorage("new-session-start", NewSessionStart.DefaultDirectory)

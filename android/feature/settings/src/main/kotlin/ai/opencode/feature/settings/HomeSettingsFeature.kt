@@ -238,8 +238,10 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
             is Action.SessionListGroupingChanged ->
                 if (setShared(SharedKeys.sessionListGrouping, action.grouping)) haptics.play(Haptic.selection)
             is Action.SessionListServerShownChanged -> {
-                val hidden = shared(SharedKeys.sessionListHiddenServerIDs).value
-                setShared(SharedKeys.sessionListHiddenServerIDs, if (action.on) hidden - action.serverID else hidden + action.serverID)
+                if (action.serverID != state.server?.persistenceID) {
+                    val included = shared(SharedKeys.sessionListIncludedServerIDs).value
+                    setShared(SharedKeys.sessionListIncludedServerIDs, if (action.on) included + action.serverID else included - action.serverID)
+                }
             }
         }
         return Reduced(state, Effect.none())

@@ -141,7 +141,7 @@ class SystemActionActivity : Activity() {
             Intent(context, SystemActionActivity::class.java).setAction(ACTION_SYSTEM)
                 .putExtra(EXTRA_PUSH_REF, ref)
                 .putExtra(EXTRA_PUSH_SESSION, sessionID)
-                .setData(Uri.parse("opencode-system://push/$sessionID"))
+                .setData(Uri.parse("opencode-system://push/${Uri.encode(ref)}/${Uri.encode(sessionID)}"))
 
         /** The action an intent carries: explicit extras, a quick action, a control, or an `opencode://` link. */
         fun action(intent: Intent): SystemAction? {

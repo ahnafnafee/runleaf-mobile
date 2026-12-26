@@ -277,13 +277,13 @@ fun HomeDrawer(
     val showsOpen by remember { shared(SharedKeys.sessionListShowsOpen).flow }.collectAsState()
     val grouping by remember { shared(SharedKeys.sessionListGrouping).flow }.collectAsState()
     val savedServers by remember { shared(ServerSharedKeys.savedServers).flow }.collectAsState()
-    val hiddenServerIDs by remember { shared(SharedKeys.sessionListHiddenServerIDs).flow }.collectAsState()
+    val includedServerIDs by remember { shared(SharedKeys.sessionListIncludedServerIDs).flow }.collectAsState()
     val cachedSnapshots by remember { shared(ServerSharedKeys.cachedHomeSnapshots).flow }.collectAsState()
-    val otherServers = remember(savedServers, hiddenServerIDs, cachedSnapshots, serverID) {
+    val otherServers = remember(savedServers, includedServerIDs, cachedSnapshots, serverID) {
         val listed = mutableListOf<DrawerOtherServer>()
         for (server in savedServers) {
             val id = server.persistenceID
-            if (id == serverID || id in hiddenServerIDs) continue
+            if (id == serverID || id !in includedServerIDs) continue
             val cached = cachedSnapshots[id] ?: continue
             listed += DrawerOtherServer(server, cached.snapshot)
         }

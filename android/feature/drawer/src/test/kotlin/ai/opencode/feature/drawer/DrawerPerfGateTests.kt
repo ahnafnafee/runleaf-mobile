@@ -225,44 +225,66 @@ class DrawerPerfGateTests {
             ),
             activeSessionIDs = setOf("r4"),
         )
-        val others = listOf(DrawerOtherServer(other, snapshot))
+        val others = listOf(DrawerOtherServer(other, snapshot), DrawerOtherServer(other, snapshot), DrawerOtherServer(server, snapshot))
         val flat = DrawerSessionListOptions(showsOpen = true, grouping = SessionListGrouping.None, otherServers = others)
         val merged = build(state, flat)
         assertEquals(
-            "Every server's sessions by date, a session both servers list shown once",
-            listOf("header-Recents", "session-r4", "session-a3", "session-r2", "session-a1"),
+            "The same session ID on different servers has two rows, even if a server was saved twice",
+            listOf("header-Recents", "session-$otherID|a1", "session-$otherID|r4", "session-a3", "session-$otherID|r2", "session-a1"),
             sessionKeys(merged),
         )
-        assertTrue(merged.rows.getValue("r4").remote)
-        assertEquals(Indicator.running, merged.rows.getValue("r4").indicator)
-        assertFalse(merged.rows.getValue("a1").remote)
+        assertEquals(Indicator.running, merged.rows.getValue("$otherID|r4").indicator)
+        val localRow = merged.rows.getValue("a1")
+        val remoteRow = merged.rows.getValue("$otherID|a1")
+        assertFalse(localRow.remote)
+        assertTrue(remoteRow.remote)
+        assertEquals(server, localRow.server)
+        assertEquals(other, remoteRow.server)
+        assertEquals("a1", remoteRow.session.id)
         assertTrue(merged.rows.values.all { it.serverLabel != null })
+        assertTrue(localRow.serverLabel != remoteRow.serverLabel)
+        assertEquals(merged.rows.keys, build(state, flat.copy(grouping = SessionListGrouping.Date)).rows.keys)
 
-        assertEquals(
-            "Pins, Open and Hide follow the other server's keys",
-            listOf("header-Pinned", "session-r4", "header-Open", "session-r2", "header-Recents", "session-a3"),
-            sessionKeys(
-                build(
-                    state.copy(
-                        pinnedSessionKeys = listOf("$otherID|r4"),
-                        openSessionKeys = listOf("$otherID|r2"),
-                        hiddenSessionKeys = keys("a1").toSet(),
-                    ),
-                    flat,
-                ),
+        val split = build(
+            state.copy(
+                pinnedSessionKeys = keys("a1") + "$otherID|r4",
+                openSessionKeys = keys("a3") + "$otherID|a1",
+                hiddenSessionKeys = setOf("$otherID|r2"),
             ),
+            flat,
         )
+        assertEquals(
+            "Pins, Open and Hide follow each server's keys",
+            listOf("header-Pinned", "session-a1", "session-$otherID|r4", "header-Open", "session-a3", "session-$otherID|a1"),
+            sessionKeys(split),
+        )
+        assertTrue(split.rows.values.all { it.serverLabel != null })
+        assertTrue(split.rows.getValue("a1").isPinnedSection)
+        assertTrue(split.rows.getValue("$otherID|a1").closable)
+        val open = build(state.copy(openSessionKeys = keys("a1") + "$otherID|a1"), flat)
+        assertEquals(setOf("a1", "$otherID|a1"), open.rows.filterValues { it.closable }.keys)
+        val hidden = build(state.copy(hiddenSessionKeys = keys("a1").toSet()), flat)
+        assertFalse("a1" in hidden.rows)
+        assertTrue("$otherID|a1" in hidden.rows)
 
         val grouped = flat.copy(grouping = SessionListGrouping.Project)
+        val projects = build(state, grouped)
         assertEquals(
             "A project two servers share is a group on each",
-            listOf("project-$otherID|pa", "session-r4", "session-r2", "project-pa", "session-a3", "session-a1"),
-            sessionKeys(build(state, grouped)),
+            listOf("project-$otherID|pa", "session-$otherID|a1", "session-$otherID|r4", "session-$otherID|r2", "project-pa", "session-a3", "session-a1"),
+            sessionKeys(projects),
         )
+        assertEquals(localRow.serverLabel, projects.projects.getValue("pa").serverLabel)
+        assertEquals(remoteRow.serverLabel, projects.projects.getValue("$otherID|pa").serverLabel)
+        val scoped = state.copy(drawerProject = alpha, drawerProjectServer = other, sessionPages = SessionPages(older = SessionPageCursor(next = "cursor")))
         assertEquals(
-            listOf("project-$otherID|pa", "session-r4", "session-r2"),
-            sessionKeys(build(state.copy(drawerProject = alpha, drawerProjectServer = other, sessionPages = SessionPages(older = SessionPageCursor(next = "cursor"))), grouped)),
+            listOf("project-$otherID|pa", "session-$otherID|a1", "session-$otherID|r4", "session-$otherID|r2"),
+            sessionKeys(build(scoped, grouped)),
         )
+        assertEquals(listOf("project-pa", "session-a3", "session-a1"), sessionKeys(build(state.copy(drawerProject = alpha), grouped)))
+        val activeOnly = build(scoped, grouped.copy(otherServers = emptyList()))
+        assertEquals(setOf("a1", "a3"), activeOnly.rows.keys)
+        assertTrue(activeOnly.rows.values.all { it.serverLabel == null && !it.remote })
     }
 
     @Test fun projectDisclosureIsIndependentByHostAndDoesNotHideOpenOrScopedSessions() {
@@ -281,7 +303,7 @@ class DrawerPerfGateTests {
         val folded = feature.reduceDrawer(state, toggle).state
         val remoteHeader = "project-${other.persistenceID}|pa"
         assertEquals(
-            listOf("header-Open", "session-a1", remoteHeader, "session-r", "project-pa"),
+            listOf("header-Open", "session-a1", remoteHeader, "session-${other.persistenceID}|r", "project-pa"),
             sessionKeys(build(folded, options)),
         )
         val both = feature.reduceDrawer(folded, HomeFeature.Action.DrawerProjectToggled(other.persistenceID, alpha.id)).state

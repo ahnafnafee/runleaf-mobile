@@ -6,6 +6,7 @@ import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.State
+import ai.opencode.feature.system.NotificationDestination
 import ai.opencode.feature.system.notifications.SessionNotificationsClient
 import ai.opencode.feature.voice.DotScopeRenderer
 import androidx.compose.runtime.Composable
@@ -83,14 +84,14 @@ internal fun SessionLifecycle(store: StoreOf<State, Action>) {
     val notifications = remember { dependency(SessionNotificationsClient) }
     val lifecycleState by lifecycleOwner.lifecycle.currentStateAsState()
     val sceneActive = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
-    val sessionID by store.observe { it.session?.id }
+    val destination by store.observe { state -> state.session?.let { NotificationDestination(state.server.persistenceID, it.id) } }
     val isVisible by store.observe { it.isVisible }
     val isCovered by store.observe { it.isCovered }
-    val latestSessionID by rememberUpdatedState(sessionID)
-    LaunchedEffect(notifications, sceneActive, isVisible, isCovered, sessionID) {
-        notifications.setVisibleSession(sceneActive && isVisible && !isCovered, sessionID)
+    val latestDestination by rememberUpdatedState(destination)
+    LaunchedEffect(notifications, sceneActive, isVisible, isCovered, destination) {
+        notifications.setVisibleSession(sceneActive && isVisible && !isCovered, destination)
     }
     DisposableEffect(notifications) {
-        onDispose { if (!changingConfigurations()) notifications.setVisibleSession(false, latestSessionID) }
+        onDispose { if (!changingConfigurations()) notifications.setVisibleSession(false, latestDestination) }
     }
 }

@@ -1,5 +1,7 @@
 package ai.opencode.feature.settings
 
+import ai.opencode.core.sharing.SharedKey
+import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.SharedStore
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
@@ -18,6 +20,25 @@ class HomeChildFeatureTests {
     @get:Rule val isolation = TestIsolationRule()
 
     private val server = OpenCodeServer(url = "https://home.example", username = "", password = "")
+
+    @Test fun additionalSessionServersRequireOptInEvenAfterAnUpgrade() = runTest {
+        val shared = SettingsTestShared()
+        val included = SharedKeys.sessionListIncludedServerIDs
+        val legacy = SharedKey.appStorage<Set<String>>("session-list-hidden-servers", emptySet())
+        shared.set(legacy, setOf("old-server"))
+        val store = TestStore(HomeSettingsFeature.State(server = server), HomeSettingsFeature(), this) {
+            this[SharedStore] = shared.store
+        }
+        assertEquals(emptySet<String>(), shared.get(included))
+        store.send(HomeSettingsFeature.Action.SessionListServerShownChanged(server.persistenceID, true))
+        assertEquals(emptySet<String>(), shared.get(included))
+        store.send(HomeSettingsFeature.Action.SessionListServerShownChanged("office", true))
+        store.send(HomeSettingsFeature.Action.SessionListServerShownChanged("laptop", true))
+        assertEquals(setOf("office", "laptop"), shared.get(included))
+        store.send(HomeSettingsFeature.Action.SessionListServerShownChanged("office", false))
+        assertEquals(setOf("laptop"), shared.get(included))
+        store.finish()
+    }
 
     /** Automatic also asks the connected server's voice models, so a call knows before it starts whether the server or this phone takes it. */
     @Test fun settingsChecksSupportForItsScopedServer() = runTest {

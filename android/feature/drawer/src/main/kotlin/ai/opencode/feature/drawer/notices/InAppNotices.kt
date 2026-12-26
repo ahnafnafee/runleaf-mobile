@@ -15,9 +15,9 @@ import kotlinx.coroutines.withContext
  */
 class DeliveredNotificationsClient(
     /** Every notification for these sessions. */
-    val removeAll: suspend (sessionIDs: Set<String>) -> Unit,
+    val removeAll: suspend (serverKey: String, sessionIDs: Set<String>) -> Unit,
     /** Only their needs-input notifications, once the request is answered. */
-    val removeNeedsInput: suspend (sessionIDs: Set<String>) -> Unit,
+    val removeNeedsInput: suspend (serverKey: String, sessionIDs: Set<String>) -> Unit,
     /** This server's notifications whose session is [read] or, for a request, no longer [waiting]. */
     val removeStale: suspend (serverKey: String, read: Set<String>, waiting: Set<String>) -> Unit,
 ) {
@@ -25,14 +25,14 @@ class DeliveredNotificationsClient(
         override val liveValue: DeliveredNotificationsClient by lazy {
             val context = dependency(AppContext)
             DeliveredNotificationsClient(
-                removeAll = { ids -> withContext(Dispatchers.Default) { SessionPushNotifications.remove(context, ids, needsInputOnly = false) } },
-                removeNeedsInput = { ids -> withContext(Dispatchers.Default) { SessionPushNotifications.remove(context, ids, needsInputOnly = true) } },
+                removeAll = { serverKey, ids -> withContext(Dispatchers.Default) { SessionPushNotifications.remove(context, serverKey, ids, needsInputOnly = false) } },
+                removeNeedsInput = { serverKey, ids -> withContext(Dispatchers.Default) { SessionPushNotifications.remove(context, serverKey, ids, needsInputOnly = true) } },
                 removeStale = { serverKey, read, waiting ->
                     withContext(Dispatchers.Default) { SessionPushNotifications.removeStale(context, serverKey, read, waiting) }
                 },
             )
         }
-        override val testValue = DeliveredNotificationsClient(removeAll = {}, removeNeedsInput = {}, removeStale = { _, _, _ -> })
+        override val testValue = DeliveredNotificationsClient(removeAll = { _, _ -> }, removeNeedsInput = { _, _ -> }, removeStale = { _, _, _ -> })
     }
 }
 

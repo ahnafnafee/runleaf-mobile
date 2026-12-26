@@ -129,7 +129,7 @@ class SessionNotificationsClient(
     /** Drops a removed server's ref, callback and choice (by persistence ID). */
     val forget: suspend (String) -> Unit = {},
     /** Tells notifications which session is on screen so its own don't show. */
-    val setVisibleSession: (shown: Boolean, sessionID: String?) -> Unit = { _, _ -> },
+    val setVisibleSession: (shown: Boolean, destination: NotificationDestination?) -> Unit = { _, _ -> },
 ) {
     companion object Key : DependencyKey<SessionNotificationsClient> {
         override val liveValue: SessionNotificationsClient by lazy {
@@ -141,12 +141,7 @@ class SessionNotificationsClient(
                 isOffered = { SessionNotifications.shared.isOffered(it) },
                 syncMuted = { SessionNotifications.shared.syncMuted(it) },
                 forget = { SessionNotifications.shared.forget(it) },
-                setVisibleSession = { shown, sessionID ->
-                    val id = if (shown) sessionID else null
-                    if (shown || SessionNotifications.shared.visibleSessionID == sessionID) {
-                        SessionNotifications.shared.visibleSessionID = id
-                    }
-                },
+                setVisibleSession = { shown, destination -> SessionNotifications.shared.setVisibleSession(shown, destination) },
             )
         }
         override val testValue = SessionNotificationsClient(isAvailable = true)
@@ -167,9 +162,16 @@ class SessionNotificationsClient(
  */
 class SessionNotifications internal constructor(private val tokens: PushTokenProvider) {
     /** The session on screen while the app is in the foreground. Its notifications aren't shown. */
-    @Volatile var visibleSessionID: String? = null
+    @Volatile private var visibleSession: NotificationDestination? = null
 
-    fun isOnScreen(sessionID: String?): Boolean = sessionID != null && sessionID == visibleSessionID
+    internal fun setVisibleSession(shown: Boolean, destination: NotificationDestination?) {
+        if (shown || visibleSession == destination) visibleSession = if (shown) destination else null
+    }
+
+    fun isOnScreen(ref: String, sessionID: String?): Boolean {
+        val visible = visibleSession ?: return false
+        return visible.sessionID == sessionID && savedRef(visible.serverKey) == ref
+    }
 
     @Volatile private var confirmedToken: String? = null
     private val lock = Any()

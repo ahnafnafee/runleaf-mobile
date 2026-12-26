@@ -15,6 +15,7 @@ import ai.opencode.feature.drawer.HomeFeature.Action
 import ai.opencode.feature.drawer.HomeFeature.State
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.settings.HomeSettingsFeature
+import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
@@ -49,8 +50,22 @@ internal fun HomeFeature.core(state: State, action: Action): Reduced<State, Acti
         else -> false
     }
     if (persists) s = s.persistingSnapshot(dependency(HomeSnapshotDate).now())
+    val preference = when (action) {
+        is Action.Settings -> action.action
+        is Action.SettingsScreen -> {
+            val presented = (action.action as? PresentationAction.Presented)?.action
+            (presented as? SettingsFeature.Action.Settings)?.action
+        }
+        else -> null
+    } as? HomeSettingsFeature.Action.SessionListServerShownChanged
+    if (preference != null && !preference.on) {
+        s = s.copy(otherServerReads = s.otherServerReads - preference.serverID)
+        if (s.drawerProjectServer?.persistenceID == preference.serverID) {
+            s = s.copy(drawerProject = null, drawerProjectServer = null)
+        }
+    }
     val readsOtherServers = action == Action.Task || action == Action.SceneBecameActive ||
-        action is Action.SessionDrawerArrived && action.isOpen
+        action is Action.SessionDrawerArrived && action.isOpen || preference?.on == true
     val stale = if (readsOtherServers) otherServersToRead(s) else emptyList()
     if (stale.isEmpty()) return Reduced(s, reduced.effect)
     val now = dependency(HomeSnapshotDate).now()
@@ -60,14 +75,16 @@ internal fun HomeFeature.core(state: State, action: Action): Reduced<State, Acti
 
 /** Session List Options: the other saved servers the list shows whose sessions weren't just read or asked for. */
 private fun otherServersToRead(state: State): List<OpenCodeServer> {
-    if (!dependency(ExperimentalFeatures)(ExperimentalFeature.sessionList)) return emptyList()
-    val hidden = shared(SharedKeys.sessionListHiddenServerIDs).value
+    val included = shared(SharedKeys.sessionListIncludedServerIDs).value
+    if (included.isEmpty()) return emptyList()
+    val features = dependency(ExperimentalFeatures)
+    if (!features(ExperimentalFeature.sessionList) || features(ExperimentalFeature.inboxSidebar)) return emptyList()
     val cached = shared(ServerSharedKeys.cachedHomeSnapshots).value
     val now = dependency(HomeSnapshotDate).now()
     return shared(ServerSharedKeys.savedServers).value.filter { server ->
         val id = server.persistenceID
         val last = listOfNotNull(cached[id]?.capturedAt, state.otherServerReads[id]).maxOrNull()
-        id != state.server.persistenceID && id !in hidden &&
+        id != state.server.persistenceID && id in included &&
             (last == null || JavaDuration.between(last, now).seconds >= HomeFeature.otherServersFreshSeconds)
     }
 }

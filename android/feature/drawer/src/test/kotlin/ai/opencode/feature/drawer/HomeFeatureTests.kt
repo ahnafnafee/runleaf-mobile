@@ -134,8 +134,8 @@ class HomeFeatureTests {
             this[Clock] = ImmediateClock()
             this[DateClient] = DateClient.constant(Instant.ofEpochSecond(100))
             this[DeliveredNotificationsClient] = DeliveredNotificationsClient(
-                removeAll = {},
-                removeNeedsInput = {},
+                removeAll = { _, _ -> },
+                removeNeedsInput = { _, _ -> },
                 removeStale = { serverKey, read, waiting -> stale.append(Triple(serverKey, read, waiting)) },
             )
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(

@@ -171,6 +171,7 @@ private fun HomeLayout(
     val catchUp by store.observe { it.catchUp }
     val isSidebarShown by store.observe { it.isSidebarShown }
     val previewRevision by store.observe { it.previewRevision }
+    val serverID by store.observe { it.server.persistenceID }
     val selectedSessionID by store.observe { it.sessionDetail?.session?.id }
     // A subagent or a web page pushed over the session: its back gesture has the drag.
     val pushed by store.observe { it.subagentStack.isNotEmpty() || it.sessionDetail?.browser?.pageID != null }
@@ -246,11 +247,13 @@ private fun HomeLayout(
         isSheetPresented = settingsShown || sheetPresented,
         content = {
             ai.opencode.feature.composer.OpenCodeSheetPane(ComposerTunables.horizontalMargin.dp, Modifier.fillMaxSize()) {
-                HomeSessionStack(store, view, usesSidebar, onCatchUpOpen = {
-                    controller.captureCardThen {
-                        if (store.state.catchUp != null) store.send(HomeFeature.Action.catchUpOpenTapped)
-                    }
-                })
+                key(serverID) {
+                    HomeSessionStack(store, view, usesSidebar, onCatchUpOpen = {
+                        controller.captureCardThen {
+                            if (store.state.catchUp != null) store.send(HomeFeature.Action.catchUpOpenTapped)
+                        }
+                    })
+                }
             }
         },
         // The drawer's panel; Home hosts the delete confirmation. The drawer's selection reaches
@@ -664,6 +667,9 @@ internal fun HomeLifecycle(store: StoreOf<HomeFeature.State, HomeFeature.Action>
         val previous = firstServer.value
         firstServer.value = serverID
         if (previous == null || previous == serverID) return@LaunchedEffect
+        view.selection.clear()
+        view.chosenSessionID = null
+        view.showsArchived = false
         view.cancelPinDrag()
         view.endSearch()
     }

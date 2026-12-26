@@ -487,7 +487,7 @@ fun DrawerListView(
                     }
                     is DrawerListItem.Session -> {
                         val row = current.rows[item.id] ?: return@itemsIndexed
-                        val rowActions = remember(row.session.id, row.unread, row.isPinnedSection, row.remote, row.server) {
+                        val rowActions = remember(row.rowID, row.unread, row.isPinnedSection, row.remote, row.server) {
                             rowActions(row, store, pinDrag, liftedID, listState, { currentActions }, ::beginPinDrag)
                         }
                         DrawerListSessionCell(
@@ -536,7 +536,7 @@ private fun rowActions(
     val unread = row.unread
     return DrawerListRowActions(
         select = { if (row.remote) actions().selectOnServer(row.server, id) else actions().select(id) },
-        pressed = { store.send(HomeFeature.Action.DrawerRowPressed(id)) },
+        pressed = { if (!row.remote) store.send(HomeFeature.Action.DrawerRowPressed(id)) },
         held = { actions().held(id) },
         isListMoving = { listState.isScrollInProgress },
         beginDrag = { y -> beginPinDrag(id, y) },
@@ -550,7 +550,7 @@ private fun rowActions(
             // A drag that never began (no list to move) leaves no lift behind.
             if (pinDrag.draggingID == null) liftedID.value = null
         },
-        dismantled = { if (pinDrag.activeSessionID == id) pinDrag.cancelDrag() },
+        dismantled = { if (pinDrag.activeSessionID == row.rowID) pinDrag.cancelDrag() },
         lifted = { liftedID.value = it },
         togglePin = { store.send(HomeFeature.Action.TogglePin(id)) },
         toggleRead = { store.send(if (unread) HomeFeature.Action.MarkRead(id) else HomeFeature.Action.MarkUnread(id)) },

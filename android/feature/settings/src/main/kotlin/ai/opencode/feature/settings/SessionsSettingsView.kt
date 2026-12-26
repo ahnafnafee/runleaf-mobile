@@ -57,7 +57,8 @@ fun SessionsSettingsView(store: SettingsStore) {
     val sessionListHeader = stringResource(R.string.settings_sessions_list_header)
     val openSessionsFooter = stringResource(R.string.settings_sessions_open_sessions_footer)
     val savedServers by remember { shared(ServerSharedKeys.savedServers).flow }.collectAsState()
-    val hiddenServerIDs by remember { shared(SharedKeys.sessionListHiddenServerIDs).flow }.collectAsState()
+    val includedServerIDs by remember { shared(SharedKeys.sessionListIncludedServerIDs).flow }.collectAsState()
+    val inboxSidebar by remember { shared(ExperimentalFeature.inboxSidebar.key).flow }.collectAsState()
     val currentServerID by store.observe { it.server?.persistenceID }
     val serversHeader = stringResource(R.string.settings_sessions_servers_header)
     val serversFooter = stringResource(R.string.settings_sessions_servers_footer)
@@ -124,14 +125,15 @@ fun SessionsSettingsView(store: SettingsStore) {
                     onCheckedChange = { send(HomeSettingsFeature.Action.SessionListShowsOpenChanged(it)) },
                 )
             }
-            if (savedServers.size > 1) {
-                settingsSection(key = "session-list-servers", header = serversHeader, footer = footerText(serversFooter)) {
+            if (savedServers.size > 1 && !ExperimentalFeature.inboxSidebar.isActive(inboxSidebar)) {
+                val includesOthers = savedServers.any { it.persistenceID != currentServerID && it.persistenceID in includedServerIDs }
+                settingsSection(key = "session-list-servers", header = serversHeader, footer = if (includesOthers) footerText(serversFooter) else null) {
                     val shownServers = if (showsAllServers) savedServers else savedServers.take(FOLDED_SERVER_ROWS)
                     for (server in shownServers) {
                         val id = server.persistenceID
                         SettingsToggleRow(
                             server.friendlyName(among = savedServers),
-                            checked = id == currentServerID || id !in hiddenServerIDs,
+                            checked = id == currentServerID || id in includedServerIDs,
                             onCheckedChange = { send(HomeSettingsFeature.Action.SessionListServerShownChanged(id, it)) },
                             enabled = id != currentServerID,
                         )

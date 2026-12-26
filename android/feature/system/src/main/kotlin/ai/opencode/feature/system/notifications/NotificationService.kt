@@ -32,8 +32,9 @@ object SessionPushNotifications {
      * Every notification for these sessions, or only their needs-input ones once the request is
      * answered. The drawer's `DeliveredNotificationsClient` calls this.
      */
-    fun remove(context: Context, sessionIDs: Set<String>, needsInputOnly: Boolean) {
+    fun remove(context: Context, serverKey: String, sessionIDs: Set<String>, needsInputOnly: Boolean) {
         if (sessionIDs.isEmpty()) return
+        val ref = SessionNotifications.shared.savedRef(serverKey) ?: return
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
         val keys = HashSet<String>()
         for (notification in manager.activeNotifications) {
@@ -41,11 +42,14 @@ object SessionPushNotifications {
             val key = notification.tag ?: continue
             val extras = notification.notification.extras
             if (needsInputOnly && extras.getString(EXTRA_STATUS) !in needsInputStatuses) continue
-            if (extras.getString(EXTRA_SESSION) !in sessionIDs) continue
+            if (!matchesSession(ref, key, extras.getString(EXTRA_SESSION), sessionIDs)) continue
             keys.add(key)
         }
         PushNotifications.cancel(context, keys)
     }
+
+    internal fun matchesSession(ref: String, tag: String, sessionID: String?, sessionIDs: Set<String>): Boolean =
+        tag.startsWith("$ref:") && sessionID in sessionIDs
 
     /**
      * This server's notifications its fresh session list has settled: a needs-input one whose

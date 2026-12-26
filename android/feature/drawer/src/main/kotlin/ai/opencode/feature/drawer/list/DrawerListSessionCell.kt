@@ -146,10 +146,10 @@ fun DrawerListSessionCell(
 ) {
     val colors = OpenCodeTheme.colors
     val density = LocalDensity.current
-    val hold = remember(row.session.id) { DrawerRowHoldState() }
+    val hold = remember(row.rowID) { DrawerRowHoldState() }
     val currentActions by rememberUpdatedState(actions)
-    val key = remember(row.session.id) { DrawerPinDrag.ItemKey.Row(row.session.id) }
-    val rowCoordinates = remember(row.session.id) { arrayOfNulls<LayoutCoordinates>(1) }
+    val key = remember(row.rowID) { DrawerPinDrag.ItemKey.Row(row.rowID) }
+    val rowCoordinates = remember(row.rowID) { arrayOfNulls<LayoutCoordinates>(1) }
     val selectedText = stringResource(R.string.drawer_row_selected)
     val notSelectedText = stringResource(R.string.drawer_row_not_selected)
     val selectLabel = stringResource(R.string.drawer_row_select_action)
@@ -167,7 +167,7 @@ fun DrawerListSessionCell(
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     // A row leaving the list mid-drag or mid-landing ends it.
-    DisposableEffect(row.session.id) {
+    DisposableEffect(row.rowID) {
         onDispose { currentActions.dismantled() }
     }
 
@@ -190,9 +190,9 @@ fun DrawerListSessionCell(
 
     // The dot and the ring arrive on `MotionRole.MicroIn` and leave on its exit, cross-fading under
     // Reduce Motion, for the same session; another row's arrives in place.
-    val previousID = remember { arrayOf(row.session.id) }
-    val animateStatus = previousID[0] == row.session.id
-    previousID[0] = row.session.id
+    val previousID = remember { arrayOf(row.rowID) }
+    val animateStatus = previousID[0] == row.rowID
+    previousID[0] = row.rowID
     val statusPhase = if (hasStatus) MotionPhase.Enter else MotionPhase.Exit
     val statusSpec = if (animateStatus) MotionRole.MicroIn.animation<Float>(statusPhase, row.reducedMotion) else snap()
     val ringAlpha by animateFloatAsState(if (row.indicator == Indicator.running) 1f else 0f, statusSpec, label = "ring")
@@ -314,7 +314,7 @@ fun DrawerListSessionCell(
                 }
                 .drawerRowInteraction(
                     interaction = DrawerRowInteraction(
-                        sessionID = row.session.id,
+                        sessionID = row.rowID,
                         reorderable = row.unsent == null && row.draggable,
                         holdable = row.unsent == null && !row.remote,
                         isPinnedSection = row.isPinnedSection,
