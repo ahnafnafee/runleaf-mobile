@@ -128,7 +128,7 @@ object DrawerListSessionCell {
     /** The status slot (ring or dot). */
     val indicatorSize: Dp = 18.dp
 
-    val railWidth: Dp = 2.dp
+    val railWidth: Dp = 1.dp
     val railStart: Dp get() = DrawerMetrics.leadingEdge + (DrawerTunables.projectIconSize - railWidth) / 2
     val groupedRowEdge: Dp get() = DrawerMetrics.rowEdge + DrawerTunables.projectIconSize + DrawerTunables.projectIconGap
     val actionInset: Dp get() = DrawerMetrics.rowEdge + DrawerMetrics.trailingInset + (indicatorSize - OpenCodeMinTapTarget) / 2
@@ -163,7 +163,7 @@ fun DrawerListSessionCell(
     val closeLabel = stringResource(CoreR.string.common_close)
     val closes = row.closable && row.checked == null
     val closeInset = if (closes) 25.dp else 0.dp
-    val rail = if (row.grouped) projectGroupTint(row.project, colors.isDark).copy(alpha = 0.8f) else null
+    val rail = if (row.grouped) projectGroupTint(row.project, colors.isDark) else null
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     // A row leaving the list mid-drag or mid-landing ends it.

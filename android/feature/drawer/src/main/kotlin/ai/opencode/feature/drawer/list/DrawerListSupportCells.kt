@@ -3,6 +3,7 @@ package ai.opencode.feature.drawer.list
 import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
 import ai.opencode.core.ui.OpenCodeMinTapTarget
+import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.feature.drawer.icons.ProjectAvatarPalette
 import ai.opencode.feature.drawer.style.drawerCanvas
 import ai.opencode.core.R as CoreR
@@ -367,7 +368,7 @@ private fun Modifier.blockingTouches(): Modifier = pointerInput(Unit) {
 
 internal fun projectGroupTint(project: OpenCodeProject?, isDark: Boolean): Color {
     val palette = ProjectAvatarPalette.resolve(project?.icon?.color, isDark)
-    return if (isDark) palette.border else palette.background
+    return (if (isDark) palette.border else palette.background).copy(alpha = if (isDark) 0.32f else 0.22f)
 }
 
 internal fun Modifier.projectRail(tint: Color?): Modifier = if (tint == null) this else drawBehind {
@@ -392,7 +393,7 @@ fun DrawerListProjectHeaderCell(
     Row(
         modifier
             .fillMaxWidth()
-            .padding(top = if (isScope) 14.dp else 4.dp, end = DrawerListSessionCell.actionInset),
+            .padding(top = if (isScope) 14.dp else 8.dp, end = DrawerListSessionCell.actionInset),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val disclosure = if (isScope) Modifier else Modifier
@@ -425,16 +426,36 @@ fun DrawerListProjectHeaderCell(
                     tint = colors.secondaryText,
                 )
             }
-            Column(Modifier.padding(start = if (isScope) 0.dp else DrawerTunables.projectIconGap, top = 4.dp, bottom = 4.dp)) {
-                Text(
-                    project.name,
-                    style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold),
-                    color = colors.text,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = if (isScope) Modifier.semantics { heading() } else Modifier,
-                )
-                if (serverLabel != null) DrawerListServerLabel(serverLabel, Modifier.fillMaxWidth())
+            Text(
+                project.name,
+                style = OpenCodeTextStyles.callout.copy(fontWeight = FontWeight.SemiBold),
+                color = colors.strongText,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .weight(1f, fill = false)
+                    .padding(start = if (isScope) 0.dp else DrawerTunables.projectIconGap)
+                    .then(if (isScope) Modifier.semantics { heading() } else Modifier),
+            )
+            if (serverLabel != null) {
+                Row(
+                    Modifier
+                        .padding(start = 8.dp)
+                        .widthIn(max = 108.dp)
+                        .background(colors.text.copy(alpha = if (colors.isDark) 0.10f else 0.06f), RoundedCornerShape(OpenCodeRadius.sm))
+                        .padding(horizontal = 6.dp, vertical = 3.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    OpenCodeIcon(SFSymbol.Desktopcomputer, contentDescription = null, size = 14.dp, tint = colors.secondaryText)
+                    Text(
+                        serverLabel,
+                        style = OpenCodeTextStyles.caption1.copy(fontWeight = FontWeight.Medium),
+                        color = colors.secondaryText,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
         if (onNewSession != null) {
@@ -468,7 +489,7 @@ fun DrawerListServerLabel(name: String, modifier: Modifier = Modifier) {
 @Composable
 fun DrawerListShowAllRow(project: OpenCodeProject, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = OpenCodeTheme.colors
-    val rail = projectGroupTint(project, colors.isDark).copy(alpha = 0.8f)
+    val rail = projectGroupTint(project, colors.isDark)
     Row(
         modifier
             .fillMaxWidth()

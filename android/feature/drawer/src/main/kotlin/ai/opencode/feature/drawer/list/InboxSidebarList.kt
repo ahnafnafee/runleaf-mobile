@@ -248,7 +248,7 @@ internal fun InboxSidebarSessionRow(
         Modifier
             .fillMaxWidth()
             .background(openTint)
-            .projectRail(if (grouped) projectGroupTint(row.group, colors.isDark).copy(alpha = 0.8f) else null)
+            .projectRail(if (grouped) projectGroupTint(row.group, colors.isDark) else null)
             .drawBehind {
                 val tintAlpha = checkedTintAlpha()
                 if (tintAlpha > 0f) drawRect(checkedTint.copy(alpha = checkedTint.alpha * tintAlpha))
