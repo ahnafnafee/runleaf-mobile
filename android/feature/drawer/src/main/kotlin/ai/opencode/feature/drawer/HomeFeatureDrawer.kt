@@ -155,6 +155,11 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
             return Reduced(state.leavingCatchUp().openingDraft(directory = action.directory, reason = "you tapped a project's New Session"))
         }
 
+        is Action.DrawerProjectToggled -> {
+            val key = action.serverID to action.projectID
+            val collapsed = state.collapsedDrawerProjects
+            return Reduced(state.copy(collapsedDrawerProjects = if (key in collapsed) collapsed - key else collapsed + key))
+        }
         is Action.DrawerProjectChanged ->
             return Reduced(state.copy(drawerProject = action.project, drawerProjectServer = action.server))
 

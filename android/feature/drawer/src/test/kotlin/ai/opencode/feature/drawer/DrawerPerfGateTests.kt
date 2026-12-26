@@ -265,6 +265,37 @@ class DrawerPerfGateTests {
         )
     }
 
+    @Test fun projectDisclosureIsIndependentByHostAndDoesNotHideOpenOrScopedSessions() {
+        val other = OpenCodeServer(url = "http://localhost:10", username = "", password = "")
+        val alpha = OpenCodeProject(id = "pa", name = "Alpha", directory = "/a")
+        val local = (1..5).map { session("a$it", updated = it.toLong(), project = "pa", directory = "/a") }
+        val remote = session("r", updated = 9, project = "pa", directory = "/a")
+        val snapshot = OpenCodeHomeSnapshot(listOf(alpha), listOf(remote), emptySet())
+        val options = DrawerSessionListOptions(
+            showsOpen = true, grouping = SessionListGrouping.Project,
+            otherServers = listOf(DrawerOtherServer(other, snapshot)),
+        )
+        val state = home(local, listOf(alpha)).copy(openSessionKeys = keys("a1"))
+        val feature = HomeFeature()
+        val toggle = HomeFeature.Action.DrawerProjectToggled(server.persistenceID, alpha.id)
+        val folded = feature.reduceDrawer(state, toggle).state
+        val remoteHeader = "project-${other.persistenceID}|pa"
+        assertEquals(
+            listOf("header-Open", "session-a1", remoteHeader, "session-r", "project-pa"),
+            sessionKeys(build(folded, options)),
+        )
+        val both = feature.reduceDrawer(folded, HomeFeature.Action.DrawerProjectToggled(other.persistenceID, alpha.id)).state
+        assertEquals(listOf(remoteHeader, "project-pa"), sessionKeys(build(both.copy(openSessionKeys = emptyList()), options)))
+        assertEquals(
+            listOf("project-pa", "session-a5", "session-a4", "session-a3", "session-a2", "session-a1"),
+            sessionKeys(build(both.copy(drawerProject = alpha), options)),
+        )
+        assertEquals(
+            listOf("header-Open", "session-a1", remoteHeader, "project-pa", "session-a5", "session-a4", "session-a3", "show-all-pa"),
+            sessionKeys(build(feature.reduceDrawer(both, toggle).state, options)),
+        )
+    }
+
     @Test fun sessionListGroupsByProjectAndNarrowsToOne() {
         val alpha = OpenCodeProject(id = "pa", name = "Alpha", directory = "/a")
         val beta = OpenCodeProject(id = "pb", name = "Beta", directory = "/b")

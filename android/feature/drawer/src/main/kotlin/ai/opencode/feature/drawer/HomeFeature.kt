@@ -140,6 +140,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val drawerProject: OpenCodeProject? = null,
         /** The other saved server [drawerProject] belongs to; null for this server's. */
         val drawerProjectServer: OpenCodeServer? = null,
+        val collapsedDrawerProjects: Set<Pair<String, String>> = emptySet(),
         val otherServerReads: Map<String, Instant> = emptyMap(),
         /** Mirror of `SharedKeys.lastViewedSessionIDs`. */
         val lastViewedSessionIDs: Map<String, String> = emptyMap(),
@@ -702,6 +703,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class TogglePin(val sessionID: String) : Action
         /** Session List Options: the close button of a row in Open. */
         data class OpenSessionClosed(val sessionID: String, val server: OpenCodeServer) : Action
+        data class DrawerProjectToggled(val serverID: String, val projectID: String) : Action
         /** Session List Options: a project's Show All, or back to every project (null). */
         data class DrawerProjectChanged(val project: OpenCodeProject?, val server: OpenCodeServer? = null) : Action
         /** Session List Options: another saved server's sessions, read for the list. */

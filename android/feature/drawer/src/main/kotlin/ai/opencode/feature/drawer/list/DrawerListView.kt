@@ -475,6 +475,8 @@ fun DrawerListView(
                             project = group.project,
                             serverLabel = group.serverLabel,
                             isScope = item.isScope,
+                            collapsed = item.collapsed,
+                            onToggle = { store.send(HomeFeature.Action.DrawerProjectToggled(group.server.persistenceID, group.project.id)) },
                             onBack = { store.send(HomeFeature.Action.DrawerProjectChanged(null)) },
                             onNewSession = directory?.let { { currentActions.newSessionInProject(it) } },
                         )

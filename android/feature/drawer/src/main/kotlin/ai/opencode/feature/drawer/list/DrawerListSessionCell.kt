@@ -5,6 +5,7 @@ import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.ui.AccessibilityFocusRequest
 import ai.opencode.core.ui.OpenCodeIcon
+import ai.opencode.core.ui.OpenCodeMinTapTarget
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
@@ -127,12 +128,10 @@ object DrawerListSessionCell {
     /** The status slot (ring or dot). */
     val indicatorSize: Dp = 18.dp
 
-    /** Session List Options: where a project's rail starts, from the list's edge, and its width. */
-    val railStart: Dp = 27.dp
     val railWidth: Dp = 2.dp
-
-    /** Session List Options: from the list's edge to a row under a project. */
-    val groupedRowEdge: Dp = 35.dp
+    val railStart: Dp get() = DrawerMetrics.leadingEdge + (DrawerTunables.projectIconSize - railWidth) / 2
+    val groupedRowEdge: Dp get() = DrawerMetrics.rowEdge + DrawerTunables.projectIconSize + DrawerTunables.projectIconGap
+    val actionInset: Dp get() = DrawerMetrics.rowEdge + DrawerMetrics.trailingInset + (indicatorSize - OpenCodeMinTapTarget) / 2
 }
 
 @Composable
@@ -280,17 +279,7 @@ fun DrawerListSessionCell(
                     blendMode = BlendMode.DstIn,
                 )
             }
-            .drawBehind {
-                if (rail == null) return@drawBehind
-                val railWidth = DrawerListSessionCell.railWidth.toPx()
-                val railStart = DrawerListSessionCell.railStart.toPx()
-                val railX = if (layoutDirection == LayoutDirection.Rtl) size.width - railStart - railWidth else railStart
-                drawRect(
-                    rail,
-                    topLeft = Offset(railX, 0f),
-                    size = Size(railWidth, size.height),
-                )
-            }
+            .projectRail(rail)
             .padding(
                 start = if (row.grouped) DrawerListSessionCell.groupedRowEdge else rowEdge,
                 end = rowEdge,
@@ -402,16 +391,17 @@ fun DrawerListSessionCell(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     // The check takes the project tile's place while the drawer selects.
+                    val tile = row.project.takeUnless { row.grouped }
                     val side = DrawerListProjectTile.side(DrawerTunables.projectIconSize, density.fontScale)
                     SelectionLead(
                         checked = row.checked,
-                        restWidth = if (row.project != null) side + DrawerTunables.projectIconGap else 0.dp,
+                        restWidth = if (tile != null) side + DrawerTunables.projectIconGap else 0.dp,
                         selectWidth = side + DrawerTunables.projectIconGap,
                         checkSize = 20.dp,
                     ) {
-                        if (row.project != null) {
+                        if (tile != null) {
                             DrawerListProjectTile(
-                                project = row.project,
+                                project = tile,
                                 server = row.server,
                                 muted = row.muted,
                                 side = side,

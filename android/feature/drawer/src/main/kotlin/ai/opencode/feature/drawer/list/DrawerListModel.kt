@@ -47,7 +47,7 @@ sealed interface DrawerListItem {
     /** Server Flow: a switch went back on its own. */
     data object ServerNote : DrawerListItem
     /** Session List Options: a project over its sessions, or over the whole list while it shows only that project. */
-    data class ProjectHeader(val projectID: String, val isScope: Boolean = false) : DrawerListItem
+    data class ProjectHeader(val projectID: String, val isScope: Boolean = false, val collapsed: Boolean = false) : DrawerListItem
     /** Session List Options: under a project's first sessions while it has more. */
     data class ShowAll(val projectID: String) : DrawerListItem
 
@@ -436,7 +436,10 @@ data class DrawerListModel(
                     }
                     for ((groupID, group) in groups) {
                         if (group.isEmpty()) continue
-                        recentItems += DrawerListItem.ProjectHeader(groupID)
+                        val owner = projects.getValue(groupID)
+                        val collapsed = (owner.server.persistenceID to owner.project.id) in state.collapsedDrawerProjects
+                        recentItems += DrawerListItem.ProjectHeader(groupID, collapsed = collapsed)
+                        if (collapsed) continue
                         for (row in group.take(projectGroupSize)) {
                             rows[row.session.id] = row.copy(grouped = true)
                             recentItems += DrawerListItem.Session(row.session.id)
@@ -445,7 +448,7 @@ data class DrawerListModel(
                         if (group.size > projectGroupSize || unread) recentItems += DrawerListItem.ShowAll(groupID)
                     }
                 }
-                val isEmpty = if (scope != null) history.isEmpty() else rows.isEmpty()
+                val isEmpty = history.isEmpty() && (scope != null || rows.isEmpty())
                 if (isEmpty && state.hasConnected && state.drawerListFooter == null) recentItems += DrawerListItem.Empty
             } else if (recents.isNotEmpty() || unsentRows.isNotEmpty()) {
                 recentItems += header(DrawerSectionHeaderKind.Recents, follows = pinned.isNotEmpty() || showsShortcuts)

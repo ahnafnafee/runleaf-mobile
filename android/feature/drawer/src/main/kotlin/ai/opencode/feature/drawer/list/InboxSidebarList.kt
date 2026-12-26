@@ -20,6 +20,7 @@ import ai.opencode.feature.drawer.byProject
 import ai.opencode.feature.drawer.catchUpSessions
 import ai.opencode.feature.drawer.inboxSidebarRows
 import ai.opencode.feature.drawer.style.DrawerHeaderScrollState
+import ai.opencode.feature.drawer.style.DrawerMetrics
 import ai.opencode.feature.drawer.style.DrawerTunables
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -116,7 +117,9 @@ internal fun InboxSidebarList(
     }
     val grouping by remember { shared(SharedKeys.sessionListGrouping).flow }.collectAsState()
     val searching by store.observe { it.search.isNotEmpty() }
-    var expanded by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    val serverID by store.observe { it.server.persistenceID }
+    val collapsed by store.observe { it.collapsedDrawerProjects }
+    var showingAll by rememberSaveable(serverID) { mutableStateOf(emptyList<String>()) }
     val listState = rememberLazyListState()
     // As in DrawerListView: a list resting at its top stays there when a row arrives above the
     // first one (Catch Up, a session that just got busy), without cancelling an active scroll.
@@ -144,6 +147,7 @@ internal fun InboxSidebarList(
         }
     }
     val colors = OpenCodeTheme.colors
+    val grouped = grouping == SessionListGrouping.Project && !searching
     Box(modifier) {
         LazyColumn(state = listState, contentPadding = contentPadding, modifier = Modifier.fillMaxSize()) {
             if (catchUpCount > 0) {
@@ -174,6 +178,7 @@ internal fun InboxSidebarList(
             val sessions: LazyListScope.(List<InboxSidebarRow>) -> Unit = { shown -> items(shown, key = { it.id }) { row ->
                 InboxSidebarSessionRow(
                     row = row,
+                    grouped = grouped,
                     now = now,
                     selected = row.id == selectedSessionID,
                     checked = if (checkedIDs.isEmpty()) null else row.id in checkedIDs,
@@ -181,17 +186,22 @@ internal fun InboxSidebarList(
                     held = { held(row.id) },
                 )
             } }
-            if (grouping != SessionListGrouping.Project || searching) {
+            if (!grouped) {
                 sessions(rows)
             } else for ((project, listed) in rows.byProject()) {
-                item(key = "project-${project.id}") {
-                    DrawerListProjectHeaderCell(project, serverLabel = null, isScope = false, onBack = {}, onNewSession = { newSession(project.directory) })
+                val hidden = (serverID to project.id) in collapsed
+                item(key = "project-$serverID|${project.id}") {
+                    DrawerListProjectHeaderCell(
+                        project, serverLabel = null, isScope = false, collapsed = hidden,
+                        onToggle = { store.send(HomeFeature.Action.DrawerProjectToggled(serverID, project.id)) },
+                        onBack = {}, onNewSession = { newSession(project.directory) },
+                    )
                 }
-                // The header names the project, so its rows don't.
-                val shown = if (project.id in expanded) listed else listed.take(DrawerListModel.projectGroupSize)
+                if (hidden) continue
+                val shown = if (project.id in showingAll) listed else listed.take(DrawerListModel.projectGroupSize)
                 sessions(shown.map { it.copy(project = null) })
-                if (shown.size < listed.size) item(key = "show-all-${project.id}") {
-                    DrawerListShowAllRow(project, onClick = { expanded = expanded + project.id })
+                if (shown.size < listed.size) item(key = "show-all-$serverID|${project.id}") {
+                    DrawerListShowAllRow(project, onClick = { showingAll = showingAll + project.id })
                 }
             }
         }
@@ -221,6 +231,7 @@ internal fun InboxSidebarSessionRow(
     checked: Boolean?,
     select: () -> Unit,
     held: () -> Unit,
+    grouped: Boolean = false,
 ) {
     val colors = OpenCodeTheme.colors
     val hold = remember(row.id) { DrawerRowHoldState() }
@@ -237,6 +248,7 @@ internal fun InboxSidebarSessionRow(
         Modifier
             .fillMaxWidth()
             .background(openTint)
+            .projectRail(if (grouped) projectGroupTint(row.group, colors.isDark).copy(alpha = 0.8f) else null)
             .drawBehind {
                 val tintAlpha = checkedTintAlpha()
                 if (tintAlpha > 0f) drawRect(checkedTint.copy(alpha = checkedTint.alpha * tintAlpha))
@@ -265,13 +277,13 @@ internal fun InboxSidebarSessionRow(
                 }
             },
     ) {
-        InboxSidebarRowView(row, now, checked)
+        InboxSidebarRowView(row, now, checked, grouped)
     }
 }
 
 /** Dot, title and age, project, then what the session needs. */
 @Composable
-internal fun InboxSidebarRowView(row: InboxSidebarRow, now: Instant, checked: Boolean?) {
+internal fun InboxSidebarRowView(row: InboxSidebarRow, now: Instant, checked: Boolean?, grouped: Boolean = false) {
     val colors = OpenCodeTheme.colors
     val age = InboxSidebarRow.age(row.updatedAt, now)
     val needsInputText = stringResource(R.string.drawer_inbox_needs_input)
@@ -291,22 +303,27 @@ internal fun InboxSidebarRowView(row: InboxSidebarRow, now: Instant, checked: Bo
     Row(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = InboxSidebarMetrics.edge, vertical = 10.dp)
+            .padding(
+                start = if (grouped) DrawerMetrics.leadingEdge else InboxSidebarMetrics.edge,
+                end = InboxSidebarMetrics.edge, top = 10.dp, bottom = 10.dp,
+            )
             .clearAndSetSemantics {
                 contentDescription = row.title
                 stateDescription = description
             },
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(if (grouped) DrawerTunables.projectIconGap else 8.dp),
     ) {
         // The check takes the unread dot's place while the drawer selects.
         SelectionLead(
             checked = checked,
-            restWidth = 8.dp,
-            selectWidth = 18.dp,
+            restWidth = if (grouped) DrawerTunables.projectIconSize else 8.dp,
+            selectWidth = if (grouped) DrawerTunables.projectIconSize else 18.dp,
             checkSize = 18.dp,
             modifier = Modifier.padding(top = 2.dp).height(18.dp),
         ) {
-            Box(Modifier.size(8.dp).background(if (row.unread) colors.signal else Color.Transparent, CircleShape))
+            Box(Modifier.width(if (grouped) DrawerTunables.projectIconSize else 8.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(8.dp).background(if (row.unread) colors.signal else Color.Transparent, CircleShape))
+            }
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             // Text + Spacer(minLength: 8) + age. The title takes all the width the age leaves (a
