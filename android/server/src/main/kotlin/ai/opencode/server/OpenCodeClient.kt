@@ -79,6 +79,7 @@ import ai.opencode.server.live.requestCancelJob
 import ai.opencode.server.live.requestGenerate
 import ai.opencode.server.live.requestGoal
 import ai.opencode.server.live.requestSwitchAgent
+import ai.opencode.server.live.requestNoteModel
 import ai.opencode.server.live.requestSwitchModel
 import ai.opencode.server.live.requestTranscript
 import ai.opencode.server.live.requestUnarchiveSession
@@ -196,6 +197,8 @@ data class OpenCodeClient(
     /** The folder the server was started in (`GET /api/location`); null when it doesn't say. */
     val defaultDirectory: suspend (server: OpenCodeServer) -> String?,
     val switchModel: suspend (server: OpenCodeServer, sessionID: String, model: OpenCodeModelRef) -> Unit,
+    /** Tells the computer about a pick as it's made, so a terminal on the same session follows it. The pick still waits for the next send. */
+    val noteModel: suspend (server: OpenCodeServer, sessionID: String, model: OpenCodeModelRef) -> Unit = { _, _, _ -> },
     val familyPendingRequests: suspend (server: OpenCodeServer, sessionIDs: List<String>, directory: String) -> OpenCodePendingRequests,
     val pendingInputs: suspend (server: OpenCodeServer, sessionID: String) -> List<OpenCodePendingInput>,
     /** Moves an undelivered message between steering and queued delivery. */
@@ -371,6 +374,7 @@ data class OpenCodeClient(
             listDirectory = ::requestListDirectory,
             defaultDirectory = ::requestDefaultDirectory,
             switchModel = ::requestSwitchModel,
+            noteModel = ::requestNoteModel,
             familyPendingRequests = ::requestFamilyPendingRequests,
             pendingInputs = ::requestPendingInputs,
             setPendingInputDelivery = ::requestSetPendingInputDelivery,

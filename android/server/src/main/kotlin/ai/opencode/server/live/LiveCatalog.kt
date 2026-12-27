@@ -171,6 +171,13 @@ internal suspend fun requestSwitchModel(server: OpenCodeServer, sessionID: Strin
     )
 }
 
+internal suspend fun requestNoteModel(server: OpenCodeServer, sessionID: String, model: OpenCodeModelRef) {
+    perform(
+        "/api/session/$sessionID/selection", method = "POST", body = encodedBody(ModelBody(model)),
+        idempotency = RequestIdempotency.Idempotent, server = server,
+    )
+}
+
 // Capabilities.
 
 internal fun pathComponent(value: String): String = percentEncodePath(value, keepSlash = false)

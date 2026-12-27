@@ -87,14 +87,14 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
         val variant = state.currentModel?.variant?.takeIf { it in model.variants }
         val ref = model.ref(variant)
         if (ref != state.currentModel) haptics.play(Haptic.selection)
-        Reduced(pick(ref, state).copy(activePicker = null))
+        applyPickNow(state, Reduced(pick(ref, state).copy(activePicker = null)))
     }
 
-    is Action.ModelPickedWithLevel -> Reduced(pickWithLevel(action.model, action.level, action.ticked, state))
+    is Action.ModelPickedWithLevel -> applyPickNow(state, Reduced(pickWithLevel(action.model, action.level, action.ticked, state)))
 
     is Action.ModelLevelPicked -> {
         val picker = state.activePicker
-        Reduced(pickWithLevel(action.model, action.level, ticked = false, state).copy(activePicker = picker))
+        applyPickNow(state, Reduced(pickWithLevel(action.model, action.level, ticked = false, state).copy(activePicker = picker)))
     }
 
     is Action.ModelRowLevelChanged -> Reduced(modelRowLevelChanged(action.model, action.level, state))
@@ -106,7 +106,7 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
             Reduced(state)
         } else {
             haptics.play(Haptic.selection)
-            Reduced(pick(OpenCodeModelRef(current.id, current.providerID, action.variant), state))
+            applyPickNow(state, Reduced(pick(OpenCodeModelRef(current.id, current.providerID, action.variant), state)))
         }
     }
 
@@ -478,6 +478,31 @@ internal fun SessionFeature.loadModelsIfNeeded(state: State): Reduced<State, Act
     if (state.models.isNotEmpty() || state.isLoadingModels) return Reduced(state)
     return reloadModels(state)
 }
+
+/**
+ * A pick on an existing session is announced to the computer at once, so a terminal on it follows.
+ * The pick itself still waits for the next send; the announcement changes nothing here.
+ */
+private fun SessionFeature.applyPickNow(before: State, reduced: Reduced<State, Action>): Reduced<State, Action> {
+    val next = reduced.state
+    val pick = next.pendingModel ?: return reduced
+    val session = next.session ?: return reduced
+    if (pick == before.pendingModel && next.currentModel == before.currentModel) return reduced
+    val client = openCodeClient
+    val server = next.server
+    val announce = Effect.run<Action> { _ ->
+        try {
+            client.noteModel(server, session.id, pick)
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            // An older computer or a dropped connection: the next send applies the pick anyway.
+        }
+    }.cancellable(PICK_NOW, cancelInFlight = true)
+    return Reduced(next, Effect.Merge(listOf(reduced.effect, announce)))
+}
+
+private const val PICK_NOW = "session.model.pick-now"
 
 /**
  * Starts or restarts a model catalog read for the picker, cancelling any earlier in-flight read so
