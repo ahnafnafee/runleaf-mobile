@@ -145,7 +145,7 @@ internal suspend fun requestModelCatalog(server: OpenCodeServer, directory: Stri
             try {
                 request<DataPayload<List<ProviderInfoPayload>>>(
                     "/api/provider", query = query, timeout = LOCATION_BOOT_TIMEOUT, retry = RetryPolicy.once, server = server,
-                ).data.associate { it.id to it.displayName }
+                ).data.associateBy { it.id }
             } catch (_: OpenCodeClientError) { emptyMap() }
         }
         val payload = request<DataPayload<List<ModelInfoPayload>>>("/api/model", query = query, timeout = LOCATION_BOOT_TIMEOUT, server = server)

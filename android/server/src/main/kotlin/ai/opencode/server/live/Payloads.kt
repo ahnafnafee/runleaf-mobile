@@ -221,7 +221,13 @@ internal data class SessionPayload(
 internal data class RevertPayload(val messageID: String)
 
 @Serializable
-internal data class ProviderInfoPayload(val id: String, val name: String? = null) {
+internal data class ProviderInfoPayload(
+    val id: String,
+    val name: String? = null,
+    /** What remains of the plan, ready to show; Runleaf's own field. */
+    val quota: String? = null,
+    val quotaLow: Boolean = false,
+) {
     val displayName: String?
         get() = name?.trim()?.takeUnless { it.isEmpty() || it == id || (id == "opencode" && it == "OpenCode Zen") }
 }
@@ -270,7 +276,7 @@ internal data class ModelInfoPayload(
         return major > 2 || major == 2 && (minor > 5 || minor == 5 && patch >= (if (responses) 2 else 1))
     }
 
-    fun model(version: String?, providerNames: Map<String, String?> = emptyMap()): OpenCodeModel =
+    fun model(version: String?, providers: Map<String, ProviderInfoPayload> = emptyMap()): OpenCodeModel =
         OpenCodeModel(
             modelID = modelID,
             providerID = providerID,
@@ -280,7 +286,9 @@ internal data class ModelInfoPayload(
             catalogID = id?.takeIf { it != modelID },
             variants = (variants ?: emptyList()).map { it.id }.filter { it != "default" },
             canonicalProviderID = canonical,
-            providerName = providerNames[providerID],
+            providerName = providers[providerID]?.displayName,
+            providerQuota = providers[providerID]?.quota?.takeIf { it.isNotBlank() },
+            providerQuotaLow = providers[providerID]?.quotaLow == true,
         )
 }
 

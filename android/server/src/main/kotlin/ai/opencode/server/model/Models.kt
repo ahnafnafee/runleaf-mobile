@@ -87,6 +87,10 @@ data class OpenCodeModel(
     /** `canonical`: the provider this one stands for, for its icon. */
     val canonicalProviderID: String? = null,
     val providerName: String? = null,
+    /** What remains of the provider's plan, as the server words it; null when it reports none. */
+    val providerQuota: String? = null,
+    /** A tenth or less of a plan window remains. */
+    val providerQuotaLow: Boolean = false,
 ) {
     val providerTitle: String get() = providerName ?: ModelProviderGroup.title(providerID)
 

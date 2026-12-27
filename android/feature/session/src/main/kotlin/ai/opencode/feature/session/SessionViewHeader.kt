@@ -30,6 +30,8 @@ import ai.opencode.feature.session.header.HeaderBlurTunables
 import ai.opencode.feature.session.header.SessionContextGauge
 import ai.opencode.feature.session.header.SessionContextText
 import ai.opencode.server.model.OpenCodeExportFormat
+import ai.opencode.server.model.OpenCodeModel
+import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.isUntitled
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -125,6 +127,9 @@ internal data class SessionHeaderModel(
     val contextLimit: Int?,
     /** What Rename starts from: the server's title, or nothing while the session reads as its first prompt. */
     val renameTitle: String = "",
+    /** What remains of the current provider's plan. */
+    val quota: String? = null,
+    val quotaLow: Boolean = false,
 ) {
     /** A subagent family's root is elsewhere: Back to main session. */
     val backToRootID: String? get() = familyRootID?.takeIf { it != sessionID }
@@ -133,6 +138,7 @@ internal data class SessionHeaderModel(
         fun from(state: State): SessionHeaderModel {
             val titleText = headerTitleText(state)
             val isDraft = state.isDraft
+            val provider = providerOf(state.models, state.currentModel)
             // A session just made from this draft reads New Session as the draft did, without a resync's breathing.
             val isSyncing = !isDraft &&
                 !(state.session?.id == state.draftBecameSessionID && readsNewSession(state)) &&
@@ -156,8 +162,14 @@ internal data class SessionHeaderModel(
                 contextTokens = state.contextUsage?.tokens,
                 contextLimit = state.contextLimit,
                 renameTitle = state.session?.let { if (it.isUntitled) "" else it.title }.orEmpty(),
+                quota = provider?.providerQuota,
+                quotaLow = provider?.providerQuotaLow == true,
             )
         }
+
+        /** Any model of the current provider: they share its quota, and the current one may have left the catalog. */
+        fun providerOf(models: List<OpenCodeModel>, current: OpenCodeModelRef?): OpenCodeModel? =
+            current?.let { ref -> models.firstOrNull { it.providerID == ref.providerID } }
 
         /**
          * What the header capsule reads: a draft's New Session, and once its session exists the
@@ -338,7 +350,8 @@ private fun HeaderTitle(
                 .accessibilityFocusRequest(infoFocus)
                 .clearAndSetSemantics {
                     contentDescription = titleDescription
-                    if (value.isNotEmpty()) stateDescription = value
+                    val spoken = listOfNotNull(value.takeIf { it.isNotEmpty() }, model.quota).joinToString(", ")
+                    if (spoken.isNotEmpty()) stateDescription = spoken
                 },
         ) {
             Column(
@@ -365,7 +378,7 @@ private fun HeaderTitle(
                     }
                 }
                 AnimatedVisibility(
-                    visible = subtitle != null,
+                    visible = subtitle != null || model.quota != null,
                     enter = fadeIn(Motion.layout.animation(reduceMotion = reducedMotion)),
                     exit = fadeOut(Motion.layout.animation(reduceMotion = reducedMotion)),
                 ) {
@@ -378,14 +391,29 @@ private fun HeaderTitle(
                             maxLines = 1,
                         )
                     } else {
-                        ProjectHeaderSubtitle(shown, animates = animates) {
-                            Text(
-                                it,
-                                style = MaterialTheme.typography.labelMedium,
-                                color = projectColor,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            // A long project name gives way, so the quota stays whole.
+                            if (shown.isNotEmpty()) {
+                                ProjectHeaderSubtitle(shown, animates = animates, modifier = Modifier.weight(1f, fill = false)) {
+                                    Text(
+                                        it,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = projectColor,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                            }
+                            model.quota?.let {
+                                Text(
+                                    it,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = if (model.quotaLow) OpenCodeTheme.colors.danger else projectColor,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.testTag("session-quota"),
+                                )
+                            }
                         }
                     }
                 }
