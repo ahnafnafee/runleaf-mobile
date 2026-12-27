@@ -13,6 +13,14 @@ import ai.opencode.server.internal.obj
 import ai.opencode.server.internal.opt
 import ai.opencode.server.internal.bool
 import ai.opencode.server.internal.str
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.descriptors.PrimitiveKind
+import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
+import kotlinx.serialization.descriptors.SerialDescriptor
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
+import kotlinx.serialization.json.JsonDecoder
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.Serializable
@@ -389,6 +397,21 @@ data class OpenCodeAutocompleteAgent(
     }
 }
 
+/** A choice description from `GET /api/command`: a string, but older servers send bools or numbers. */
+object ChoiceDescriptionSerializer : KSerializer<String?> {
+    override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("ChoiceDescription", PrimitiveKind.STRING)
+
+    override fun serialize(encoder: Encoder, value: String?) {
+        if (value == null) encoder.encodeNull() else encoder.encodeString(value)
+    }
+
+    override fun deserialize(decoder: Decoder): String? {
+        val element = (decoder as? JsonDecoder)?.decodeJsonElement()
+            ?: return decoder.decodeString()
+        return (element as? JsonPrimitive)?.contentOrNull
+    }
+}
+
 /** A slash command returned by `GET /api/command`. */
 @Serializable
 data class OpenCodeAutocompleteCommand(
@@ -398,7 +421,7 @@ data class OpenCodeAutocompleteCommand(
     val choices: List<Choice> = emptyList(),
 ) {
     @Serializable
-    data class Choice(val name: String, val description: String? = null)
+    data class Choice(val name: String, @Serializable(with = ChoiceDescriptionSerializer::class) val description: String? = null)
 
     val id: String get() = name
 }

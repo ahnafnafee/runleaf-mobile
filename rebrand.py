@@ -671,15 +671,41 @@ sub(H + 'list/DrawerListView.kt',
 """))
 
 # Commands can list what may follow them, and the app answers a few itself.
-sub(S + 'model/Composer.kt', ('data class OpenCodeAutocompleteCommand(val name: String, val description: String? = null) {\n    val id: String get() = name\n',
- """data class OpenCodeAutocompleteCommand(
+sub(S + 'model/Composer.kt',
+    ('import kotlinx.serialization.json.JsonObject\n', """import kotlinx.serialization.KSerializer
+import kotlinx.serialization.descriptors.PrimitiveKind
+import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
+import kotlinx.serialization.descriptors.SerialDescriptor
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
+import kotlinx.serialization.json.JsonDecoder
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.JsonObject
+"""),
+    ('data class OpenCodeAutocompleteCommand(val name: String, val description: String? = null) {\n    val id: String get() = name\n',
+ """/** A choice description from `GET /api/command`: a string, but older servers send bools or numbers. */
+object ChoiceDescriptionSerializer : KSerializer<String?> {
+    override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("ChoiceDescription", PrimitiveKind.STRING)
+
+    override fun serialize(encoder: Encoder, value: String?) {
+        if (value == null) encoder.encodeNull() else encoder.encodeString(value)
+    }
+
+    override fun deserialize(decoder: Decoder): String? {
+        val element = (decoder as? JsonDecoder)?.decodeJsonElement()
+            ?: return decoder.decodeString()
+        return (element as? JsonPrimitive)?.contentOrNull
+    }
+}
+
+data class OpenCodeAutocompleteCommand(
     val name: String,
     val description: String? = null,
     /** What may follow the command, suggested once it is typed or picked. */
     val choices: List<Choice> = emptyList(),
 ) {
     @Serializable
-    data class Choice(val name: String, val description: String? = null)
+    data class Choice(val name: String, @Serializable(with = ChoiceDescriptionSerializer::class) val description: String? = null)
 
     val id: String get() = name
 """))
