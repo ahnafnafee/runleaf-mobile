@@ -38,6 +38,7 @@ sealed interface SettingsPage {
     data object Language : SettingsPage
     /** Settings › Sessions: the transcript and composer preferences. */
     data object Sessions : SettingsPage
+    data object RunleafConfig : SettingsPage
     /** Settings › Connections: the server's providers and their connections. */
     data object Connections : SettingsPage
     /** Settings › Connections › Add Provider. */

@@ -64,6 +64,16 @@
 
     <!-- Sessions -->
     <string name="settings_sessions_title">Sessions</string>
+    <string name="runleaf_config_title">Runleaf Configuration</string>
+    <string name="runleaf_config_info">Changes save to the connected computer. Restart open terminals for display changes.</string>
+    <string name="runleaf_config_connect">Connect to a Runleaf server to manage configuration.</string>
+    <string name="runleaf_config_error">Couldn’t load settings. Check your connection and update the Runleaf server.</string>
+    <string name="runleaf_config_save_error">Couldn’t confirm the save. Reload to check the current value.</string>
+    <string name="runleaf_config_reload">Reload settings</string>
+    <string name="runleaf_config_loading">Loading settings…</string>
+    <string name="runleaf_config_saving">Saving…</string>
+    <string name="runleaf_config_percent">Context threshold (1–100%)</string>
+    <string name="runleaf_config_sensitive">Flagged commands and private output can appear in saved transcripts and on connected devices.</string>
     <string name="settings_sessions_composer_header">Composer</string>
     <string name="settings_sessions_return_key_sends">Return Key Sends</string>
     <string name="settings_sessions_dictation">Dictation</string>

@@ -134,6 +134,7 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.Themes -> ThemesSettingsView(store)
         SettingsPage.Language -> LanguageSettingsView(store)
         SettingsPage.Sessions -> SessionsSettingsView(store)
+        SettingsPage.RunleafConfig -> RunleafConfigView(store)
         SettingsPage.Connections -> ConnectionsSettingsView(store)
         SettingsPage.AddProvider -> AddProviderSettingsView(store)
         SettingsPage.Models -> ModelVisibilitySettingsView(store)
@@ -276,6 +277,8 @@ private fun SettingsRootPage(store: SettingsStore) {
                 SettingsRow(stringResource(R.string.settings_language_title), "globe", SettingsTint.Blue, modifier = returnFocus.on(SettingsPage.Language)) {
                     push(SettingsPage.Language)
                 }
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.runleaf_config_title), "cpu", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.RunleafConfig)) { push(SettingsPage.RunleafConfig) }
                 SettingsDivider(inset = true)
                 SettingsRow(stringResource(R.string.settings_sessions_title), "bubble.left.fill", SettingsTint.Blue, modifier = returnFocus.on(SettingsPage.Sessions)) { push(SettingsPage.Sessions) }
                 SettingsDivider(inset = true)

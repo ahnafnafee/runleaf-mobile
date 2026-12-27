@@ -18,9 +18,9 @@ android {
         // CI stamps builds so testers can tell them apart: the version code (each build installs
         // over the last), the release's version (OC_VERSION_NAME) for releases, else the short
         // commit SHA in the name.
-        versionCode = providers.environmentVariable("OC_VERSION_CODE").orNull?.toIntOrNull() ?: 17
+        versionCode = providers.environmentVariable("OC_VERSION_CODE").orNull?.toIntOrNull() ?: 18
         versionName = providers.environmentVariable("OC_VERSION_NAME").orNull
-            ?: ("2.2.12" + (providers.environmentVariable("OC_VERSION_SUFFIX").orNull?.let { "-$it" } ?: ""))
+            ?: ("2.2.13" + (providers.environmentVariable("OC_VERSION_SUFFIX").orNull?.let { "-$it" } ?: ""))
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Google's settings for notifications (mobile/signing). Without them the app offers none.
         providers.environmentVariable("RUNLEAF_GOOGLE_SERVICES").orNull?.let { path ->
