@@ -81,6 +81,18 @@ internal fun SessionFeature.reduceSending(state: State, action: Action): Reduced
             return Reduced(sent.state, Effect.merge(releaseDictationHold(DictationHoldRelease.Sent), sent.effect))
         }
 
+        is Action.MonitorPaused -> return Reduced(state.copy(monitorPaused = action.paused))
+
+        is Action.SubagentSelfReview -> {
+            // A background subagent finished: review its result unless `/monitor pause` is on.
+            if (state.monitorPaused || state.isRunning || state.session == null) return Reduced(state)
+            if (action.sessionID in state.reviewedSubagentIDs) return Reduced(state)
+            val next = state.copy(reviewedSubagentIDs = state.reviewedSubagentIDs + action.sessionID,
+                                  draft = "/review subagent ${action.sessionID}")
+            val sent = sendComposer(OpenCodeDelivery.Steer, next, isDeferred = true)
+            return Reduced(sent.state, sent.effect)
+        }
+
         is Action.FailedSendRetryTapped -> {
             // A move on its way sends it again once the session has moved.
             if (state.movingFailedSendID != null) return Reduced(state)
@@ -318,6 +330,11 @@ internal fun SessionFeature.sendComposer(
     // arrived: it goes as the message it was.
     if (next.hasPendingRequests && !keepsDictation) return Reduced(next)
     if (next.isSubagentSession) return Reduced(next)
+    val monitorWords = next.draft.trim().split(Regex("\\s+"))
+    if (monitorWords.size == 2 && monitorWords[0].equals("/monitor", ignoreCase = true) && monitorWords[1].lowercase() in listOf("pause", "resume")) {
+        return Reduced(next.copy(autocomplete = next.autocomplete.clearForSend()).withDraft(""),
+                       Effect.send(Action.MonitorPaused(monitorWords[1].equals("pause", ignoreCase = true))))
+    }
     AppCommand.of(next.draft)?.let { (command, count) ->
         next = forgetSharedSend(next).withSendAfterUploads(null).withDictationError(null)
         val run = when (command) {

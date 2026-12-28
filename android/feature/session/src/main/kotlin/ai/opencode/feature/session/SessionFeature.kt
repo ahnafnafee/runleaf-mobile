@@ -357,6 +357,10 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val sideQuestions: List<SideQuestion> = emptyList(),
         /** Background rows whose Stop is on its way: script job IDs and subagent session IDs. */
         val stoppingIDs: Set<String> = emptySet(),
+        /** `/monitor pause`: background work completes without auto-reviewing itself. */
+        val monitorPaused: Boolean = false,
+        /** Subagent sessions already auto-reviewed on completion. */
+        val reviewedSubagentIDs: Set<String> = emptySet(),
         /** Restored live arrivals predate the next list and must be removable by it. */
         val restoredShellIDs: Set<String> = emptySet(),
         /** An exit can beat the list response that still reports the shell. */
@@ -774,6 +778,10 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         ) : Action
         /** Redo brings back what an undo hid. */
         data object RedoTapped : Action
+        /** `/monitor pause` / `/monitor resume`: toggle self-review of finished background work. */
+        data class MonitorPaused(val paused: Boolean) : Action
+        /** A background subagent finished; auto-review it (unless `/monitor pause`). */
+        data class SubagentSelfReview(val sessionID: String) : Action
         data class Redone(val sessionID: String, val error: OpenCodeClientError?) : Action
         /** The server staged an undo, redid it, or made it final (any client's). */
         data class RevertChanged(val sessionID: String, val messageID: String?, val committed: Boolean) : Action

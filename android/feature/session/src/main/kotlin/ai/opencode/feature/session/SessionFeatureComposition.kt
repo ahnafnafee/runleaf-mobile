@@ -235,6 +235,12 @@ internal fun SessionFeature.composedBody(): Reducer<State, Action> {
                 val synced = state.syncVoiceModel()
                 Reduced(synced.copy(sessionSheet = synced.sessionSheet?.copy(pendingModel = synced.pendingModel)))
             }
+            // Background work finished: self-review each finished subagent unless `/monitor pause`.
+            .onChange({ it.activeSubagents.map { s -> s.id }.toSet() }) { old, _, state ->
+                val finished = old - state.activeSubagents.map { it.id }.toSet()
+                val target = finished.firstOrNull { it !in state.reviewedSubagentIDs }
+                if (target != null) Reduced(state, Effect.send(Action.SubagentSelfReview(target))) else Reduced(state)
+            }
             // When the attached session gets a generated or edited title, tell the voice model.
             .onChange({ VoiceSessionName(it.voice?.target?.sessionID, it.voice?.sessionTitle) }) { old, _, state ->
                 val sessionID = state.voice?.target?.sessionID
