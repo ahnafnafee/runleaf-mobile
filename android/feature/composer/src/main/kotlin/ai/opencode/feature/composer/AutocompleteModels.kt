@@ -232,6 +232,7 @@ enum class AppCommand(val word: String, @StringRes val description: Int, val tak
     Resume("resume", R.string.composer_autocomplete_resume),
     Settings("settings", R.string.composer_autocomplete_settings),
     Rewind("rewind", R.string.composer_autocomplete_rewind, takesCount = true),
+    Restore("restore", R.string.composer_autocomplete_restore),
     ;
 
     companion object {

@@ -166,6 +166,7 @@
     <string name="composer_autocomplete_resume">Browse sessions</string>
     <string name="composer_autocomplete_settings">Open Settings</string>
     <string name="composer_autocomplete_rewind">Take back your last message and edit it</string>
+    <string name="composer_autocomplete_restore">Undo the last revert and bring the messages back</string>
     <string name="composer_autocomplete_connect">Connect a provider</string>
     <string name="composer_autocomplete_no_matches">No matches for “%1$s”</string>
     <string name="composer_autocomplete_skill_description">Skill, %1$s</string>

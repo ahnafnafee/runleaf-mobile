@@ -325,6 +325,7 @@ internal fun SessionFeature.sendComposer(
             AppCommand.Resume -> Action.Delegate(SessionFeature.Delegate.OpenSessions)
             AppCommand.Settings -> Action.Delegate(SessionFeature.Delegate.OpenSettings)
             AppCommand.Rewind -> next.takeIf { !it.isRunning }?.promptBack(count)?.let(Action::RevertToHereTapped)
+            AppCommand.Restore -> next.takeIf { !it.isRunning && it.session?.revertMessageID != null }?.let { Action.RedoTapped }
         }
         if (run == null) {
             haptics.play(Haptic.error)
