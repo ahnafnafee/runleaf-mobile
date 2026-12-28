@@ -147,8 +147,8 @@ data class AgentFileReference(
             val home = home(directory) ?: return null
             path = home + path.drop(1)
         } else if (path.startsWith("/") && base != null) {
-            // `\tmp\a.log` is on the session's drive.
-            path = base.take(2) + path
+            // A leading slash can introduce a drive or refer to the session drive.
+            path = if (windowsDriveInFileURL.containsMatchIn(path)) path.drop(1) else base.take(2) + path
         }
         if (!isWindowsAbsolute(path)) {
             if (base == null) return null

@@ -151,6 +151,17 @@ class AgentFileReferenceTests {
     }
 
     @Test
+    fun windowsMarkdownArtifactLinkKeepsItsOwnDrive() {
+        val directory = """C:\Users\kit\Postman"""
+        val file = "QuranContext-match-review-signed.apk"
+        val link = AgentFileReference.fromLink("/F:/GitHub/QuranApp/build/$file")
+        assertEquals(
+            target("""F:\GitHub\QuranApp\build""", file, "F:/GitHub/QuranApp/build/$file"),
+            link?.target(directory),
+        )
+    }
+
+    @Test
     fun machinePathsFollowTheServersRules() {
         assertEquals(MachinePath("lnx", "/home/kmdr/out/video.mp4"), MachinePath.parse("lnx:/home/kmdr/out/video.mp4"))
         assertEquals(MachinePath("mac", "~/a.png"), MachinePath.parse("mac:~/a.png"))
