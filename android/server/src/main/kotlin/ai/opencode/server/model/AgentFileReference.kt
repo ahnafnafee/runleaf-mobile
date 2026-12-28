@@ -351,7 +351,14 @@ data class AgentFileReference(
             "ppt", "pptx", "rtf", "svg", "tif", "tiff", "webp", "xls", "xlsx", "zip",
         )
 
-        val viewableExtensions: Set<String> = textExtensions + mediaExtensions + documentExtensions
+        /** Build outputs with no in-app preview; tapping one offers Save to Downloads, share, or open. */
+        val artifactExtensions: Set<String> = setOf(
+            "7z", "aab", "apk", "apks", "appimage", "bin", "bz2", "deb", "dmg", "exe", "gz", "img", "ipa", "iso", "jar",
+            "msi", "msix", "nupkg", "odp", "ods", "odt", "pkg", "rar", "rpm", "tar", "tgz", "vsix", "wasm", "whl", "xapk",
+            "xz", "zst",
+        )
+
+        val viewableExtensions: Set<String> = textExtensions + mediaExtensions + documentExtensions + artifactExtensions
 
         val knownFileNames: Set<String> = setOf(
             "brewfile", "changelog", "codeowners", "containerfile", "dockerfile", "gemfile", "justfile", "license",

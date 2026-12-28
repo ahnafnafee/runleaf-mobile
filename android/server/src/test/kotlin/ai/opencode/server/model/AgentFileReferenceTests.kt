@@ -44,6 +44,19 @@ class AgentFileReferenceTests {
     }
 
     @Test
+    fun buildArtifactsInInlineCodeOpenAsDownloadableCards() {
+        val apk = AgentFileReference.fromInlineCode("C:\\Users\\ahnaf\\Downloads\\runleaf-mobile-2.2.14-release.apk")
+        assertEquals("runleaf-mobile-2.2.14-release.apk", apk?.name)
+        assertEquals(AgentFileReference.Kind.Document, apk?.kind)
+        assertTrue(apk!!.kind.showsCard)
+        assertEquals("application/vnd.android.package-archive", apk.mime)
+        assertEquals("C:/Users/ahnaf/Downloads", apk.target("C:\\Users\\ahnaf\\proj")?.location?.replace('\\', '/'))
+        for (path in listOf("dist/app.aab", "/tmp/build.tar.gz", "out/Setup.exe", "release/app.dmg", "pkg/tool.whl")) {
+            assertEquals(path, AgentFileReference.Kind.Document, AgentFileReference.fromInlineCode(path)?.kind)
+        }
+    }
+
+    @Test
     fun lineSuffixesAreSplitOff() {
         assertEquals(
             AgentFileReference("Runleaf/SessionView.swift", 42),
@@ -252,6 +265,7 @@ class AgentFileMarkdownTests {
         )
         assertEquals("/repo/a.swift", call("write", mapOf("path" to OpenCodeJSONValue.Str("/repo/a.swift"))).fileReference?.path)
         assertEquals(AgentFileReference.Kind.Pdf, call("read", mapOf("filePath" to OpenCodeJSONValue.Str("docs/spec.pdf"))).fileReference?.kind)
+        assertEquals("out/app-release.apk", call("write", mapOf("filePath" to OpenCodeJSONValue.Str("out/app-release.apk"))).fileReference?.path)
         assertNull(call("list", mapOf("path" to OpenCodeJSONValue.Str("/repo/src"))).fileReference)
         assertNull(call("glob", mapOf("path" to OpenCodeJSONValue.Str("src/*.ts"))).fileReference)
         assertNull(call("shell", mapOf("path" to OpenCodeJSONValue.Str("a.swift"), "command" to OpenCodeJSONValue.Str("ls"))).fileReference)
