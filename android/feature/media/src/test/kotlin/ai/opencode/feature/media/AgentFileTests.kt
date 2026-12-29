@@ -723,5 +723,7 @@ class AgentFileCheckTests {
         assertEquals(AgentFileChecks.Status.Found(outside), checks.status(server, directory, outside))
         checks.markMissing(server, "/elsewhere/x.mp4")
         assertEquals(AgentFileChecks.Status.Missing, checks.status(server, directory, outside))
+        checks.invalidate(server, directory)
+        assertEquals(AgentFileChecks.Status.Found(outside), checks.status(server, directory, outside))
     }
 }

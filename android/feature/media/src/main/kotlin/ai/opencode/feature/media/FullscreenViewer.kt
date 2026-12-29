@@ -288,7 +288,7 @@ class FullscreenViewerFeature(
         data object BackTapped : Action
         data object SourceTapped : Action
         data object WrapTapped : Action
-        data class ExternalOpenTapped(val file: File) : Action
+        data class ExternalOpenTapped(val file: File, val download: Boolean = false) : Action
         data class DownloadFinished(val saved: Boolean) : Action
         data class FileImageLoaded(val file: AgentFileDestination, val image: Bitmap) : Action
         data object RemoveTapped : Action
@@ -364,7 +364,7 @@ class FullscreenViewerFeature(
             val client = dependency(AgentFileShareClient)
             when {
                 reference == null || state.documentStatus == DocumentStatus.Saving -> Reduced(state)
-                reference.isApk -> Reduced(state.copy(documentStatus = DocumentStatus.Saving),
+                reference.isApk || action.download -> Reduced(state.copy(documentStatus = DocumentStatus.Saving),
                     Effect.run<Action>(onError = { error, send ->
                         AppLog.app.error { "File save failed: ${error::class.java.simpleName}" }
                         send(Action.DownloadFinished(false))
@@ -971,7 +971,8 @@ private fun ViewerActions(
     send: (Action) -> Unit,
 ) {
     val page = state.selectedPage ?: return
-    val content = (file?.phase as? AgentFileViewerModel.Phase.Ready)?.content
+    val ready = file?.phase as? AgentFileViewerModel.Phase.Ready
+    val content = ready?.content
     val markdown = content is AgentFileViewerModel.Content.Markdown && LocalAgentFileMarkdown.current != null
     if (markdown) {
         IconButton(onClick = { send(Action.SourceTapped) }, modifier = Modifier.testTag("agent-file-source-toggle")) {
@@ -998,6 +999,11 @@ private fun ViewerActions(
     if (file == null && !page.isVideo) {
         OpenCodeIconButton(SFSymbol.SquareAndArrowDown, stringResource(R.string.media_viewer_save_to_photos_description), { send(Action.SaveTapped) }, Modifier.testTag("image-gallery-save"),
             style = OpenCodeIconButtonStyle.Standard, enabled = !state.isSaving && page.image != null)
+    }
+    ready?.localFile?.let { copy ->
+        OpenCodeIconButton(SFSymbol.SquareAndArrowDown, stringResource(R.string.media_file_save_to_downloads),
+            { send(Action.ExternalOpenTapped(copy, download = true)) }, Modifier.testTag("agent-file-save"),
+            style = OpenCodeIconButtonStyle.Standard, enabled = state.documentStatus != DocumentStatus.Saving)
     }
     val progress = file?.shareProgress
     if (progress != null) {

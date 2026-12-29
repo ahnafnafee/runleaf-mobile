@@ -45,6 +45,8 @@ class AgentFileReferenceTests {
 
     @Test
     fun buildArtifactsInInlineCodeOpenAsDownloadableCards() {
+        val spaced = "F:\\Build Outputs\\Runleaf Mobile.apk"
+        assertEquals(spaced, AgentFileReference.fromInlineCode(spaced)?.path)
         val apk = AgentFileReference.fromInlineCode("C:\\Users\\ahnaf\\Downloads\\runleaf-mobile-2.2.14-release.apk")
         assertEquals("runleaf-mobile-2.2.14-release.apk", apk?.name)
         assertEquals(AgentFileReference.Kind.Document, apk?.kind)

@@ -718,6 +718,15 @@ class MarkdownBlockTests {
         assertTrue(InlineMath.fontSize(style.headingSize(3)) > InlineMath.fontSize(14f))
     }
 
+    @Test fun windowsApkLinkReachesFileViewer() {
+        val source = "[Download APK](F:/Build%20Outputs/Runleaf.apk)"
+        val blocks = OpenCodeMarkdownBlock.blocks(source, null).map { it.kind }
+        val link = blocks.filterIsInstance<Kind.Paragraph>().single().text.runs.single().link!!
+        val file = ai.opencode.server.model.AgentFileReference.fromLinkURL(link)!!
+        assertEquals(file, blocks.filterIsInstance<Kind.Files>().single().files.single())
+        assertEquals("F:/Build Outputs/Runleaf.apk", file.target("C:/project")?.absolutePath)
+    }
+
     @Test fun filePathInlineCodeKeepsItsBackgroundPillAndLink() {
         val paragraph = (OpenCodeMarkdownBlock.blocks("Check `Runleaf/SessionView.swift` alongside `ConfigPermissionV1`.", inlineCache = null)
             .firstOrNull()?.kind as? Kind.Paragraph)?.text ?: return fail("Expected a paragraph")

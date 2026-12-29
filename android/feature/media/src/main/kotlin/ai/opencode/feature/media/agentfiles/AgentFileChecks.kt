@@ -179,18 +179,19 @@ class AgentFileChecks(
     fun invalidate(server: OpenCodeServer, directory: String) {
         onInvalidate(server.persistenceID)
         scope.launch {
+            missingTargets.removeAll { it.server == server.persistenceID }
             val folder = folder(server.persistenceID, directory)
             generations[folder] = (generations[folder] ?: 0) + 1
         }
     }
 
-    /** The viewer found no file at [absolutePath]: its cards go until the app restarts. */
+    /** Hide a missing file until the next workspace change. */
     fun markMissing(server: OpenCodeServer, absolutePath: String) {
         if (checker == null) return
         missingTargets += AgentImageKey(server.persistenceID, absolutePath)
     }
 
-    private fun folder(server: String, directory: String) = "$server|${AgentFileReference.normalized(directory)}"
+    private fun folder(server: String, directory: String) = "$server|${AgentFileReference.normalizedWindows(directory) ?: AgentFileReference.normalized(directory)}"
 
     companion object Key : DependencyKey<AgentFileChecks> {
         const val CONCURRENT_CHECKS = 4

@@ -238,7 +238,9 @@ data class AgentFileReference(
         fun fromInlineCode(code: String): AgentFileReference? {
             val text = code.trim { it == ' ' || it == '\t' || Character.getType(it) == Character.SPACE_SEPARATOR.toInt() }
             val count = text.codePointCount(0, text.length)
-            if (count !in 2..512 || urlSchemePrefix.containsMatchIn(text) || codeBreakers.containsMatchIn(text) ||
+            val rooted = isWindowsAbsolute(text) || text.startsWith('/') || text.startsWith("~/")
+            val candidate = if (rooted) text.replace(" ", "") else text
+            if (count !in 2..512 || urlSchemePrefix.containsMatchIn(text) || codeBreakers.containsMatchIn(candidate) ||
                 text.startsWith("-") || text.startsWith("@")
             ) return null
             val reference = withLocation(text) ?: return null
