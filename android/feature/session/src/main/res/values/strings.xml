@@ -327,7 +327,14 @@
     <string name="session_swarm_phase_finished">Finished</string>
     <!-- A section's name and how many rows it has -->
     <string name="session_swarm_section">%1$s · %2$d</string>
+    <string name="session_swarm_hive">Hive</string>
     <string name="session_swarm_board">Board</string>
+    <string name="session_swarm_board_empty">No Board Posts Yet</string>
+    <string name="session_swarm_processes">Processes</string>
+    <string name="session_swarm_processes_empty">No Processes Yet</string>
+    <string name="session_swarm_all_runs">All Runs</string>
+    <string name="session_swarm_ungrouped_run">Without a Run</string>
+    <string name="session_swarm_run">Run %1$s</string>
     <!-- Who posted, to whom, and the post's number -->
     <string name="session_swarm_post_header">%1$s to %2$s · #%3$s</string>
     <string name="session_swarm_task">Task</string>
@@ -341,6 +348,7 @@
     <string name="session_swarm_stop_worker">Stop %1$s</string>
     <string name="session_swarm_stop_message">Work in progress ends. What was already posted stays on the board.</string>
     <string name="session_swarm_state_queued">Queued</string>
+    <string name="session_swarm_state_starting">Starting…</string>
     <string name="session_swarm_state_running">Running</string>
     <string name="session_swarm_state_stopping">Stopping…</string>
     <string name="session_swarm_state_completed">Completed</string>

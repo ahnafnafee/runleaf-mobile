@@ -1,15 +1,25 @@
 package ai.opencode.server.model
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-/** A session's swarm: its workers, newest first, and what was posted on their board, oldest first. */
+/** A session's workers, board posts, and background processes. */
 @Serializable
 data class OpenCodeSwarm(
     val goal: String = "",
     val workers: List<Worker> = emptyList(),
     /** Null when nothing was posted since the read before. */
     val posts: List<Post>? = null,
+    /** The current list of background processes for the whole session. */
+    val processes: List<Process> = emptyList(),
 ) {
+    @Serializable
+    data class Process(
+        val id: String,
+        val command: String,
+        val state: String,
+    )
+
     @Serializable
     data class Worker(
         val name: String,
@@ -28,6 +38,7 @@ data class OpenCodeSwarm(
         val tools: Int = 0,
         /** Seconds since it started, or that it took. */
         val age: Long = 0,
+        @SerialName("run_id") val runID: String? = null,
     ) {
         val isLive: Boolean get() = state in liveStates
 
@@ -57,5 +68,6 @@ data class OpenCodeSwarm(
         val body: String = "",
         /** Seconds since 1970. */
         val created: Long = 0,
+        @SerialName("run_id") val runID: String? = null,
     )
 }

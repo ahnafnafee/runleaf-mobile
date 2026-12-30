@@ -14,6 +14,7 @@ import ai.opencode.feature.session.SessionTestSupport.testSession
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeSwarm
+import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -51,6 +52,38 @@ class SwarmTests {
         store.send(SwarmFeature.Action.TaskEnded)
         store.finish()
         assertEquals(listOf(0L to null, 7L to 1L), asked.value)
+    }
+
+    @Test fun processAndRunIDsDecodeFromThePhoneResponse() {
+        val swarm = Json.decodeFromString(
+            OpenCodeSwarm.serializer(),
+            """{
+                "workers":[{"name":"docs","assignment":1,"state":"running","run_id":"run1"}],
+                "posts":[{"seq":7,"sender":"docs","recipient":"all","run_id":"run1"}],
+                "processes":[{"id":"p-0123456789","command":"cargo test","state":"running"}]
+            }""",
+        )
+        assertEquals("run1", swarm.workers.single().runID)
+        assertEquals("run1", swarm.posts?.single()?.runID)
+        assertEquals(OpenCodeSwarm.Process("p-0123456789", "cargo test", "running"), swarm.processes.single())
+        assertTrue(Json.decodeFromString(OpenCodeSwarm.serializer(), "{}").processes.isEmpty())
+    }
+
+    @Test fun processSnapshotsReplaceTheListEvenWhenPostsAreUnchanged() = sessionTest { h ->
+        val running = OpenCodeSwarm.Process(id = "p-0123456789", command = "cargo test", state = "running")
+        val finished = running.copy(state = "completed")
+        val state = SwarmFeature.State(testServer, "ses_1", posts = listOf(post), isLoaded = true)
+        val store = h.store(state, { SwarmFeature() })
+        store.send(SwarmFeature.Action.Received(OpenCodeSwarm(processes = listOf(running)))) {
+            it.copy(processes = listOf(running))
+        }
+        store.send(SwarmFeature.Action.Received(OpenCodeSwarm(processes = listOf(finished)))) {
+            it.copy(processes = listOf(finished))
+        }
+        store.send(SwarmFeature.Action.Received(OpenCodeSwarm())) {
+            it.copy(processes = emptyList())
+        }
+        store.finish()
     }
 
     @Test fun aMessageGoesToTheOpenWorkerAndAFailureKeepsIt() = sessionTest { h ->

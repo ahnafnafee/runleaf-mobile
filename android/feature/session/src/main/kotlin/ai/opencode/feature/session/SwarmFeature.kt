@@ -45,6 +45,7 @@ class SwarmFeature : Reducer<SwarmFeature.State, SwarmFeature.Action> {
         /** The worker, or [everyone], the stop confirmation asks about. */
         val confirmingStop: String? = null,
         val errorMessage: String? = null,
+        val processes: List<OpenCodeSwarm.Process> = emptyList(),
     ) {
         val openWorker: OpenCodeSwarm.Worker? get() = workers.firstOrNull { it.assignment == openAssignment }
         val hasLiveWorkers: Boolean get() = workers.any { it.isLive }
@@ -83,6 +84,7 @@ class SwarmFeature : Reducer<SwarmFeature.State, SwarmFeature.Action> {
                 goal = action.swarm.goal,
                 workers = action.swarm.workers,
                 posts = action.swarm.posts ?: state.posts,
+                processes = action.swarm.processes,
                 isLoaded = true,
                 errorMessage = null,
             ),

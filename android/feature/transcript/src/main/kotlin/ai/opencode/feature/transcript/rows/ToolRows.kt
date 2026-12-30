@@ -1,5 +1,6 @@
 package ai.opencode.feature.transcript.rows
 
+import ai.opencode.core.files.AttachmentFileType
 import ai.opencode.core.motion.rememberReduceMotion
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.TextLayoutResult
@@ -19,6 +20,8 @@ import ai.opencode.feature.media.LocalLinkMenu
 import ai.opencode.feature.transcript.markdown.ui.rememberLinkMenuHandler
 import ai.opencode.feature.media.DiffPreview
 import ai.opencode.feature.media.DiffPreviewLines
+import ai.opencode.feature.media.SyntaxHighlighter
+import ai.opencode.feature.media.AgentTextDocument
 import ai.opencode.feature.media.TranscriptImagePreview
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.media.mcpapp.McpAppView
@@ -623,10 +626,10 @@ private fun Folded(entry: TranscriptEntry, key: String, lineCount: Int, toggleMo
 }
 
 @Composable
-private fun FoldedCode(entry: TranscriptEntry, key: String, text: String, color: Color) {
-    val lineCount = remember(text) { text.split("\n").size }
+private fun FoldedCode(entry: TranscriptEntry, key: String, text: String, color: Color, language: String? = null) {
+    val lineCount = remember(text) { text.count { it == '\n' } + 1 }
     Folded(entry, key, lineCount) { limit ->
-        SelectionContainer { WrappedCode(text, color, maxLines = limit) }
+        SelectionContainer { WrappedCode(text, color, maxLines = limit, language = language) }
     }
 }
 
@@ -642,6 +645,9 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
     val colors = OpenCodeTheme.colors
     val shellCommand = if (call.isShell) call.input.obj?.get("command")?.string?.nonEmpty else null
     val diffs = call.fileChanges.filter { it.patch != null }
+    val file = call.fileReference
+    val inputPath = file?.path ?: call.inputPath
+    val fileLanguage = remember(inputPath) { toolFileLanguage(inputPath) }
     val written = if (call.name == "write") call.input.obj?.get("content")?.string?.nonEmpty else null
     val oldText = call.input.obj?.get("oldString")?.string
     val newText = call.input.obj?.get("newString")?.string
@@ -673,16 +679,18 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
                 Text(file.path, Modifier.padding(start = TranscriptMetrics.standard, top = TranscriptMetrics.standard, end = TranscriptMetrics.standard), style = TranscriptFonts.toolFont, color = colors.secondaryText)
             }
             Folded(entry, "$id-diff-${file.path}", lines.size, Modifier.padding(horizontal = TranscriptMetrics.standard)) { limit ->
-                DiffPreview(lines.take(limit), Modifier.padding(vertical = TranscriptMetrics.clustered), wraps = true)
+                DiffPreview(lines.take(limit), Modifier.padding(vertical = TranscriptMetrics.clustered), wraps = true, filePath = file.path)
             }
         }
         if (replaced.isNotEmpty()) {
             Folded(entry, "$id-diff", replaced.size, Modifier.padding(horizontal = TranscriptMetrics.standard)) { limit ->
-                DiffPreview(replaced.take(limit), Modifier.padding(vertical = TranscriptMetrics.clustered), wraps = true)
+                DiffPreview(replaced.take(limit), Modifier.padding(vertical = TranscriptMetrics.clustered), wraps = true, filePath = inputPath)
             }
         }
         if (written != null) {
-            Column(Modifier.fillMaxWidth().padding(TranscriptMetrics.standard)) { FoldedCode(entry, "$id-content", written, colors.text) }
+            Column(Modifier.fillMaxWidth().padding(TranscriptMetrics.standard)) {
+                FoldedCode(entry, "$id-content", written, colors.text, language = fileLanguage)
+            }
         }
         if (script != null) {
             val code = remember(script, colors) { MarkdownPresentation.code(OpenCodeMarkdownBlock.HighlightedCode(script, "typescript"), colors) }
@@ -691,7 +699,7 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
         if (command != null || arguments.isNotEmpty()) {
             SelectionContainer {
                 Column(Modifier.fillMaxWidth().padding(TranscriptMetrics.standard), verticalArrangement = Arrangement.spacedBy(TranscriptMetrics.compact)) {
-                    if (command != null) WrappedCode(command, colors.text)
+                    if (command != null) WrappedCode(command, colors.text, language = "shell")
                     for ((key, value) in arguments) {
                         Text(
                             buildAnnotatedString {
@@ -713,7 +721,9 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
                     .padding(TranscriptMetrics.standard),
                 verticalArrangement = Arrangement.spacedBy(TranscriptMetrics.clustered),
             ) {
-                if (output.isNotEmpty()) FoldedCode(entry, "$id-output", output, colors.secondaryText)
+                if (output.isNotEmpty()) {
+                    FoldedCode(entry, "$id-output", output, colors.secondaryText, language = fileLanguage.takeIf { call.name == "read" })
+                }
                 if (call.decline != null) {
                     call.declineReason?.let { reason ->
                         SelectionContainer { Text(reason, style = TranscriptFonts.toolFont, color = colors.secondaryText) }
@@ -728,7 +738,6 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
                 }
             }
         }
-        val file = call.fileReference
         if (file != null && !call.isRunningOrStreaming()) {
             HorizontalDivider(thickness = 0.5.dp, color = colors.border)
             Row(
@@ -754,9 +763,16 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
     }
 }
 
+private fun toolFileLanguage(path: String?): String? = path
+    ?.let { AttachmentFileType.fileExtension(it.replace('\\', '/')) }
+    ?.takeIf { it.isNotEmpty() && it !in AgentTextDocument.proseExtensions }
+
 @Composable
-private fun WrappedCode(text: String, color: Color, maxLines: Int = Int.MAX_VALUE) {
-    Text(text, Modifier.fillMaxWidth(), style = TranscriptFonts.toolFont, color = color, maxLines = maxLines, overflow = TextOverflow.Clip)
+private fun WrappedCode(text: String, color: Color, maxLines: Int = Int.MAX_VALUE, language: String? = null) {
+    val palette = SyntaxHighlighter.Palette.current
+    val tokens = remember(text, language) { if (language == null) emptyList() else SyntaxHighlighter.tokens(text, language) }
+    val highlighted = remember(text, tokens, palette) { SyntaxHighlighter.annotated(text, tokens, palette) }
+    Text(highlighted, Modifier.fillMaxWidth(), style = TranscriptFonts.toolFont, color = color, maxLines = maxLines, overflow = TextOverflow.Clip)
 }
 
 // Answered questions
