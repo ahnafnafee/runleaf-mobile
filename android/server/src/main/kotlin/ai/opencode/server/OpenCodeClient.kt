@@ -73,7 +73,10 @@ import ai.opencode.server.live.requestSkills
 import ai.opencode.server.live.requestStageRevert
 import ai.opencode.server.live.requestStartIntegrationOAuth
 import ai.opencode.server.live.requestStartIntegrationOAuthMethod
+import ai.opencode.server.live.requestPostToSwarm
 import ai.opencode.server.live.requestStopShell
+import ai.opencode.server.live.requestStopSwarmWorker
+import ai.opencode.server.live.requestSwarm
 import ai.opencode.server.live.requestRunningJobs
 import ai.opencode.server.live.requestCancelJob
 import ai.opencode.server.live.requestGenerate
@@ -119,6 +122,7 @@ import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeShellOutputPage
+import ai.opencode.server.model.OpenCodeSwarm
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.OpenCodeTranscriptPage
 import ai.opencode.server.model.OpenCodeUploadEvent
@@ -225,6 +229,12 @@ data class OpenCodeClient(
     val shellOutput: suspend (server: OpenCodeServer, directory: String, shellID: String, cursor: Int, limit: Int) -> OpenCodeShellOutputPage,
     /** Terminates the shell and discards its retained output. */
     val stopShell: suspend (server: OpenCodeServer, directory: String, shellID: String) -> Unit,
+    /** The session's workers and board: posts after [after], and all of [worker]'s output. */
+    val swarm: suspend (server: OpenCodeServer, sessionID: String, after: Long, worker: Long?) -> OpenCodeSwarm,
+    /** Posts to one worker, or to "all". */
+    val postToSwarm: suspend (server: OpenCodeServer, sessionID: String, to: String, message: String) -> Unit,
+    /** Asks one worker, or "all", to stop. */
+    val stopSwarmWorker: suspend (server: OpenCodeServer, sessionID: String, name: String) -> Unit,
     /** Moves the session's blocking shells to the background. */
     val moveToBackground: suspend (server: OpenCodeServer, sessionID: String) -> Unit,
     val viewSession: suspend (server: OpenCodeServer, sessionID: String, idle: Long) -> Unit,
@@ -391,6 +401,9 @@ data class OpenCodeClient(
             shell = ::requestShell,
             shellOutput = ::requestShellOutput,
             stopShell = ::requestStopShell,
+            swarm = ::requestSwarm,
+            postToSwarm = ::requestPostToSwarm,
+            stopSwarmWorker = ::requestStopSwarmWorker,
             moveToBackground = ::requestMoveToBackground,
             viewSession = ::requestViewSession,
             contextUsage = ::requestContextUsage,
@@ -491,6 +504,9 @@ data class OpenCodeClient(
                     shell = { _, _, _ -> unimplemented("shell") },
                     shellOutput = { _, _, _, _, _ -> unimplemented("shellOutput") },
                     stopShell = { _, _, _ -> unimplemented("stopShell") },
+                    swarm = { _, _, _, _ -> unimplemented("swarm") },
+                    postToSwarm = { _, _, _, _ -> unimplemented("postToSwarm") },
+                    stopSwarmWorker = { _, _, _ -> unimplemented("stopSwarmWorker") },
                     moveToBackground = { _, _ -> },
                     viewSession = { _, _, _ -> unimplemented("viewSession") },
                     contextUsage = { _, _ -> OpenCodeContextReading.Inconclusive },

@@ -31,7 +31,7 @@ object MarkdownLinks {
         return scheme == "http" || scheme == "https"
     }
 
-    /** Only web links, session links and valid pairing links get the hold menu; file links keep opening the viewer. */
+    /** Web, session, file and valid pairing links get the hold menu. */
     fun offersMenu(url: String): Boolean = LinkMenuAction.offers(url)
 
     /**

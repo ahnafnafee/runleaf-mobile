@@ -17,6 +17,7 @@ import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.feature.media.LinkMenuAction
 import ai.opencode.feature.media.LinkProbe
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
+import ai.opencode.server.model.AgentFileReference
 import ai.opencode.server.model.SessionLink
 import ai.opencode.feature.transcript.markdown.sessionLinkIDs
 import ai.opencode.feature.transcript.markdown.sessionLinkTarget
@@ -187,7 +188,12 @@ internal fun SessionFeature.reduceBrowserAndBackgroundWork(state: State, action:
         else -> Reduced(state)
     }
 
-    is Action.ShellOutput -> Reduced(state)
+    is Action.ShellOutput, is Action.Swarm -> Reduced(state)
+
+    Action.SwarmTapped -> {
+        val session = state.session
+        if (session == null) Reduced(state) else Reduced(state.copy(swarm = SwarmFeature.State(server = state.server, sessionID = session.id)))
+    }
 
     is Action.BackgroundHintElapsed ->
         if (state.foregroundWork?.key != action.key) Reduced(state) else Reduced(state.copy(movableWorkKey = action.key))
@@ -378,6 +384,17 @@ private fun SessionFeature.linkMenu(action: LinkMenuAction, url: String, state: 
             haptics.play(Haptic.tap)
             val pasteboard = pasteboard
             Reduced(state, Effect.run { pasteboard.setString(id) })
+        }
+    }
+
+    LinkMenuAction.CopyPath -> {
+        val path = AgentFileReference.fromLinkURL(url)?.fullPath(state.effectiveDirectory)
+        if (path == null) {
+            Reduced(state)
+        } else {
+            haptics.play(Haptic.tap)
+            val pasteboard = pasteboard
+            Reduced(state, Effect.run { pasteboard.setString(path) })
         }
     }
 }

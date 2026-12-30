@@ -11,6 +11,7 @@ import ai.opencode.feature.media.AgentFileChecks
 import ai.opencode.feature.media.AgentImageGallery
 import ai.opencode.feature.media.CheckedAgentFiles
 import ai.opencode.feature.media.LocalAgentFileFolders
+import ai.opencode.feature.media.LocalLinkMenu
 import ai.opencode.feature.media.LocalLinkPreviewRevision
 import ai.opencode.feature.media.LocalLinkPreviewStore
 import ai.opencode.feature.media.MermaidDiagramCard
@@ -430,7 +431,7 @@ private fun FileCards(files: List<AgentFileReference>, gap: Dp) {
     // Media's gallery tiles and file cards drag their files (`.agentFile`) and read the server and
     // folder from here.
     val directory = context.directory
-    CompositionLocalProvider(ai.opencode.feature.media.LocalMediaDragContext provides ai.opencode.feature.media.MediaDragContext(server, directory)) {
+    CompositionLocalProvider(ai.opencode.feature.media.LocalMediaDragContext provides ai.opencode.feature.media.MediaDragContext(server, directory), LocalLinkMenu provides rememberLinkMenuHandler()) {
         CheckedAgentFiles(files, server, directory) { shown ->
             Column(Modifier.padding(top = gap)) {
                 FileCardsContent(shown, server, context.imagePreviews, directory, onOpenFile)

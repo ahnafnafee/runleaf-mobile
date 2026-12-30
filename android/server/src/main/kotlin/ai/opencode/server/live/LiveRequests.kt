@@ -17,6 +17,7 @@ import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeShellOutputPage
 import ai.opencode.server.model.OpenCodeSkillMention
+import ai.opencode.server.model.OpenCodeSwarm
 import ai.opencode.server.model.PromptContext
 import ai.opencode.server.model.nonEmpty
 import ai.opencode.server.retry.RequestIdempotency
@@ -308,6 +309,26 @@ internal suspend fun requestShellOutput(server: OpenCodeServer, directory: Strin
         timeout = 20.seconds,
         server = server,
     ).data
+
+// Swarm.
+
+/** [after] is the last post the app has; [worker] the assignment whose output it shows. */
+internal suspend fun requestSwarm(server: OpenCodeServer, sessionID: String, after: Long, worker: Long?): OpenCodeSwarm =
+    request<DataPayload<OpenCodeSwarm>>(
+        "/api/session/$sessionID/swarm",
+        query = listOfNotNull("after" to after.toString(), worker?.let { "worker" to it.toString() }),
+        server = server,
+    ).data
+
+@Serializable private data class SwarmActionBody(val action: String, val to: String, val message: String? = null)
+
+internal suspend fun requestPostToSwarm(server: OpenCodeServer, sessionID: String, to: String, message: String) {
+    perform("/api/session/$sessionID/swarm", method = "POST", body = encodedBody(SwarmActionBody("post", to, message)), server = server)
+}
+
+internal suspend fun requestStopSwarmWorker(server: OpenCodeServer, sessionID: String, name: String) {
+    perform("/api/session/$sessionID/swarm", method = "POST", body = encodedBody(SwarmActionBody("cancel", name)), idempotency = RequestIdempotency.Idempotent, server = server)
+}
 
 internal suspend fun requestStopShell(server: OpenCodeServer, directory: String, shellID: String) {
     perform("/api/shell/$shellID", query = locationQuery(directory), method = "DELETE", server = server)

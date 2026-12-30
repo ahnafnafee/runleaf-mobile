@@ -15,6 +15,8 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.RollingNumber
 import ai.opencode.feature.media.AgentFileCards
+import ai.opencode.feature.media.LocalLinkMenu
+import ai.opencode.feature.transcript.markdown.ui.rememberLinkMenuHandler
 import ai.opencode.feature.media.DiffPreview
 import ai.opencode.feature.media.DiffPreviewLines
 import ai.opencode.feature.media.TranscriptImagePreview
@@ -346,7 +348,11 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
             }
         }
         val videos = entry.toolVideoReferences
-        if (videos.isNotEmpty()) AgentFileCards(videos, onOpen = { context.send(TranscriptAction.OpenFile(it)) })
+        if (videos.isNotEmpty()) {
+            CompositionLocalProvider(LocalLinkMenu provides rememberLinkMenuHandler()) {
+                AgentFileCards(videos, onOpen = { context.send(TranscriptAction.OpenFile(it)) })
+            }
+        }
         val kind = thought?.kind as? InlineToolRow.Kind.Thought
         val hasBody = kind == null || InlineToolRow.thoughtBody(kind.text, kind.inProgress).isNotEmpty()
         DisclosedBand(isExpanded && hasBody, ruled = true) {

@@ -391,6 +391,7 @@ class LinkMenuTests {
             listOf(
                 LinkMenuAction.OpenInAppBrowser, LinkMenuAction.OpenInSafari, LinkMenuAction.OpenInApp, LinkMenuAction.Copy,
                 LinkMenuAction.Share, LinkMenuAction.OpenSession, LinkMenuAction.CopySessionID,
+                LinkMenuAction.CopyPath,
             ),
             LinkMenuAction.entries.toList(),
         )
@@ -416,7 +417,16 @@ class LinkMenuTests {
     }
 
     @Test
-    fun onlyWebLinksGetTheMenu() {
+    fun aFileLinkOffersItsFullPath() {
+        val link = AgentFileReference("src/app/a.swift", line = 4).linkURL
+        assertTrue(LinkMenuAction.offers(link))
+        assertEquals(listOf(LinkMenuAction.CopyPath), LinkMenuAction.actions(link, ExperimentalFeatures.testValue))
+        assertEquals("Copy Full Path", LinkMenuText.accessibilityName(LinkMenuAction.CopyPath, link, among = listOf(link)))
+        assertEquals("Copy full path of a.swift", LinkMenuText.accessibilityName(LinkMenuAction.CopyPath, link, among = listOf(link, "https://example.com")))
+    }
+
+    @Test
+    fun onlyLinksThatNameSomethingGetTheMenu() {
         assertTrue(LinkMenuAction.offers("https://example.com"))
         assertFalse(LinkMenuAction.offers("opencode-file:///project/a.swift"))
         val docs = "https://example.com/docs"

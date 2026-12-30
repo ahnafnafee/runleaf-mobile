@@ -86,6 +86,13 @@ internal object MarkdownLinkActions {
     }
 }
 
+/** The hold menu's actions, sent to the row's session. */
+@Composable
+internal fun rememberLinkMenuHandler(): LinkMenuHandler {
+    val send by rememberUpdatedState(LocalTranscriptRowContext.current.send)
+    return remember { LinkMenuHandler { action, url -> MarkdownLinkActions.perform(action, url, send) } }
+}
+
 /** A link listener for `LinkAnnotation`s (TalkBack's activation; touches go through [ArrivingText]'s own gesture). */
 @Composable
 internal fun rememberLinkListener(): LinkInteractionListener {
@@ -137,9 +144,8 @@ internal fun ArrivingText(
     val quoteAction = LocalQuoteAccessibilityAction.current
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     var pressed by remember { mutableStateOf<String?>(null) }
-    // Web, pairing and session links hold to media's link menu; file links stay this text's own
-    // (tap opens the viewer).
-    val linkMenu = remember { LinkMenuHandler { action, url -> MarkdownLinkActions.perform(action, url, send) } }
+    // Web, pairing, session and file links hold to media's link menu.
+    val linkMenu = rememberLinkMenuHandler()
     val menuText = remember(presented.text) { linkMenuText(presented.text) }
     // A paragraph with menu links has one TalkBack node for the links' actions and Quote, the link
     // menu's (an action on the Text too makes TalkBack stop there, short of the links').

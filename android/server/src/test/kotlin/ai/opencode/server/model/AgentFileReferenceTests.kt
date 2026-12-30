@@ -26,6 +26,14 @@ class AgentFileReferenceTests {
         AgentFileReference.Target(location, relativePath, absolutePath)
 
     @Test
+    fun theFullPathReadsAsTheComputerWritesIt() {
+        assertEquals("C:\\Users\\kit\\app\\src\\a.kt", AgentFileReference("src/a.kt", line = 3).fullPath("C:\\Users\\kit\\app"))
+        assertEquals("/home/kit/app/src/a.kt", AgentFileReference("./src/a.kt").fullPath("/home/kit/app"))
+        assertEquals("/home/kit/b.pdf", AgentFileReference("~/b.pdf").fullPath("/home/kit/app"))
+        assertEquals("src/a.kt", AgentFileReference("src/a.kt").fullPath(null))
+    }
+
+    @Test
     fun inlineCodePathsNeedARecognizableFileName() {
         assertEquals("Runleaf/SessionView.swift", AgentFileReference.fromInlineCode("Runleaf/SessionView.swift")?.path)
         assertEquals("SessionView.swift", AgentFileReference.fromInlineCode("SessionView.swift")?.path)

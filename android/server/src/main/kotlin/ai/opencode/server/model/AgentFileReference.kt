@@ -135,6 +135,13 @@ data class AgentFileReference(
         return Target(parent, last, absolute)
     }
 
+    /** Where the file is on the computer, as its own system writes it; [path] when that can't be told. */
+    fun fullPath(directory: String?): String {
+        val target = target(directory)?.takeIf { it.machinePath == null } ?: return path
+        val absolute = target.absolutePath
+        return if (isWindowsAbsolute(absolute)) absolute.replace('/', '\\') else absolute
+    }
+
     /**
      * The same rules as [target] on a Windows server, compared without regard to case or
      * separator. A file inside the session reads from the session's location exactly as the

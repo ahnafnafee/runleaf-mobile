@@ -265,10 +265,10 @@ object MarkdownPresentation {
                         if (chipURL !in menuLinks) menuLinks += chipURL
                     }
                     url != null -> {
-                        val offersMenu = MarkdownLinks.offersMenu(url)
-                        val slotted = !group.codeAutolink && offersMenu
+                        val namesSite = MarkdownLinks.offersMenu(url) && MarkdownLinks.fileReference(url) == null
+                        val slotted = !group.codeAutolink && namesSite
                         val linkStyles = TextLinkStyles(SpanStyle(color = colors.link))
-                        if (decoratesLinks && offersMenu) {
+                        if (decoratesLinks && namesSite) {
                             val host = slotHost(url)
                             if (host !in hosts) hosts += host
                         }

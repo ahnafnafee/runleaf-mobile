@@ -233,6 +233,8 @@ enum class AppCommand(val word: String, @StringRes val description: Int, val tak
     Settings("settings", R.string.composer_autocomplete_settings),
     Rewind("rewind", R.string.composer_autocomplete_rewind, takesCount = true),
     Restore("restore", R.string.composer_autocomplete_restore),
+    /** Alone it opens the sheet; with words it is the server's. */
+    Swarm("swarm", R.string.composer_autocomplete_swarm),
     ;
 
     companion object {

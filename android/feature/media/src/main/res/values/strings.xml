@@ -131,6 +131,10 @@
     <string name="media_link_share">Share…</string>
     <string name="media_link_open_session">Open Session</string>
     <string name="media_link_copy_session_id">Copy ID</string>
+    <!-- Copies where a file is on the computer -->
+    <string name="media_link_copy_path">Copy Full Path</string>
+    <!-- TalkBack. %1$s is a file name -->
+    <string name="media_link_copy_path_of_description">Copy full path of %1$s</string>
 
     <!-- Link menu: TalkBack actions when a text has several links. %1$s names the link, usually its host -->
     <string name="media_link_copy_session_id_of_description">Copy ID of %1$s</string>

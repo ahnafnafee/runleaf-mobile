@@ -89,7 +89,7 @@ private fun AgentFileMarkdownDocument(
             sessionID = null,
             directory = directory,
             disclosure = TranscriptDisclosureState(),
-            send = { action -> perform(action, scope, onOpenFile) },
+            send = { action -> perform(action, scope, directory, onOpenFile) },
             imagePreviews = false,
         )
     }
@@ -132,7 +132,7 @@ private fun AgentFileMarkdownDocument(
 }
 
 /** The document's links and copies, outside a session. */
-private fun perform(action: TranscriptAction, scope: CoroutineScope, onOpenFile: (AgentFileReference) -> Unit) {
+private fun perform(action: TranscriptAction, scope: CoroutineScope, directory: String?, onOpenFile: (AgentFileReference) -> Unit) {
     when (action) {
         is TranscriptAction.OpenFile -> onOpenFile(action.file)
         is TranscriptAction.LinkTapped -> {
@@ -144,6 +144,10 @@ private fun perform(action: TranscriptAction, scope: CoroutineScope, onOpenFile:
             LinkMenuAction.OpenInApp, LinkMenuAction.OpenInAppBrowser -> scope.launch { dependency(OpenURLClient).open(action.url) }
             LinkMenuAction.Copy -> scope.launch { dependency(PasteboardClient).setURL(action.url) }
             LinkMenuAction.Share -> dependency(LinkShareSheet).present(action.url)
+            LinkMenuAction.CopyPath -> MarkdownLinks.fileReference(action.url)?.let { file ->
+                dependency(HapticsClient).play(Haptic.tap)
+                scope.launch { dependency(PasteboardClient).setString(file.fullPath(directory)) }
+            }
             LinkMenuAction.OpenSession, LinkMenuAction.CopySessionID -> Unit
         }
         // A code block's Copy button (Android), as `SessionFeature` handles it in a session.

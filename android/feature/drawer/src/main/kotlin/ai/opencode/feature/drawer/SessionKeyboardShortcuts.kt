@@ -68,7 +68,7 @@ object SessionKeyboardShortcuts {
         if (state.isSettingsShown || state.catchUp != null || state.pendingDeletion != null || state.switchingTo != null) return true
         val screens = listOfNotNull(state.sessionDetail) + state.subagentStack
         for (screen in screens) {
-            if (screen.activePicker != null || screen.folderBrowser != null || screen.shellOutput != null || screen.browser.isOpen) return true
+            if (screen.activePicker != null || screen.folderBrowser != null || screen.shellOutput != null || screen.swarm != null || screen.browser.isOpen) return true
         }
         return false
     }

@@ -29,6 +29,8 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -372,6 +374,31 @@ class WireRequestTests {
                 requests[1].queryItems,
             )
             assertEquals(listOf("location[directory]" to "/a b"), requests[2].queryItems)
+        }
+    }
+
+    @Test
+    fun theSwarmIsReadAndWrittenThroughItsRoute() = runTest {
+        val fixture = WireFixture { request ->
+            if (request.method == "GET") {
+                Reply.Json(200, """{"data":{"goal":"ship","workers":[{"name":"docs","assignment":3,"state":"running","task":"t","files":null,"depends_on":[],"age":9,"tools":2}]}}""")
+            } else {
+                Reply.Json(200, """{"data":{"text":"ok"}}""")
+            }
+        }
+        withFixture(fixture) {
+            val swarm = OpenCodeClient.liveValue.swarm(fixture.server, "ses_1", 7, 3)
+            assertEquals("ship", swarm.goal)
+            assertEquals(listOf("docs" to true), swarm.workers.map { it.name to it.isLive })
+            assertEquals("Posts left out mean nothing new", null, swarm.posts)
+            OpenCodeClient.liveValue.postToSwarm(fixture.server, "ses_1", "docs", "hi")
+            OpenCodeClient.liveValue.stopSwarmWorker(fixture.server, "ses_1", "all")
+
+            val requests = fixture.requests
+            assertEquals(listOf("GET", "POST", "POST").map { "$it /api/session/ses_1/swarm" }, requests.map { it.route })
+            assertEquals(listOf("after" to "7", "worker" to "3"), requests[0].queryItems)
+            assertEquals(json("""{"action":"post","to":"docs","message":"hi"}"""), requests[1].json())
+            assertEquals("cancel", requests[2].json().jsonObject["action"]?.jsonPrimitive?.content)
         }
     }
 

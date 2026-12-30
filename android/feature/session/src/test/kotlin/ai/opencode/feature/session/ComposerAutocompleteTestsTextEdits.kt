@@ -155,7 +155,7 @@ class ComposerAutocompleteTestsTextEdits {
             files = emptyList(),
             commands = many,
         )
-        assertEquals(listOf("command:new", "command:resume", "command:settings", "command:rewind", "command:compact"), rows.take(5).map { it.id })
-        assertEquals(15, rows.size)
+        assertEquals(listOf("command:new", "command:resume", "command:settings", "command:rewind", "command:restore", "command:swarm", "command:compact"), rows.take(7).map { it.id })
+        assertEquals(17, rows.size)
     }
 }

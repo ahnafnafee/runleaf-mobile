@@ -85,6 +85,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.PopupProperties
 import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -106,7 +107,9 @@ enum class LinkMenuAction(val rawValue: String) {
     Share("share"),
     /** A session ID in a reply ([SessionLink]): TalkBack's open action. */
     OpenSession("openSession"),
-    CopySessionID("copySessionID");
+    CopySessionID("copySessionID"),
+    /** A file link's path on the computer. */
+    CopyPath("copyPath");
 
     val title: String
         get() = when (this) {
@@ -117,6 +120,7 @@ enum class LinkMenuAction(val rawValue: String) {
             Share -> localized(R.string.media_link_share)
             OpenSession -> localized(R.string.media_link_open_session)
             CopySessionID -> localized(R.string.media_link_copy_session_id)
+            CopyPath -> localized(R.string.media_link_copy_path)
         }
 
     val systemImage: String
@@ -127,13 +131,13 @@ enum class LinkMenuAction(val rawValue: String) {
             Copy -> "doc.on.doc"
             Share -> "square.and.arrow.up"
             OpenSession -> "arrow.up.right.square"
-            CopySessionID -> "doc.on.doc"
+            CopySessionID, CopyPath -> "doc.on.doc"
         }
 
     companion object {
-        /** Only web links and valid pairing links get the menu; file links keep opening the viewer. */
+        /** Web, session, file and valid pairing links get the menu. */
         fun offers(url: String): Boolean {
-            if (SessionLink.id(url) != null) return true
+            if (SessionLink.id(url) != null || AgentFileReference.fromLinkURL(url) != null) return true
             if (OpenCodePairingLink.shouldHandleOpenURL(url)) {
                 return OpenCodePairingLink.shareableURL(url) != null
             }
@@ -144,6 +148,7 @@ enum class LinkMenuAction(val rawValue: String) {
         /** What holding [url] offers, in order. */
         fun actions(url: String, experimental: ExperimentalFeatures): List<LinkMenuAction> {
             if (SessionLink.id(url) != null) return listOf(CopySessionID)
+            if (AgentFileReference.fromLinkURL(url) != null) return listOf(CopyPath)
             if (OpenCodePairingLink.shouldHandleOpenURL(url)) {
                 // Never offer Open in Browser, Open in App, or Open in App Browser for a single-use pairing URL.
                 return if (OpenCodePairingLink.shareableURL(url) != null) listOf(Copy, Share) else emptyList()
@@ -155,7 +160,7 @@ enum class LinkMenuAction(val rawValue: String) {
                     OpenInAppBrowser -> appBrowser
                     OpenInApp -> publicWebPage
                     OpenInSafari, Copy, Share -> true
-                    OpenSession, CopySessionID -> false
+                    OpenSession, CopySessionID, CopyPath -> false
                 }
             }
         }
@@ -314,7 +319,8 @@ object LinkMenuText {
     }
 
     fun displayHost(url: String): String =
-        OpenCodePairingLink.decode(url)?.server?.host
+        AgentFileReference.fromLinkURL(url)?.name
+            ?: OpenCodePairingLink.decode(url)?.server?.host
             ?: BrowserLinkPolicy.displayHost(url)
             ?: url
 
@@ -345,6 +351,7 @@ object LinkMenuText {
             LinkMenuAction.OpenInApp -> localized(R.string.media_link_open_host_in_app_description, host)
             LinkMenuAction.Copy -> localized(R.string.media_link_copy_host_description, host)
             LinkMenuAction.Share -> localized(R.string.media_link_share_host_description, host)
+            LinkMenuAction.CopyPath -> localized(R.string.media_link_copy_path_of_description, host)
             LinkMenuAction.OpenSession, LinkMenuAction.CopySessionID -> action.title
         }
     }
@@ -360,6 +367,7 @@ object LinkMenuText {
         if (SessionLink.id(url) != null) return host
         val sameHost = among.filter { SessionLink.id(it) == null && displayHost(it) == host }
         if (sameHost.size <= 1) return host
+        AgentFileReference.fromLinkURL(url)?.let { return it.path }
         fun ownText(link: String): String? {
             val text = linkText(link)?.filterNot { it in invisibleLinkChars }?.trim()?.takeIf { it.isNotEmpty() } ?: return null
             // A bare URL shows its own address (scheme dropped, maybe shortened): that names nothing new.
@@ -703,7 +711,7 @@ fun LinkMenu(
                         DropdownMenuItem(
                             text = { Text(LinkMenuText.chooserTitle(url, links, linkTexts::get), maxLines = 2, overflow = TextOverflow.Ellipsis) },
                             leadingIcon = {
-                                OpenCodeIcon(if (SessionLink.id(url) == null) "globe" else "bubble.left.and.text.bubble.right", contentDescription = null)
+                                OpenCodeIcon(linkSymbol(url), contentDescription = null)
                             },
                             onClick = {
                                 chooser = null
@@ -789,9 +797,9 @@ private class LinkDrag(
     }
 }
 
-/** Session links don't drag. */
+/** Session and file links don't drag. */
 private fun linkDrag(hit: LinkHitLayout.Hit<String>, layout: TextLayoutResult): LinkDrag? =
-    if (SessionLink.id(hit.value) != null || hit.rects.isEmpty()) null else LinkDrag(hit.value, layout, hit.rects)
+    if (SessionLink.id(hit.value) != null || AgentFileReference.fromLinkURL(hit.value) != null || hit.rects.isEmpty()) null else LinkDrag(hit.value, layout, hit.rects)
 
 /**
  * The lifted link: each line it covers, a little outset (4 × 2 points), on the surface, with the
@@ -843,9 +851,10 @@ fun LinkMenuPopup(
     onOpen: () -> Unit,
     onDismiss: () -> Unit,
     offset: DpOffset = DpOffset(0.dp, 4.dp),
+    properties: PopupProperties = PopupProperties(focusable = true),
 ) {
     CompositionLocalProvider(LocalLayoutDirection provides appLayoutDirection()) {
-        DropdownMenu(expanded = expanded, onDismissRequest = onDismiss, offset = offset) {
+        DropdownMenu(expanded = expanded, onDismissRequest = onDismiss, offset = offset, properties = properties) {
             LinkPreviewCardContent(url, Modifier.clickable(onClick = onOpen))
             if (actions.isNotEmpty()) HorizontalDivider()
             for (action in actions) {
@@ -859,6 +868,11 @@ fun LinkMenuPopup(
     }
 }
 
+private fun linkSymbol(url: String): String = when {
+    SessionLink.id(url) != null -> "bubble.left.and.text.bubble.right"
+    else -> AgentFileReference.fromLinkURL(url)?.symbolName ?: "globe"
+}
+
 /**
  * The menu's preview: the site and the address, like a browser's link preview without loading the
  * page.
@@ -866,6 +880,7 @@ fun LinkMenuPopup(
 @Composable
 fun LinkPreviewCardContent(url: String, modifier: Modifier = Modifier) {
     val sessionID = SessionLink.id(url)
+    val file = AgentFileReference.fromLinkURL(url)
     Row(
         modifier
             .width(320.dp)
@@ -876,7 +891,7 @@ fun LinkPreviewCardContent(url: String, modifier: Modifier = Modifier) {
     ) {
         Box(Modifier.size(32.dp), contentAlignment = Alignment.Center) {
             OpenCodeIcon(
-                if (sessionID == null) "globe" else "bubble.left.and.text.bubble.right",
+                linkSymbol(url),
                 contentDescription = null,
                 size = 28.dp,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -895,8 +910,8 @@ fun LinkPreviewCardContent(url: String, modifier: Modifier = Modifier) {
             } else {
                 Text(LinkMenuText.displayHost(url), style = OpenCodeTextStyles.headline, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(
-                    url,
-                    style = OpenCodeTextStyles.footnote,
+                    file?.path ?: url,
+                    style = if (file == null) OpenCodeTextStyles.footnote else OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,

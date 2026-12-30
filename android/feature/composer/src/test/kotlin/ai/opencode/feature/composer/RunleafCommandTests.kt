@@ -39,6 +39,8 @@ class RunleafCommandTests {
         assertEquals(AppCommand.Rewind to 3, AppCommand.of("/Rewind 3"))
         assertEquals(AppCommand.Restore to 1, AppCommand.of("/restore"))
         assertEquals(AppCommand.Restore to 1, AppCommand.of("/Restore "))
+        assertEquals(AppCommand.Swarm to 1, AppCommand.of("/swarm"))
+        assertNull("With words it is the server's", AppCommand.of("/swarm run build it"))
         for (text in listOf("/new idea for the app", "/rewind 0", "/rewind the tape", "/newest", "new", "")) assertNull(text, AppCommand.of(text))
     }
 }

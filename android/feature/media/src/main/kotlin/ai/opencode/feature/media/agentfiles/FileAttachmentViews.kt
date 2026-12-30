@@ -1,5 +1,7 @@
 package ai.opencode.feature.media
 
+import ai.opencode.core.haptics.Haptic
+import ai.opencode.core.haptics.HapticEffect
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconSize
 import ai.opencode.core.ui.OpenCodeTextStyles
@@ -26,14 +28,20 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
@@ -112,12 +120,13 @@ fun FileAttachmentDetail(text: String, modifier: Modifier = Modifier, color: Col
 /**
  * Media and documents the agent pointed at, beneath the paragraph that names them. Each opens in
  * the viewer, which flies from its card, and drags the file out to other apps with
- * [LocalMediaDragContext]'s server.
+ * [LocalMediaDragContext]'s server. In a transcript ([LocalLinkMenu]) holding one opens its menu.
  */
 @Composable
 fun AgentFileCards(files: List<AgentFileReference>, onOpen: (AgentFileReference) -> Unit, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(TranscriptMetrics.cardCornerRadius)
     val listState = rememberLazyListState()
+    val linkMenu = LocalLinkMenu.current
     LazyRow(
         modifier.fillMaxWidth().drawerPanHorizontalScroller({ listState.canScrollBackward }, { listState.canScrollForward }),
         state = listState,
@@ -125,28 +134,49 @@ fun AgentFileCards(files: List<AgentFileReference>, onOpen: (AgentFileReference)
     ) {
         items(files, key = { it.path }) { file ->
             val openDescription = stringResource(R.string.media_file_card_open_description, file.name)
-            FileAttachmentCard(
-                name = file.name,
-                symbolName = file.symbolName,
-                width = if (files.size == 1) 260.dp else 220.dp,
-                trailingSymbolName = if (file.kind.isTimeBased) "play.fill" else "chevron.right",
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    // Holding drags the file out, served by the row's context; outside the clip and
-                    // fill so the lifted card is the card as drawn.
-                    .mediaDragSource(MediaDragPayload.AgentFile(file))
-                    .clip(shape)
-                    .background(OpenCodeTheme.colors.userBubble)
-                    .mediaZoomSource(file.zoomSourceID, TranscriptMetrics.cardCornerRadius)
-                    .clickable(role = Role.Button) { onOpen(file) }
-                    .clearAndSetSemantics {
-                        role = Role.Button
-                        contentDescription = openDescription
-                        stateDescription = file.typeLabel
-                        testTag = "agent-file-card"
-                        onClick { onOpen(file); true }
-                    },
-            ) { FileAttachmentDetail(file.typeLabel) }
+            val handler = linkMenu
+            var menu by remember { mutableStateOf(false) }
+            HapticEffect(Haptic.threshold, menu) { old, new -> !old && new }
+            Box {
+                FileAttachmentCard(
+                    name = file.name,
+                    symbolName = file.symbolName,
+                    width = if (files.size == 1) 260.dp else 220.dp,
+                    trailingSymbolName = if (file.kind.isTimeBased) "play.fill" else "chevron.right",
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        // Holding drags the file out, served by the row's context; outside the clip and
+                        // fill so the lifted card is the card as drawn.
+                        .mediaDragSource(MediaDragPayload.AgentFile(file), onHold = if (handler == null) null else ({ menu = true }), onDragStart = { menu = false })
+                        .clip(shape)
+                        .background(OpenCodeTheme.colors.userBubble)
+                        .mediaZoomSource(file.zoomSourceID, TranscriptMetrics.cardCornerRadius)
+                        .clickable(role = Role.Button) { onOpen(file) }
+                        .clearAndSetSemantics {
+                            role = Role.Button
+                            contentDescription = openDescription
+                            stateDescription = file.typeLabel
+                            testTag = "agent-file-card"
+                            onClick { onOpen(file); true }
+                            if (handler != null) {
+                                customActions = handler.actions(file.linkURL).map { action ->
+                                    CustomAccessibilityAction(action.title) { handler.perform(action, file.linkURL); true }
+                                }
+                            }
+                        },
+                ) { FileAttachmentDetail(file.typeLabel) }
+                if (menu && handler != null) {
+                    LinkMenuPopup(
+                        url = file.linkURL,
+                        actions = handler.actions(file.linkURL),
+                        expanded = true,
+                        onAction = { menu = false; handler.perform(it, file.linkURL) },
+                        onOpen = { menu = false; onOpen(file) },
+                        onDismiss = { menu = false },
+                        properties = liftMenuProperties(),
+                    )
+                }
+            }
         }
     }
 }

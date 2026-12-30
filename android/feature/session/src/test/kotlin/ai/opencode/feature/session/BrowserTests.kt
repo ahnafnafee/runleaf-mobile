@@ -27,6 +27,7 @@ import ai.opencode.feature.session.SessionTestSupport.sessionTest
 import ai.opencode.feature.session.SessionTestSupport.settle
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodePairingLink
+import ai.opencode.server.model.AgentFileReference
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeModelCatalog
@@ -181,13 +182,14 @@ class LinkMenuTests {
         val state = h.state { SessionFeature.State.session(server = browserServer, session = chat) }
         val store = h.store(state) {
             this[OpenURLClient] = OpenURLClient(open = { opened.append(it); true })
-            this[PasteboardClient] = PasteboardClient(setURL = { copied.append(it) })
+            this[PasteboardClient] = PasteboardClient(setURL = { copied.append(it) }, setString = { copied.append(it) })
             this[HapticsClient] = HapticsClient(play = { played.append(it) })
         }
         assertEquals(
             listOf(
                 LinkMenuAction.OpenInAppBrowser, LinkMenuAction.OpenInSafari, LinkMenuAction.OpenInApp, LinkMenuAction.Copy,
                 LinkMenuAction.Share, LinkMenuAction.OpenSession, LinkMenuAction.CopySessionID,
+                LinkMenuAction.CopyPath,
             ),
             LinkMenuAction.entries.toList(),
         )
@@ -228,6 +230,10 @@ class LinkMenuTests {
             listOf(url, expectedShareURL, expectedShareURL),
             copied.value,
         )
+
+        store.send(Action.LinkMenu(LinkMenuAction.CopyPath, AgentFileReference("src/a.kt", line = 3).linkURL))
+        store.finish()
+        assertEquals("A file link copies where the file is on the computer", AgentFileReference("src/a.kt").target(chat.directory)?.absolutePath, copied.value.last())
     }
 }
 

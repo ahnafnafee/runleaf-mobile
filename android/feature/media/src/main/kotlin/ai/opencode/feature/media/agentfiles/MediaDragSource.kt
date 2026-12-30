@@ -24,7 +24,9 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draganddrop.DragAndDropTransferData
+import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.net.toUri
 import java.util.Locale
@@ -221,14 +223,17 @@ sealed interface MediaDragPayload {
  * drawn and starts the system drag with [payload]'s [ClipData], `DRAG_FLAG_GLOBAL |
  * DRAG_FLAG_GLOBAL_URI_READ`, so another app can read the file's `content://` URI. The clip data is
  * built when the drag starts. Taps and scrolling stay with the surface. `null` leaves the surface
- * untouched.
+ * untouched. With [onHold] (the surface's menu) the hold runs that, and only moving the held finger
+ * drags, after [onDragStart].
  */
 @OptIn(ExperimentalFoundationApi::class)
-fun Modifier.mediaDragSource(payload: MediaDragPayload?): Modifier = if (payload == null) this else composed {
+fun Modifier.mediaDragSource(payload: MediaDragPayload?, onHold: (() -> Unit)? = null, onDragStart: () -> Unit = {}): Modifier = if (payload == null) this else composed {
     val context = LocalContext.current
     val dragContext = LocalMediaDragContext.current
     val current by rememberUpdatedState(payload)
     val currentContext by rememberUpdatedState(dragContext)
+    val currentOnHold by rememberUpdatedState(onHold)
+    val currentOnDragStart by rememberUpdatedState(onDragStart)
     // A hold that stays put starts the drag. Watched on the Initial pass without consuming:
     // the surface's own `clickable` (inside this modifier) consumes the down, so Compose's
     // default start detector would never see it. The system drag cancels the press, so the
@@ -249,6 +254,16 @@ fun Modifier.mediaDragSource(payload: MediaDragPayload?): Modifier = if (payload
                 false
             } ?: true
             if (!held) return@awaitEachGesture
+            currentOnHold?.let { hold ->
+                TranscriptLiftHold.isHeld = true
+                try {
+                    hold()
+                    if (!movesWhileHeld(down)) return@awaitEachGesture
+                } finally {
+                    TranscriptLiftHold.isHeld = false
+                }
+                currentOnDragStart()
+            }
             val clip = current.clipData(context, currentContext) ?: return@awaitEachGesture
             markDragBegin()
             source.startTransfer(DragAndDropTransferData(clip, flags = View.DRAG_FLAG_GLOBAL or View.DRAG_FLAG_GLOBAL_URI_READ))
@@ -256,6 +271,16 @@ fun Modifier.mediaDragSource(payload: MediaDragPayload?): Modifier = if (payload
     }
     @Suppress("DEPRECATION")
     dragAndDropSource(start)
+}
+
+/** Takes the rest of a held touch: true once it moves, false when it lifts. */
+private suspend fun AwaitPointerEventScope.movesWhileHeld(down: PointerInputChange): Boolean {
+    while (true) {
+        val change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: return false
+        change.consume()
+        if (!change.pressed) return false
+        if ((change.position - down.position).getDistance() > viewConfiguration.touchSlop) return true
+    }
 }
 
 internal fun markDragBegin() {

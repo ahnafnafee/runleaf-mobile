@@ -315,6 +315,44 @@
     <string name="session_shell_refresh_failed">Couldn’t refresh output</string>
     <string name="session_shell_load_earlier_failed">Couldn’t load earlier output</string>
     <string name="session_shell_stop_failed">Couldn’t stop shell</string>
+
+    <!-- Swarm: the workers a session runs, and the board they post on -->
+    <string name="session_swarm_title">Swarm</string>
+    <string name="session_swarm_empty_title">No Workers Yet</string>
+    <string name="session_swarm_empty_message">Send /swarm run and a goal to split it between workers.</string>
+    <string name="session_swarm_unavailable_title">Swarm Unavailable</string>
+    <string name="session_swarm_unavailable_message">Update Runleaf on your computer to see workers here.</string>
+    <string name="session_swarm_phase_needs_you">Needs You</string>
+    <string name="session_swarm_phase_active">Active</string>
+    <string name="session_swarm_phase_finished">Finished</string>
+    <!-- A section's name and how many rows it has -->
+    <string name="session_swarm_section">%1$s · %2$d</string>
+    <string name="session_swarm_board">Board</string>
+    <!-- Who posted, to whom, and the post's number -->
+    <string name="session_swarm_post_header">%1$s to %2$s · #%3$s</string>
+    <string name="session_swarm_task">Task</string>
+    <string name="session_swarm_activity">Now</string>
+    <string name="session_swarm_result">Result</string>
+    <string name="session_swarm_output">Output</string>
+    <string name="session_swarm_message_all">Message all workers</string>
+    <string name="session_swarm_message_worker">Message %1$s</string>
+    <string name="session_swarm_stop">Stop</string>
+    <string name="session_swarm_stop_all">Stop All Workers</string>
+    <string name="session_swarm_stop_worker">Stop %1$s</string>
+    <string name="session_swarm_stop_message">Work in progress ends. What was already posted stays on the board.</string>
+    <string name="session_swarm_state_queued">Queued</string>
+    <string name="session_swarm_state_running">Running</string>
+    <string name="session_swarm_state_stopping">Stopping…</string>
+    <string name="session_swarm_state_completed">Completed</string>
+    <string name="session_swarm_state_failed">Failed</string>
+    <string name="session_swarm_state_timed_out">Timed out</string>
+    <string name="session_swarm_state_stopped">Stopped</string>
+    <string name="session_swarm_verdict_passed">Passed</string>
+    <string name="session_swarm_verdict_needs_changes">Needs changes</string>
+    <string name="session_swarm_verdict_blocked">Blocked</string>
+    <string name="session_swarm_refresh_failed">Couldn’t refresh the swarm</string>
+    <string name="session_swarm_send_failed">Couldn’t send the message</string>
+    <string name="session_swarm_stop_failed">Couldn’t stop the worker</string>
     <string name="session_quote_remove_description">Remove Quote</string>
     <string name="session_quote_comment_placeholder">Add an optional comment…</string>
     <string name="session_media_title">Session Media</string>

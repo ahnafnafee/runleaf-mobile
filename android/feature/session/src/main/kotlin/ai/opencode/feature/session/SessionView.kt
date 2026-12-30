@@ -1131,6 +1131,12 @@ private fun SessionSheets(store: StoreOf<State, Action>, listContext: SessionLis
     )?.let { shell ->
         ShellOutputView(shell, onClose = { store.send(Action.ShellOutput(PresentationAction.Dismiss)) })
     }
+    store.rememberOptionalScope<SwarmFeature.State, SwarmFeature.Action>(
+        { it.swarm },
+        { Action.Swarm(PresentationAction.Presented(it)) },
+    )?.let { swarm ->
+        SwarmView(swarm, onClose = { store.send(Action.Swarm(PresentationAction.Dismiss)) })
+    }
 }
 
 @Immutable
