@@ -76,6 +76,7 @@ import ai.opencode.server.live.requestStartIntegrationOAuthMethod
 import ai.opencode.server.live.requestPostToSwarm
 import ai.opencode.server.live.requestStopShell
 import ai.opencode.server.live.requestStopSwarmWorker
+import ai.opencode.server.live.requestTasks
 import ai.opencode.server.live.requestSwarm
 import ai.opencode.server.live.requestRunningJobs
 import ai.opencode.server.live.requestCancelJob
@@ -230,6 +231,7 @@ data class OpenCodeClient(
     /** Terminates the shell and discards its retained output. */
     val stopShell: suspend (server: OpenCodeServer, directory: String, shellID: String) -> Unit,
     /** The session's workers and board: posts after [after], and all of [worker]'s output. */
+    val tasks: suspend (server: OpenCodeServer, sessionID: String) -> String,
     val swarm: suspend (server: OpenCodeServer, sessionID: String, after: Long, worker: Long?) -> OpenCodeSwarm,
     /** Posts to one worker, or to "all". */
     val postToSwarm: suspend (server: OpenCodeServer, sessionID: String, to: String, message: String) -> Unit,
@@ -401,6 +403,7 @@ data class OpenCodeClient(
             shell = ::requestShell,
             shellOutput = ::requestShellOutput,
             stopShell = ::requestStopShell,
+            tasks = ::requestTasks,
             swarm = ::requestSwarm,
             postToSwarm = ::requestPostToSwarm,
             stopSwarmWorker = ::requestStopSwarmWorker,
@@ -504,6 +507,7 @@ data class OpenCodeClient(
                     shell = { _, _, _ -> unimplemented("shell") },
                     shellOutput = { _, _, _, _, _ -> unimplemented("shellOutput") },
                     stopShell = { _, _, _ -> unimplemented("stopShell") },
+                    tasks = { _, _ -> unimplemented("tasks") },
                     swarm = { _, _, _, _ -> unimplemented("swarm") },
                     postToSwarm = { _, _, _, _ -> unimplemented("postToSwarm") },
                     stopSwarmWorker = { _, _, _ -> unimplemented("stopSwarmWorker") },

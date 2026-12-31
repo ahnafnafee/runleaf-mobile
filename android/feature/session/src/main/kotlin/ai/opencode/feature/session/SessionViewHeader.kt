@@ -61,6 +61,10 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.TextButton
+import ai.opencode.core.ui.OpenCodeAlertDialog
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -433,6 +437,20 @@ private fun SessionMenuButton(store: StoreOf<State, Action>, model: SessionHeade
     // returns to the menu's button); otherwise the sheet leaving dropped it into the transcript.
     var returnsFocusAfterInfo by remember { mutableStateOf(false) }
     val showsInfo by store.observe { it.activePicker == State.ActivePicker.session }
+    val tasksVisible by store.observe { it.tasksVisible }
+    if (tasksVisible) {
+        val tasksText by store.observe { it.tasksText }
+        val tasksFailed by store.observe { it.tasksFailed }
+        OpenCodeAlertDialog(
+            onDismissRequest = { store.send(Action.TasksDismissed) },
+            title = { Text(stringResource(R.string.session_tasks_title)) },
+            text = {
+                Text(tasksText ?: stringResource(if (tasksFailed) R.string.session_tasks_unavailable else R.string.session_tasks_loading),
+                    modifier = Modifier.verticalScroll(rememberScrollState()))
+            },
+            confirmButton = { TextButton(onClick = { store.send(Action.TasksDismissed) }) { Text(stringResource(R.string.session_tasks_close)) } },
+        )
+    }
     val more = remember { AccessibilityFocusTarget() }
     // Likewise once a dialog the menu opened (Rename, Delete) closes, as VoiceOver returns to the
     // button behind an alert; with the keyboard up it landed on the title.
@@ -589,6 +607,7 @@ private fun SessionMenu(
         MenuItem(stringResource(R.string.session_media_title), SFSymbol.PhotoOnRectangle, Modifier.testTag("session-menu-media")) {
             send(Action.SessionMediaTapped)
         }
+        MenuItem(stringResource(R.string.session_tasks_title), SFSymbol.InfoCircle, Modifier.testTag("session-menu-tasks")) { send(Action.TasksTapped) }
         MenuItem(stringResource(R.string.session_swarm_title), SFSymbol.CircleHexagongrid, Modifier.testTag("session-menu-swarm")) { send(Action.SwarmTapped) }
         MenuItem(stringResource(R.string.session_info), SFSymbol.InfoCircle) { send(Action.SessionInfoTapped) }
         if (developerMode) {

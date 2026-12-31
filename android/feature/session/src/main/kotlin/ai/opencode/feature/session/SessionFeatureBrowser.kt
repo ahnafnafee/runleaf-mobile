@@ -190,6 +190,23 @@ internal fun SessionFeature.reduceBrowserAndBackgroundWork(state: State, action:
 
     is Action.ShellOutput, is Action.Swarm -> Reduced(state)
 
+    Action.TasksTapped -> {
+        val session = state.session
+        if (session == null) Reduced(state) else {
+        val request = state.tasksRequest + 1
+        val client = openCodeClient
+        Reduced(state.copy(tasksVisible = true, tasksRequest = request, tasksText = null, tasksFailed = false),
+            Effect.run<Action> { send ->
+                val text = try { client.tasks(state.server, session.id) } catch (_: OpenCodeClientError) { null }
+                send(Action.TasksLoaded(request, text))
+            })
+        }
+    }
+    is Action.TasksLoaded -> if (state.tasksVisible && state.tasksRequest == action.request) {
+        Reduced(state.copy(tasksText = action.text, tasksFailed = action.text == null))
+    } else Reduced(state)
+    Action.TasksDismissed -> Reduced(state.copy(tasksVisible = false))
+
     Action.SwarmTapped -> {
         val session = state.session
         if (session == null) Reduced(state) else Reduced(state.copy(swarm = SwarmFeature.State(server = state.server, sessionID = session.id)))

@@ -310,6 +310,9 @@ internal suspend fun requestShellOutput(server: OpenCodeServer, directory: Strin
         server = server,
     ).data
 
+internal suspend fun requestTasks(server: OpenCodeServer, sessionID: String): String =
+    request<DataPayload<String>>("/api/session/$sessionID/tasks", server = server).data
+
 // Swarm.
 
 /** [after] is the last post the app has; [worker] the assignment whose output it shows. */
