@@ -8,7 +8,10 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.AgentFileReference
+import android.app.DownloadManager
 import android.content.ActivityNotFoundException
+import android.content.ContentResolver
+import android.content.ContentUris
 import android.content.ClipData
 import android.content.ContentValues
 import android.content.Context
@@ -17,6 +20,7 @@ import android.graphics.Bitmap
 import android.graphics.ImageDecoder
 import android.graphics.pdf.PdfRenderer
 import android.net.Uri
+import android.os.Environment
 import android.os.ParcelFileDescriptor
 import android.provider.MediaStore
 import androidx.annotation.OptIn
@@ -32,6 +36,8 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import java.io.File
+import java.io.InputStream
+import java.security.MessageDigest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -595,6 +601,65 @@ class AgentPdfDocument private constructor(
     }
 }
 
+private val downloadLock = Mutex()
+
+internal class DownloadFingerprint(file: File) {
+    private val source by lazy { file.inputStream().sha256() }
+
+    fun matches(candidate: InputStream): Boolean = candidate.sha256().contentEquals(source)
+
+    private fun InputStream.sha256(): ByteArray = use { stream ->
+        val digest = MessageDigest.getInstance("SHA-256")
+        val buffer = ByteArray(64 * 1024)
+        while (true) {
+            val count = stream.read(buffer)
+            if (count < 0) break
+            digest.update(buffer, 0, count)
+        }
+        digest.digest()
+    }
+}
+
+private suspend fun saveDownload(resolver: ContentResolver, file: File, mime: String) {
+    val downloads = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+    val folder = "${Environment.DIRECTORY_DOWNLOADS}/"
+    val fingerprint = DownloadFingerprint(file)
+    val filter = "${MediaStore.Downloads.RELATIVE_PATH} = ? AND ${MediaStore.Downloads.SIZE} = ? AND ${MediaStore.Downloads.IS_PENDING} = 0"
+    resolver.query(downloads, arrayOf(MediaStore.Downloads._ID), filter, arrayOf(folder, file.length().toString()), null)?.use { rows ->
+        while (rows.moveToNext()) {
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            val uri = ContentUris.withAppendedId(downloads, rows.getLong(0))
+            val stream = try {
+                resolver.openInputStream(uri)
+            } catch (_: SecurityException) {
+                continue
+            } catch (_: java.io.FileNotFoundException) {
+                continue
+            }
+            if (stream != null && fingerprint.matches(stream)) return
+        }
+    }
+    val values = ContentValues().apply {
+        put(MediaStore.Downloads.RELATIVE_PATH, folder)
+        put(MediaStore.Downloads.DISPLAY_NAME, file.name)
+        put(MediaStore.Downloads.MIME_TYPE, mime)
+        put(MediaStore.Downloads.IS_PENDING, 1)
+    }
+    val item = checkNotNull(resolver.insert(downloads, values))
+    try {
+        checkNotNull(resolver.openOutputStream(item)).use { output ->
+            file.inputStream().use { it.copyTo(output) }
+        }
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        values.clear()
+        values.put(MediaStore.Downloads.IS_PENDING, 0)
+        check(resolver.update(item, values, null, null) == 1)
+    } catch (error: Throwable) {
+        runCatching { resolver.delete(item, null, null) }
+        throw error
+    }
+}
+
 /** Shares cached files through FileProvider or saves them to Downloads. */
 class AgentFileShareClient(
     val share: (file: File, mime: String) -> Boolean,
@@ -628,25 +693,12 @@ class AgentFileShareClient(
                 },
                 saveToDownloads = { file, mime ->
                     withContext(Dispatchers.IO) {
-                        val resolver = context.contentResolver
-                        val values = ContentValues().apply {
-                            put(MediaStore.Downloads.DISPLAY_NAME, file.name)
-                            put(MediaStore.Downloads.MIME_TYPE, mime)
-                            put(MediaStore.Downloads.IS_PENDING, 1)
-                        }
-                        val item = checkNotNull(resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values))
-                        try {
-                            checkNotNull(resolver.openOutputStream(item)).use { output ->
-                                file.inputStream().use { it.copyTo(output) }
-                            }
-                            ensureActive()
-                            values.clear()
-                            values.put(MediaStore.Downloads.IS_PENDING, 0)
-                            check(resolver.update(item, values, null, null) == 1)
-                        } catch (error: Throwable) {
-                            runCatching { resolver.delete(item, null, null) }
-                            throw error
-                        }
+                        downloadLock.withLock { saveDownload(context.contentResolver, file, mime) }
+                    }
+                    try {
+                        start(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS))
+                    } catch (_: SecurityException) {
+                        AppLog.app.notice { "Cannot open Downloads" }
                     }
                 },
                 view = { file, mime ->

@@ -21,6 +21,19 @@ import kotlin.math.abs
 class MediaZoomGeometryTests {
     @get:Rule val isolation = TestIsolationRule()
 
+    @Test fun downloadMatchesByContentAcrossNamesAndDetectsSameSizeChanges() {
+        val file = File.createTempFile("download", ".apk")
+        try {
+            val bytes = ByteArray(150_000) { it.toByte() }
+            file.writeBytes(bytes)
+            val fingerprint = DownloadFingerprint(file)
+            assertFalse(fingerprint.matches(bytes.copyOf().apply { this[lastIndex] = 0 }.inputStream()))
+            assertTrue(fingerprint.matches(bytes.inputStream()))
+        } finally {
+            file.delete()
+        }
+    }
+
     private val page = Size(440f, 956f)
 
     /** CGPoint equality: `-0` equals `0` (Compose's `Offset` compares bits). */
