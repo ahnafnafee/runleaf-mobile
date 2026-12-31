@@ -8,7 +8,6 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.AgentFileReference
-import android.app.DownloadManager
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ContentValues
@@ -227,7 +226,7 @@ class AgentFileViewerModel(
                     if (fresh) return
                 }
             }
-            if (shown == null && !confirmed && !reference.kind.isTimeBased && reference.media == null && destination.isFile) {
+            if (shown == null && !confirmed && !reference.kind.isTimeBased && !reference.isApk && reference.media == null && destination.isFile) {
                 if ((phase as? Phase.Ready)?.localFile != destination) present(destination)
                 shown = phase as? Phase.Ready
                 copyUnchecked = shown != null
@@ -649,7 +648,6 @@ class AgentFileShareClient(
                             throw error
                         }
                     }
-                    start(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS))
                 },
                 view = { file, mime ->
                     runCatching { uri(file) }.getOrNull()?.let { uri ->

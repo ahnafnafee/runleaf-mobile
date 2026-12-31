@@ -1,8 +1,6 @@
 package ai.opencode.feature.session
 
 import ai.opencode.core.R as CoreR
-import ai.opencode.core.motion.MotionRole
-import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.collectState
 import ai.opencode.core.ui.OpenCodeAlertDialog
@@ -21,11 +19,16 @@ import ai.opencode.core.ui.openCodeHairline
 import ai.opencode.feature.composer.OpenCodeBottomSheet
 import ai.opencode.feature.media.SyntaxHighlighter
 import ai.opencode.feature.media.TranscriptMetrics
+import ai.opencode.feature.transcript.LocalTranscriptRowContext
+import ai.opencode.feature.transcript.TranscriptAction
+import ai.opencode.feature.transcript.TranscriptDisclosureState
+import ai.opencode.feature.transcript.TranscriptRowContext
+import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
+import ai.opencode.feature.transcript.markdown.ui.MarkdownBlocksView
 import ai.opencode.server.model.OpenCodeSwarm
 import android.text.format.DateUtils
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
-import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -67,8 +70,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -82,9 +85,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -97,8 +97,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
+import kotlin.math.floor
 
 private enum class SwarmTab(@StringRes val title: Int) {
     Hive(R.string.session_swarm_hive),
@@ -119,13 +118,21 @@ private data class SwarmRun(val id: String?) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SwarmView(store: StoreOf<SwarmFeature.State, SwarmFeature.Action>, onClose: () -> Unit) {
+fun SwarmView(
+    store: StoreOf<SwarmFeature.State, SwarmFeature.Action>,
+    directory: String?,
+    onClose: () -> Unit,
+    onTranscriptAction: (TranscriptAction) -> Unit,
+) {
     val state by store.collectState()
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val isActive = lifecycle.isAtLeast(Lifecycle.State.RESUMED)
     DisposableEffect(isActive) {
         if (isActive) store.send(SwarmFeature.Action.Task)
         onDispose { if (isActive) store.send(SwarmFeature.Action.TaskEnded) }
+    }
+    val transcript = remember(state.server, state.sessionID, directory, onTranscriptAction) {
+        TranscriptRowContext(state.server, state.sessionID, directory, TranscriptDisclosureState(), onTranscriptAction, imagePreviews = false)
     }
     val worker = state.openWorker
     var tab by rememberSaveable(state.sessionID) { mutableStateOf(SwarmTab.Hive) }
@@ -153,19 +160,21 @@ fun SwarmView(store: StoreOf<SwarmFeature.State, SwarmFeature.Action>, onClose: 
                     RunPicker(runs, run) { runKey = it?.key }
                 }
             }
-            Box(Modifier.weight(1f).fillMaxWidth()) {
-                when {
-                    state.isUnavailable -> OpenCodeContentUnavailable(
-                        SFSymbol.CircleHexagongrid, stringResource(R.string.session_swarm_unavailable_title), Modifier.fillMaxSize(),
-                        description = stringResource(R.string.session_swarm_unavailable_message),
-                    )
-                    !state.isLoaded -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-                    worker != null -> key(worker.assignment) { WorkerPage(worker, state.posts) }
-                    else -> pageState.SaveableStateProvider(pageKey) {
-                        when (tab) {
-                            SwarmTab.Hive -> HivePage(state, run, isActive, store::send)
-                            SwarmTab.Board -> BoardPage(state, run)
-                            SwarmTab.Processes -> ProcessesPage(state.processes)
+            CompositionLocalProvider(LocalTranscriptRowContext provides transcript) {
+                Box(Modifier.weight(1f).fillMaxWidth()) {
+                    when {
+                        state.isUnavailable -> OpenCodeContentUnavailable(
+                            SFSymbol.CircleHexagongrid, stringResource(R.string.session_swarm_unavailable_title), Modifier.fillMaxSize(),
+                            description = stringResource(R.string.session_swarm_unavailable_message),
+                        )
+                        !state.isLoaded -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                        worker != null -> key(worker.assignment) { WorkerPage(worker, state.posts) }
+                        else -> pageState.SaveableStateProvider(pageKey) {
+                            when (tab) {
+                                SwarmTab.Hive -> HivePage(state, run, store::send)
+                                SwarmTab.Board -> BoardPage(state, run)
+                                SwarmTab.Processes -> ProcessesPage(state.processes)
+                            }
                         }
                     }
                 }
@@ -267,7 +276,7 @@ private fun RunPicker(runs: List<SwarmRun>, current: SwarmRun?, select: (SwarmRu
 }
 
 @Composable
-private fun HivePage(state: SwarmFeature.State, run: SwarmRun?, isActive: Boolean, send: (SwarmFeature.Action) -> Unit) {
+private fun HivePage(state: SwarmFeature.State, run: SwarmRun?, send: (SwarmFeature.Action) -> Unit) {
     val groups = remember(state.workers, run) {
         state.workers.filter { run == null || it.runID == run.id }.groupBy { it.phase }
     }
@@ -281,19 +290,16 @@ private fun HivePage(state: SwarmFeature.State, run: SwarmRun?, isActive: Boolea
         return
     }
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(160.dp),
+        columns = GridCells.Adaptive(172.dp),
         modifier = Modifier.fillMaxSize().testTag("swarm-overview"),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item(key = "hive", span = { GridItemSpan(maxLineSpan) }) {
-            HiveHeader(
-                goal = state.goal.takeIf { run == null },
-                animate = isActive && groups[OpenCodeSwarm.Phase.Active].orEmpty().isNotEmpty(),
-            )
+            HiveHeader(state.goal.takeIf { run == null }, groups[OpenCodeSwarm.Phase.Active].orEmpty().size)
         }
-        for (phase in OpenCodeSwarm.Phase.entries) {
+        for (phase in listOf(OpenCodeSwarm.Phase.Active, OpenCodeSwarm.Phase.NeedsYou, OpenCodeSwarm.Phase.Finished)) {
             val workers = groups[phase] ?: continue
             item(key = "phase-${phase.name}", span = { GridItemSpan(maxLineSpan) }) {
                 SectionTitle(stringResource(phase.title), workers.size, Modifier.padding(top = 8.dp))
@@ -364,76 +370,73 @@ private fun SectionTitle(title: String, count: Int, modifier: Modifier = Modifie
     )
 }
 
+private val darkWorkerColors = listOf(
+    Color(0xFF9DC5FF), Color(0xFFC1ADFF), Color(0xFFF3A8C8), Color(0xFFF1BC8A),
+    Color(0xFF84D9B0), Color(0xFF7CD4E5), Color(0xFFD3D88A), Color(0xFFECB0FF),
+)
+private val lightWorkerColors = listOf(
+    Color(0xFF255BA5), Color(0xFF6445AA), Color(0xFF963A69), Color(0xFF8A4D17),
+    Color(0xFF24694C), Color(0xFF1B6374), Color(0xFF5E641C), Color(0xFF813F91),
+)
+
 @Composable
 private fun workerColor(name: String): Color {
     val colors = OpenCodeTheme.colors
-    val palette = listOf(colors.accent, colors.signal, colors.warning, colors.danger, colors.diffAddedText,
-        lerp(colors.signal, colors.danger, 0.5f), lerp(colors.warning, colors.diffAddedText, 0.5f))
-    val hash = name.encodeToByteArray().fold(0u) { result, byte -> result * 31u + byte.toUByte().toUInt() }
-    return palette[(hash % palette.size.toUInt()).toInt()]
+    if (name == SwarmFeature.everyone) return colors.secondaryText
+    val palette = if (colors.isDark) darkWorkerColors else lightWorkerColors
+    return palette[((name.hashCode().toUInt() * 2654435761u) shr 29).toInt()]
 }
 
 @Composable
-private fun HiveHeader(goal: String?, animate: Boolean) {
+private fun HiveHeader(goal: String?, active: Int) {
     val colors = OpenCodeTheme.colors
     Row(
         Modifier.fillMaxWidth().padding(top = 8.dp)
             .background(colors.groupedCard, OpenCodeShape.control)
             .openCodeHairline(OpenCodeShape.control)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Bee(animate)
-        if (!goal.isNullOrBlank()) {
-            Text(goal, style = OpenCodeTextStyles.subheadline, color = colors.text, modifier = Modifier.weight(1f))
+        PixelBee()
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            if (!goal.isNullOrBlank()) {
+                Text(goal, style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold), color = colors.text)
+            }
+            SectionTitle(stringResource(R.string.session_swarm_phase_active), active)
         }
     }
 }
 
+private val beePixels = listOf(
+    "....##.##......",
+    "...#ww#ww#..#..",
+    "...#ww#ww#.#...",
+    "....######.#...",
+    "...#yy#yy###...",
+    "..#yyy#yy#yy#..",
+    ".##yyy#yy#y#y#.",
+    "...#yy#yy#yyy#.",
+    "....#########..",
+)
+
 @Composable
-private fun Bee(animate: Boolean) {
-    val moving = animate && !rememberReduceMotion()
-    val lift = remember(moving) { Animatable(0f) }
-    if (moving) {
-        LaunchedEffect(lift) {
-            while (isActive) {
-                delay(900)
-                lift.animateTo(1f, MotionRole.Swap.animation())
-                lift.animateTo(0f, MotionRole.Layout.animation())
+private fun PixelBee() {
+    Canvas(Modifier.size(width = 36.dp, height = 28.dp)) {
+        val pixel = floor(minOf(size.width / beePixels.first().length, size.height / beePixels.size)).coerceAtLeast(1f)
+        val left = floor((size.width - beePixels.first().length * pixel) / 2)
+        val top = floor((size.height - beePixels.size * pixel) / 2)
+        beePixels.forEachIndexed { y, row ->
+            row.forEachIndexed { x, character ->
+                val color = when (character) {
+                    '#' -> Color(0xFF352719)
+                    'y' -> Color(0xFFFFCC53)
+                    'w' -> Color(0xFFD8EAF6)
+                    else -> Color.Transparent
+                }
+                if (color != Color.Transparent) drawRect(color, Offset(left + x * pixel, top + y * pixel), Size(pixel, pixel))
             }
         }
-    }
-    val colors = OpenCodeTheme.colors
-    Canvas(Modifier.size(width = 56.dp, height = 36.dp)) {
-        fun point(x: Float, y: Float) = Offset(x.dp.toPx(), y.dp.toPx())
-        for (index in 0..2) {
-            val left = 24f + index * 10f
-            val top = if (index == 1) 19f else 24f
-            drawPath(
-                path = Path().apply {
-                    moveTo(left.dp.toPx(), (top + 5).dp.toPx())
-                    lineTo((left + 3).dp.toPx(), top.dp.toPx())
-                    lineTo((left + 9).dp.toPx(), top.dp.toPx())
-                    lineTo((left + 12).dp.toPx(), (top + 5).dp.toPx())
-                    lineTo((left + 9).dp.toPx(), (top + 10).dp.toPx())
-                    lineTo((left + 3).dp.toPx(), (top + 10).dp.toPx())
-                    close()
-                },
-                color = colors.warning.copy(alpha = 0.45f),
-                style = Stroke(1.dp.toPx()),
-            )
-        }
-        val x = 4f + 7f * lift.value
-        val y = 17f - 6f * lift.value
-        drawOval(colors.signal, point(x + 3, y - 6), Size(6.dp.toPx(), 8.dp.toPx()))
-        drawOval(colors.signal, point(x + 9, y - 7), Size(6.dp.toPx(), 8.dp.toPx()))
-        drawOval(colors.warning, point(x, y), Size(20.dp.toPx(), 11.dp.toPx()))
-        for (stripe in listOf(6f, 11f)) {
-            drawLine(colors.canvas, point(x + stripe, y + 1), point(x + stripe + 1, y + 10), 2.dp.toPx())
-        }
-        drawCircle(colors.canvas, 1.dp.toPx(), point(x + 16, y + 4))
-        drawLine(colors.secondaryText, point(x + 16, y + 1), point(x + 20, y - 3), 1.dp.toPx())
     }
 }
 
@@ -456,7 +459,7 @@ private fun WorkerCell(worker: OpenCodeSwarm.Worker, showRun: Boolean, onClick: 
                 OpenCodeIcon(worker.phase.symbol, contentDescription = null, size = 16.dp, tint = worker.phase.color())
                 Text(
                     worker.name, style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold),
-                    color = colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+                    color = tint, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
                 )
                 OpenCodeIcon(SFSymbol.ChevronRight, contentDescription = null, size = 12.dp, tint = colors.secondaryText)
             }
@@ -484,7 +487,7 @@ private fun WorkerPage(worker: OpenCodeSwarm.Worker, posts: List<OpenCodeSwarm.P
             if (worker.result.isNotBlank() && worker.result != worker.output) {
                 section("result", R.string.session_swarm_result) { Body(worker.result) }
             }
-            if (worker.output.isNotEmpty()) section("output", R.string.session_swarm_output) { LiteralOutput(worker.output) }
+            if (worker.output.isNotEmpty()) section("output", R.string.session_swarm_output) { Body(worker.output) }
             val workerPosts = posts.filter {
                 it.runID == worker.runID && (it.sender == worker.name || it.recipient == worker.name)
             }
@@ -512,7 +515,8 @@ private fun LazyListScope.section(key: String, @StringRes title: Int, content: @
 
 @Composable
 private fun Body(text: String) {
-    Text(text, style = OpenCodeTextStyles.subheadline, color = OpenCodeTheme.colors.text)
+    val blocks = remember(text) { OpenCodeMarkdownBlock.blocks(text, inlineCache = null) }
+    MarkdownBlocksView(blocks)
 }
 
 @Composable
@@ -530,18 +534,26 @@ private fun LiteralOutput(text: String, language: String? = null) {
 
 @Composable
 private fun PostRow(post: OpenCodeSwarm.Post, showRun: Boolean = false) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        if (showRun) {
-            Text(SwarmRun(post.runID).label(), style = OpenCodeTextStyles.caption1, color = OpenCodeTheme.colors.secondaryText)
-        }
+    val colors = OpenCodeTheme.colors
+    val sender = workerColor(post.sender)
+    val recipient = workerColor(post.recipient)
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 5.dp)
+            .background(colors.groupedCard, OpenCodeShape.control)
+            .openCodeHairline(OpenCodeShape.control)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(post.sender, style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold), color = sender)
         Text(
-            stringResource(R.string.session_swarm_post_header, post.sender, post.recipient, post.seq.toString()),
-            style = OpenCodeTextStyles.caption1.copy(fontWeight = FontWeight.Medium),
-            color = OpenCodeTheme.colors.secondaryText,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            stringResource(R.string.session_swarm_post_route, post.recipient, post.seq.toString()),
+            style = OpenCodeTextStyles.caption1,
+            color = recipient,
         )
-        Text(post.body, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.text)
+        if (showRun) {
+            Text(SwarmRun(post.runID).label(), style = OpenCodeTextStyles.caption1, color = colors.secondaryText)
+        }
+        if (post.body.isNotBlank()) Body(post.body)
     }
 }
 

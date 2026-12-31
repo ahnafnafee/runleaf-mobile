@@ -336,7 +336,7 @@
     <string name="session_swarm_ungrouped_run">Without a Run</string>
     <string name="session_swarm_run">Run %1$s</string>
     <!-- Who posted, to whom, and the post's number -->
-    <string name="session_swarm_post_header">%1$s to %2$s · #%3$s</string>
+    <string name="session_swarm_post_route">To %1$s · #%2$s</string>
     <string name="session_swarm_task">Task</string>
     <string name="session_swarm_activity">Now</string>
     <string name="session_swarm_result">Result</string>

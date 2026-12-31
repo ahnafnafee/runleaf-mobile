@@ -846,12 +846,9 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind, val direction: Lay
             val parsed = SessionLink.mark(InlineMarkdownParser.parse(masked), masked)
             val runs = ArrayList(parsed.runs)
 
-            val cardCandidates = ArrayList<Pair<Int, AgentFileReference>>()
-
             // Inline code: monospaced, one text style smaller (mono reads optically larger),
             // dimmed instead of boxed — it should read as text, not a chip.
             var expanded: ArrayList<InlineRun>? = null
-            var offset = 0
             for (i in runs.indices) {
                 val run = runs[i]
                 if (run.code) {
@@ -861,7 +858,6 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind, val direction: Lay
                         file != null -> {
                             val linked = run.copy(link = file.linkURL)
                             if (expanded != null) expanded.add(linked) else runs[i] = linked
-                            if (file.kind.showsCard) cardCandidates.add(offset to file)
                         }
                         split != null -> {
                             val list = expanded ?: ArrayList<InlineRun>(runs.size + split.size).also { out ->
@@ -878,7 +874,6 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind, val direction: Lay
                 } else {
                     expanded?.add(run)
                 }
-                offset += run.text.length
             }
             if (expanded != null) {
                 runs.clear()
@@ -887,23 +882,12 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind, val direction: Lay
 
             // Links to local files (`[spec](docs/spec.pdf)`, `file://…`) open in the viewer too;
             // web links keep opening in the browser.
-            offset = 0
             for (i in runs.indices) {
                 val run = runs[i]
-                val link = run.link
-                if (link != null) {
-                    if (AgentFileReference.urlScheme(link) == AgentFileReference.LINK_SCHEME) {
-                        val file = AgentFileReference.fromLinkURL(link)
-                        if (file != null && file.kind.showsCard) cardCandidates.add(offset to file)
-                    } else {
-                        val file = AgentFileReference.fromLink(link)
-                        if (file != null) {
-                            runs[i] = run.copy(link = file.linkURL)
-                            if (file.kind.showsCard) cardCandidates.add(offset to file)
-                        }
-                    }
-                }
-                offset += run.text.length
+                val link = run.link ?: continue
+                if (AgentFileReference.urlScheme(link) == AgentFileReference.LINK_SCHEME) continue
+                val file = AgentFileReference.fromLink(link) ?: continue
+                runs[i] = run.copy(link = file.linkURL)
             }
 
             for (index in math.indices.reversed()) {
@@ -924,12 +908,8 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind, val direction: Lay
                 }
             }
 
-            val cardFiles: List<AgentFileReference> = when {
-                cardCandidates.isEmpty() -> emptyList()
-                math.isEmpty() -> if (cardCandidates.size == 1) listOf(cardCandidates[0].second)
-                else cardCandidates.sortedBy { it.first }.map { it.second }
-                else -> runs.mapNotNull { run -> run.link?.let(AgentFileReference::fromLinkURL) }.filter { it.kind.showsCard }
-            }
+            val cardFiles = runs.mapNotNull { it.link?.let(AgentFileReference::fromLinkURL) }
+                .filter { it.kind.showsCard }
             return InlineCache.Entry(InlineText.coalesced(runs), cardFiles)
         }
 

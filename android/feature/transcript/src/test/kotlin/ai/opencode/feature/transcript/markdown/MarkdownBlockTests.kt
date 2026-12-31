@@ -718,13 +718,17 @@ class MarkdownBlockTests {
         assertTrue(InlineMath.fontSize(style.headingSize(3)) > InlineMath.fontSize(14f))
     }
 
-    @Test fun windowsApkLinkReachesFileViewer() {
-        val source = "[Download APK](F:/Build%20Outputs/Runleaf.apk)"
+    @Test fun apkCardsFollowTheLinkTargetsEvenWhenTheNamesMatch() {
+        val source = "`old/app-release.apk` and [Download APK](<F:/Build Outputs/new/app-release.apk>)"
         val blocks = OpenCodeMarkdownBlock.blocks(source, null).map { it.kind }
-        val link = blocks.filterIsInstance<Kind.Paragraph>().single().text.runs.single().link!!
-        val file = ai.opencode.server.model.AgentFileReference.fromLinkURL(link)!!
-        assertEquals(file, blocks.filterIsInstance<Kind.Files>().single().files.single())
-        assertEquals("F:/Build Outputs/Runleaf.apk", file.target("C:/project")?.absolutePath)
+        val links = blocks.filterIsInstance<Kind.Paragraph>().single().text.runs.mapNotNull { run ->
+            run.link?.let(ai.opencode.server.model.AgentFileReference::fromLinkURL)
+        }
+        assertEquals(links, blocks.filterIsInstance<Kind.Files>().single().files)
+        assertEquals(
+            listOf("C:/project/old/app-release.apk", "F:/Build Outputs/new/app-release.apk"),
+            links.map { it.target("C:/project")?.absolutePath },
+        )
     }
 
     @Test fun filePathInlineCodeKeepsItsBackgroundPillAndLink() {

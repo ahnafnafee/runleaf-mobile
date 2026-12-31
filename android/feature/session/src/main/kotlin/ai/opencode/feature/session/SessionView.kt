@@ -2,6 +2,8 @@
 
 package ai.opencode.feature.session
 
+import ai.opencode.feature.transcript.TranscriptAction
+import ai.opencode.feature.media.MermaidTheme
 import ai.opencode.core.strings.localized
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.ui.OpenCodeButtonMenu
@@ -1135,7 +1137,16 @@ private fun SessionSheets(store: StoreOf<State, Action>, listContext: SessionLis
         { it.swarm },
         { Action.Swarm(PresentationAction.Presented(it)) },
     )?.let { swarm ->
-        SwarmView(swarm, onClose = { store.send(Action.Swarm(PresentationAction.Dismiss)) })
+        val directory by store.observe { it.session?.directory }
+        val context = LocalContext.current
+        val presenter = LocalMediaPresenter.current
+        val host = LocalSessionComposerHost.current
+        val reducedMotion = rememberReduceMotion()
+        val theme = if (OpenCodeTheme.colors.isDark) MermaidTheme.Dark else MermaidTheme.Light
+        val handle = remember(store, context, host, presenter, reducedMotion, theme) {
+            { action: TranscriptAction -> SessionTranscriptView.handle(action, store, context, host, presenter, reducedMotion, theme) }
+        }
+        SwarmView(swarm, directory, onClose = { store.send(Action.Swarm(PresentationAction.Dismiss)) }, onTranscriptAction = handle)
     }
 }
 
